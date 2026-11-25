@@ -1,0 +1,4 @@
+- **OSS Docs Corpus:** FastAPI official Markdown docs (~60 pages from `docs/en/docs/`)
+- **Support Tickets / FAQs:** 60 anonymized public FastAPI GitHub Discussions/Issues
+- **Storage / Index:** PostgreSQL + pgvector (>=0.8 iterative HNSW scan) + BM25/FTS in Docker
+- **Models:** OpenAI `gpt-4.1-mini` (generation), `text-embedding-3-small` (embeddings), local `BAAI/bge-reranker-base` (cross-encoder reranker)
