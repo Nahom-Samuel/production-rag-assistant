@@ -7,9 +7,20 @@ import sys
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from production_rag.config import CHUNK_SIZE_CHARS, RAW_DATA_DIR
+from production_rag.config import (
+    CHUNKING_STRATEGY,
+    CHUNK_SIZE_CHARS,
+    EMBEDDING_DIMENSIONS,
+    RAW_DATA_DIR,
+)
 from production_rag.database import connect, initialize_schema
-from production_rag.parsing import build_chunks, chunker_config_hash, parse_markdown
+from production_rag.openai_client import OpenAIClient, Usage
+from production_rag.parsing import (
+    Chunk,
+    build_chunks,
+    chunker_config_hash,
+    parse_markdown,
+)
 
 _CORPUS_BY_DIRECTORY = {
     "manual": ("manual", "public"),
@@ -55,7 +66,12 @@ def _title_from_markdown(markdown: str, fallback: str) -> str:
     return fallback
 
 
-def load_documents(raw_dir: Path = RAW_DATA_DIR) -> list[SourceDocument]:
+def load_documents(
+    raw_dir: Path = RAW_DATA_DIR,
+    chunking_strategy: str = CHUNKING_STRATEGY,
+) -> list[SourceDocument]:
+    if chunking_strategy not in {"structure", "fixed"}:
+        raise ValueError("chunking_strategy must be 'structure' or 'fixed'")
     if not raw_dir.is_dir():
         raise FileNotFoundError(f"Raw corpus directory does not exist: {raw_dir}")
 
@@ -100,7 +116,10 @@ def load_documents(raw_dir: Path = RAW_DATA_DIR) -> list[SourceDocument]:
                 source_text=source_text,
                 source_sha256=source_sha256,
                 corpus_version="",
-                chunker_hash=chunker_config_hash(CHUNK_SIZE_CHARS),
+                chunker_hash=chunker_config_hash(
+                    CHUNK_SIZE_CHARS,
+                    chunking_strategy,
+                ),
                 access_role=access_role,
             )
         )
@@ -126,8 +145,45 @@ def load_documents(raw_dir: Path = RAW_DATA_DIR) -> list[SourceDocument]:
     ]
 
 
-def ingest(raw_dir: Path = RAW_DATA_DIR) -> tuple[int, int]:
-    documents = load_documents(raw_dir)
+def ingest(
+    raw_dir: Path = RAW_DATA_DIR,
+    chunking_strategy: str = CHUNKING_STRATEGY,
+    embed: bool = True,
+    client: OpenAIClient | None = None,
+) -> tuple[int, int]:
+    documents = load_documents(raw_dir, chunking_strategy)
+    chunks_by_document: list[tuple[SourceDocument, list[Chunk]]] = []
+    for document in documents:
+        _, blocks = parse_markdown(document.source_text)
+        chunks = build_chunks(
+            document.document_id,
+            document.source_text,
+            blocks,
+            CHUNK_SIZE_CHARS,
+            document.corpus_version,
+            strategy=chunking_strategy,
+        )
+        chunks_by_document.append((document, chunks))
+
+    all_chunks = [chunk for _, chunks in chunks_by_document for chunk in chunks]
+    embeddings_by_id: dict[str, list[float]] = {}
+    embedding_usage = Usage()
+    if embed:
+        embedding_client = client or OpenAIClient()
+        vectors, embedding_usage = embedding_client.embed_texts(
+            [chunk.search_text for chunk in all_chunks]
+        )
+        if len(vectors) != len(all_chunks):
+            raise ValueError("Embedding count does not match the ingested chunk count")
+        if any(len(vector) != EMBEDDING_DIMENSIONS for vector in vectors):
+            raise ValueError(
+                f"Embeddings must have {EMBEDDING_DIMENSIONS} dimensions"
+            )
+        embeddings_by_id = {
+            chunk.chunk_id: vector
+            for chunk, vector in zip(all_chunks, vectors, strict=True)
+        }
+
     chunk_count = 0
     with connect() as connection:
         initialize_schema(connection)
@@ -135,7 +191,7 @@ def ingest(raw_dir: Path = RAW_DATA_DIR) -> tuple[int, int]:
             connection.execute(
                 "UPDATE chunks SET is_current = FALSE WHERE is_current"
             )
-            for document in documents:
+            for document, chunks in chunks_by_document:
                 connection.execute(
                     """
                     INSERT INTO documents (
@@ -174,27 +230,20 @@ def ingest(raw_dir: Path = RAW_DATA_DIR) -> tuple[int, int]:
                     """,
                     document.__dict__,
                 )
-                _, blocks = parse_markdown(document.source_text)
-                chunks = build_chunks(
-                    document.document_id,
-                    document.source_text,
-                    blocks,
-                    CHUNK_SIZE_CHARS,
-                    document.corpus_version,
-                )
                 for chunk in chunks:
                     connection.execute(
                         """
                         INSERT INTO chunks (
                             chunk_id, document_id, corpus_version,
                             chunker_config_hash, ordinal, content, search_text,
-                            section_path, char_start, char_end, access_role
-                            , is_current
+                            embedding, section_path, char_start, char_end,
+                            access_role, is_current
                         ) VALUES (
                             %(chunk_id)s, %(document_id)s, %(corpus_version)s,
                             %(chunker_hash)s, %(ordinal)s, %(content)s,
-                            %(search_text)s, %(section_path)s, %(char_start)s,
-                            %(char_end)s, %(access_role)s, TRUE
+                            %(search_text)s, %(embedding)s::vector,
+                            %(section_path)s, %(char_start)s, %(char_end)s,
+                            %(access_role)s, TRUE
                         )
                         ON CONFLICT (document_id, corpus_version, ordinal)
                         DO UPDATE SET
@@ -202,6 +251,7 @@ def ingest(raw_dir: Path = RAW_DATA_DIR) -> tuple[int, int]:
                             chunker_config_hash = EXCLUDED.chunker_config_hash,
                             content = EXCLUDED.content,
                             search_text = EXCLUDED.search_text,
+                            embedding = COALESCE(EXCLUDED.embedding, chunks.embedding),
                             section_path = EXCLUDED.section_path,
                             char_start = EXCLUDED.char_start,
                             char_end = EXCLUDED.char_end,
@@ -216,6 +266,16 @@ def ingest(raw_dir: Path = RAW_DATA_DIR) -> tuple[int, int]:
                             "ordinal": chunk.ordinal,
                             "content": chunk.content,
                             "search_text": chunk.search_text,
+                            "embedding": (
+                                "["
+                                + ",".join(
+                                    str(value)
+                                    for value in embeddings_by_id[chunk.chunk_id]
+                                )
+                                + "]"
+                                if embed
+                                else None
+                            ),
                             "section_path": list(chunk.section_path),
                             "char_start": chunk.char_start,
                             "char_end": chunk.char_end,
@@ -223,16 +283,44 @@ def ingest(raw_dir: Path = RAW_DATA_DIR) -> tuple[int, int]:
                         },
                     )
                 chunk_count += len(chunks)
+    if embed:
+        print(
+            "Embedding ingestion usage: "
+            f"{embedding_usage.prompt_tokens} tokens; estimated cost "
+            f"${embedding_usage.embedding_cost_usd:.6f}",
+            file=sys.stderr,
+        )
     return len(documents), chunk_count
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Ingest the Markdown corpus.")
+    parser.add_argument(
+        "--chunking-strategy",
+        choices=("structure", "fixed"),
+        default=CHUNKING_STRATEGY,
+    )
+    parser.add_argument(
+        "--without-embeddings",
+        action="store_true",
+        help="Ingest BM25 content without making OpenAI embedding requests.",
+    )
+    arguments = parser.parse_args()
     try:
-        document_count, chunk_count = ingest()
-    except (OSError, UnicodeError, ValueError) as error:
+        document_count, chunk_count = ingest(
+            chunking_strategy=arguments.chunking_strategy,
+            embed=not arguments.without_embeddings,
+        )
+    except (OSError, UnicodeError, ValueError, RuntimeError) as error:
         print(f"Ingestion failed: {error}", file=sys.stderr)
         return 1
-    print(f"Ingested {document_count} documents into {chunk_count} BM25 chunks.")
+    retrieval_type = "BM25 and vector" if not arguments.without_embeddings else "BM25"
+    print(
+        f"Ingested {document_count} documents into {chunk_count} "
+        f"{retrieval_type} chunks ({arguments.chunking_strategy} chunking)."
+    )
     return 0
 
 

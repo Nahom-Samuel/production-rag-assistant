@@ -1,4 +1,5 @@
 CREATE EXTENSION IF NOT EXISTS pg_search;
+CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE IF NOT EXISTS documents (
     document_id TEXT PRIMARY KEY,
@@ -45,6 +46,7 @@ CREATE TABLE IF NOT EXISTS chunks (
     ordinal INTEGER NOT NULL CHECK (ordinal >= 0),
     content TEXT NOT NULL,
     search_text TEXT NOT NULL,
+    embedding vector(1536),
     section_path TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
     char_start INTEGER NOT NULL CHECK (char_start >= 0),
     char_end INTEGER NOT NULL CHECK (char_end > char_start),
@@ -59,6 +61,9 @@ CREATE TABLE IF NOT EXISTS chunks (
 
 ALTER TABLE chunks
     ADD COLUMN IF NOT EXISTS is_current BOOLEAN NOT NULL DEFAULT TRUE;
+
+ALTER TABLE chunks
+    ADD COLUMN IF NOT EXISTS embedding vector(1536);
 
 ALTER TABLE chunks
     DROP CONSTRAINT IF EXISTS chunks_document_id_corpus_version_fkey;
@@ -107,3 +112,8 @@ CREATE INDEX IF NOT EXISTS chunks_bm25_idx
 
 CREATE INDEX IF NOT EXISTS chunks_document_idx
     ON chunks (document_id, corpus_version);
+
+CREATE INDEX IF NOT EXISTS chunks_embedding_hnsw_idx
+    ON chunks USING hnsw (embedding vector_cosine_ops)
+    WITH (m = 16, ef_construction = 128)
+    WHERE embedding IS NOT NULL AND is_current = TRUE;

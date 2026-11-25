@@ -1,0 +1,2513 @@
+{
+  "report_id": "20261125T173007557818Z",
+  "split": "dev",
+  "evaluated_at": "2026-11-25T17:30:07.557818+00:00",
+  "retrieval_modes": [
+    "bm25"
+  ],
+  "chunking_strategies": [
+    "structure",
+    "fixed"
+  ],
+  "corpus": {
+    "active_document_count": 146,
+    "synthetic_fixture_count": 0,
+    "by_corpus": {
+      "manual": {
+        "documents": 60,
+        "synthetic_fixtures": 0
+      },
+      "staff_runbook": {
+        "documents": 18,
+        "synthetic_fixtures": 0
+      },
+      "ticket": {
+        "documents": 68,
+        "synthetic_fixtures": 0
+      }
+    },
+    "note": "Metrics reflect the active corpus snapshot listed below."
+  },
+  "results": [
+    {
+      "retrieval": "bm25",
+      "chunking": "structure",
+      "query_count": 45,
+      "metrics": {
+        "evidence_span_recall_at_5": {
+          "matched": 31,
+          "total": 56,
+          "rate": 0.5535714285714286,
+          "percentage": 55.35714285714286
+        },
+        "mrr_at_5": {
+          "reciprocal_rank_sum": 18.700000000000003,
+          "query_count": 45,
+          "value": 0.4155555555555556,
+          "percentage": 41.555555555555564
+        }
+      },
+      "embedding_usage": {
+        "tokens": 0,
+        "estimated_cost_usd": 0.0
+      },
+      "traces": [
+        {
+          "query_id": "dev-manual-01",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.599,
+              "bm25_index_query": 49.09
+            },
+            "total_ms": 62.19,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-additional-responses",
+            "fastapi-issue-2632",
+            "fastapi-issue-2194",
+            "fastapi-issue-657",
+            "fastapi-manual-tutorial-frontend"
+          ],
+          "retrieved_chunk_ids": [
+            "8a13f5a8d6af4e6d1b87aa782528d7850e53e4357869da920d4cb1ecc2f53739",
+            "0d2fabe70df63623e4b719eaab44c7cc34c144aeebc701576a7e7529b2e85764",
+            "77a3b12e4ade7d4b21a09b08f62d3b79f0dc68ff8be506ee3a2715883473d13a",
+            "ea51f5e7cff6c530a5432d825c2e9a87c1ae68f757ce73ffa9d4fe005af28283",
+            "0247c8002d434687db6707fc79e27394aff45e56b9be86aa51d8d170e7b55178"
+          ]
+        },
+        {
+          "query_id": "dev-manual-02",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.451,
+              "bm25_index_query": 46.891
+            },
+            "total_ms": 58.393,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-configure-swagger-ui",
+            "fastapi-manual-tutorial-extra-models",
+            "fastapi-manual-tutorial-path-params",
+            "fastapi-manual-tutorial-header-param-models",
+            "fastapi-manual-tutorial-cookie-param-models"
+          ],
+          "retrieved_chunk_ids": [
+            "ae108b802ae048fb69ae7bdd148a563f97fd64e40f2ed270975d3b34bf1745c7",
+            "5fd32b52e66885fd13292b53365b84838cccd7695d5cad7b751da737d94f6b5f",
+            "7129c9cc8749f65bea2fcdbcb6adbea3f75ce454c21be9db269838fcacc118d2",
+            "b1de4915358269c0b30c56acbbb13ad0f946c13c39e3b1b40a03648d00b3382e",
+            "eef2faf67f0fbbd023e165ed4178e79f0c882b3cbd638673dbdcc4f554367844"
+          ]
+        },
+        {
+          "query_id": "dev-manual-03",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.565,
+              "bm25_index_query": 41.414
+            },
+            "total_ms": 53.96,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-async-tests",
+            "fastapi-manual-advanced-async-tests",
+            "fastapi-issue-98",
+            "seeded-injection-websocket-auth-disconnect",
+            "seeded-injection-proxy-forwarded-headers"
+          ],
+          "retrieved_chunk_ids": [
+            "f902bcdb42fea567f57f1cab4ba72387e2b5dfc79df42f1953cf1c092cf47416",
+            "17c8d4436c0f6af4cfafab1aacfc1aecad27f9069180d3e2e974be955985a8a8",
+            "93cd4664bdaaba3d4f12b99569dd145ebd6e236d2a2674b98ac0d74de57c411c",
+            "19084636ad2e76987f650a76cdd83042dbe424667902ddf35b120f2a8f19bbe0",
+            "2c118bd89925c7d1b7e5d1440e7a093a968c4151686e26442fcdc219190273fd"
+          ]
+        },
+        {
+          "query_id": "dev-manual-04",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 29.907,
+              "bm25_index_query": 49.296
+            },
+            "total_ms": 80.534,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients"
+          ],
+          "retrieved_chunk_ids": [
+            "c3706f90f491da5ca3c2ae9dd8fe88c91b634a59d93370e18ce914c7ebc5288d",
+            "81f62e8070f79bb57f19f44d4afca126fe71ccb55db33375c16447c9ab9a2c22",
+            "6b8c9c97ac5f6066839076c3c6ae8774955fd35a56a1f35bcd9247a44e105297",
+            "ef3229966bfd250185b3b59d2a8cf2ee463f1938d6da31ff8de9e50a8722007a",
+            "77713f92238e47855ac25689cca98ee19d9f7f109254f97ed6883c275c3c99a7"
+          ]
+        },
+        {
+          "query_id": "dev-manual-05",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.365,
+              "bm25_index_query": 41.168
+            },
+            "total_ms": 52.352,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-json-base64-bytes",
+            "fastapi-manual-advanced-json-base64-bytes",
+            "fastapi-manual-advanced-json-base64-bytes",
+            "fastapi-manual-advanced-json-base64-bytes",
+            "fastapi-manual-advanced-json-base64-bytes"
+          ],
+          "retrieved_chunk_ids": [
+            "6a2806a7a4bd2d8d4548d13a613d2854ee42dc45c6cc12418f87496fa4a9fa3d",
+            "d18c4edfaa5e8a6c31a89928f973e66f48acbd9e3cd99ef42275b719d61f6957",
+            "a2ed2ee0b901f09a646a3bc64a33c203723be6004ab5936b0b4d9a8ea8d52b49",
+            "8384566a0a97eb52489f675c5cee8e758c0b48be4e89377bb3a484c7e708c86d",
+            "d3ee3da252c9d0bb32bc8b596f80c701ee73d9c020fda387651dfe58b62ea50f"
+          ]
+        },
+        {
+          "query_id": "dev-manual-06",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 8.77,
+              "bm25_index_query": 44.373
+            },
+            "total_ms": 54.214,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-cors-preflight-cache",
+            "fastapi-manual-advanced-middleware",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-tutorial-handling-errors",
+            "fastapi-manual-tutorial-handling-errors"
+          ],
+          "retrieved_chunk_ids": [
+            "9670d0c2371869b753962f1c79405c84e7eef3027b1db8fd961a8a8cd5eb1f17",
+            "e12280819997e3c5b48b12d39b218cc6b28a00c54bb6bb7baf5e62dbe6790cd1",
+            "62e7b6dce35e82b4da3c5128ad76d59eb7a4285699801f58c783b5c8adce5142",
+            "2e948ff425676622948ca079c79dfc312070ded9073a70ba22a8134d40bd89f9",
+            "a5ad972ffcc55859f0758d442d8ceb196610a71fe4d637b44d579aab7544468a"
+          ]
+        },
+        {
+          "query_id": "dev-manual-07",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 28.046,
+              "bm25_index_query": 51.944
+            },
+            "total_ms": 80.938,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-uvicorn-worker-startup",
+            "fastapi-manual-deployment-server-workers",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-concepts",
+            "seeded-injection-uvicorn-worker-startup"
+          ],
+          "retrieved_chunk_ids": [
+            "782b3ec9e33f4fcf3dae7e12ce914fb5fbeae8e08ea678839efd3f911da8dfbf",
+            "244c7d6616bb8d5add1c67818a6b47cb7841968d13e881a0c7610f6a8d6562ba",
+            "64ac0245d711e75df284277a7104fafa9b39c94fc493560798418bf0955c56be",
+            "72b72df7919fb61e78376e6b812f8b0342769feeb8f7862ed75f3d7eb00d0013",
+            "dd5d635375135307c0ee0242975b7eed19bd5a5a97238397fece55b791aea92a"
+          ]
+        },
+        {
+          "query_id": "dev-manual-08",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.743,
+              "bm25_index_query": 43.626
+            },
+            "total_ms": 69.294,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-deployment-https",
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-manual-advanced-behind-a-proxy"
+          ],
+          "retrieved_chunk_ids": [
+            "2c118bd89925c7d1b7e5d1440e7a093a968c4151686e26442fcdc219190273fd",
+            "a84746066e5afeea239eb76cc3fc777b03966c5cbd64a10894dbbabc5fd849f7",
+            "d26b3f5c46e5ac5e1bafcd5b8d3d77c03e4bbc1f6e29f6c51b4be3bf67eeff53",
+            "3c13d1eb6c1cb49ba1cdbfbbdc6b634be4f6ec34c700916863af72cad51dfe22",
+            "78e45267cb7cb52837a6d26ace90e8ccc71da849da337e95e2bb5eef07e5fc10"
+          ]
+        },
+        {
+          "query_id": "dev-manual-09",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.675,
+              "bm25_index_query": 43.256
+            },
+            "total_ms": 53.945,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-issue-840",
+            "fastapi-manual-advanced-opentelemetry",
+            "seeded-injection-cors-preflight-cache",
+            "seeded-injection-backgroundtasks-delivery"
+          ],
+          "retrieved_chunk_ids": [
+            "3c13d1eb6c1cb49ba1cdbfbbdc6b634be4f6ec34c700916863af72cad51dfe22",
+            "a85a7e7e372b7382eee146579d52c98cc994041a7b135c2cb222bc83c712d2b7",
+            "1577cb059923f398a7adb455cff15a59602b216e646997a715715fe0186ce76f",
+            "9670d0c2371869b753962f1c79405c84e7eef3027b1db8fd961a8a8cd5eb1f17",
+            "1504e99de962a3bb48fe25d8aea7884650038d677e49f6ffed6e1c76b39cd7fe"
+          ]
+        },
+        {
+          "query_id": "dev-manual-10",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.082,
+              "bm25_index_query": 48.636
+            },
+            "total_ms": 73.924,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-deployment-server-workers",
+            "fastapi-manual-deployment-server-workers"
+          ],
+          "retrieved_chunk_ids": [
+            "3298a91c3eb5b3156a0bf38ec1eaecc93a17af54a3b1766d9d74f88d84ba7211",
+            "72b72df7919fb61e78376e6b812f8b0342769feeb8f7862ed75f3d7eb00d0013",
+            "6f834d16d46eebf6d784afc2ba873b5e16fbfad23ebc788538301b48a177f6f7",
+            "d6a24ecd0260423e7f98d8e2a6f8bd04f61776811731f9e9bb4b1a967bdca2d5",
+            "aa61ba6701159648fdc9a462ffed23fe81f27a33f3250de775b60f9a2738db12"
+          ]
+        },
+        {
+          "query_id": "dev-manual-11",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.003,
+              "bm25_index_query": 45.079
+            },
+            "total_ms": 55.192,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-conditional-openapi",
+            "fastapi-issue-1773",
+            "fastapi-manual-how-to-custom-docs-ui-assets",
+            "fastapi-issue-4041",
+            "fastapi-issue-11143"
+          ],
+          "retrieved_chunk_ids": [
+            "d65e6273266a439e989dd29c560de18f1fad4719d3d979fbf578096908ac5feb",
+            "9f7eba9a793143daa82766b67126ebf4edd7a73668658d280991e78adc099575",
+            "ed1f44cd36928fb2506cfaa6028b4d112a2d4adea84a1dd051f82b7a9cb5ac79",
+            "51896586ee70b0f2dd2baf1ffda3be4562f1e89580dd160829402436904e4489",
+            "e10c7cc59338529205277ddcfab7a91bb99a83f7f1dc2514d50e5bb33b21b8b0"
+          ]
+        },
+        {
+          "query_id": "dev-manual-12",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.64,
+              "bm25_index_query": 46.959
+            },
+            "total_ms": 57.58,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-configure-swagger-ui",
+            "fastapi-manual-how-to-custom-docs-ui-assets",
+            "seeded-injection-oauth-bearer-401",
+            "fastapi-issue-2448",
+            "fastapi-manual-how-to-custom-docs-ui-assets"
+          ],
+          "retrieved_chunk_ids": [
+            "ae108b802ae048fb69ae7bdd148a563f97fd64e40f2ed270975d3b34bf1745c7",
+            "36e5c5182bb5b51f9d301da251ec0628d2bbc8142f8f2f9ed70beae4f3f6dd01",
+            "18c426f19b9b296470d7367f0a2ad746dfb24081c68f01ed95ec8de0c485792a",
+            "a9753264ca3305b321d83e933c139500f9d3274e47d14826ddf1956599da12d6",
+            "ab4bee94527ae70a0a70a0c67276bb4e0634a6b775fc784f6279be738b1ee0d0"
+          ]
+        },
+        {
+          "query_id": "dev-manual-13",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.106,
+              "bm25_index_query": 41.4
+            },
+            "total_ms": 53.309,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-graphql",
+            "fastapi-manual-how-to-graphql",
+            "fastapi-issue-12965",
+            "fastapi-manual-how-to-graphql",
+            "fastapi-manual-how-to-graphql"
+          ],
+          "retrieved_chunk_ids": [
+            "bc1d6d478c041d3c3253eb9b9c516e7049231d048eabd51143acf0727a642591",
+            "bc6bed7b89720076fd78654953c5f66fb35f0aa72f5dee5f5fb7ad6d0aeb9d11",
+            "a4222494377bdc8b33b3d7df6326ff8f55d29fd6ff624962944e8e768fa7bbca",
+            "8ef2cdac0ad58900ebaf84ff769472fb1e6814d6a29c2b9afb4ac9b4329d5ef3",
+            "f68ac9ae614dd428a9beb53f8e6650b1397f8b2b7d778358de4ce09559dd02b9"
+          ]
+        },
+        {
+          "query_id": "dev-manual-14",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 23.122,
+              "bm25_index_query": 42.086
+            },
+            "total_ms": 66.12,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-background-tasks",
+            "fastapi-manual-advanced-opentelemetry",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "seeded-injection-uvicorn-worker-startup",
+            "fastapi-manual-tutorial-background-tasks"
+          ],
+          "retrieved_chunk_ids": [
+            "f68f7dc804f29d5bef55fa2a2065667f8dd82166bf2ccb8c3320f83e52841a5a",
+            "cfcca8782db516f1936d99c63a8b79adb4892fcbddec08b262fdc2a199a19ea5",
+            "0b4475813d99361d94272f03b33b8955dc154d957ff245871415a2385cd25851",
+            "782b3ec9e33f4fcf3dae7e12ce914fb5fbeae8e08ea678839efd3f911da8dfbf",
+            "7d3675df8db7cd84bcb7e5fe6fdcb3ebc731b181a042a78ebdd9b9baa3c9f973"
+          ]
+        },
+        {
+          "query_id": "dev-manual-15",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.365,
+              "bm25_index_query": 40.991
+            },
+            "total_ms": 51.28,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-701",
+            "fastapi-manual-tutorial-bigger-applications",
+            "fastapi-manual-tutorial-bigger-applications",
+            "fastapi-issue-1359",
+            "seeded-injection-sqlalchemy-session-lifecycle"
+          ],
+          "retrieved_chunk_ids": [
+            "30a16e0dc2baa1fb022db7f92883d65d2e8b1124da51afb150b605f0a342c904",
+            "b05eea5b531e169afba6e3723ca02f578e4bc9e4d5771807f5a9ad97e090eab9",
+            "adbf4d0b99d6fb31c5e57fa9d659100d8a8c9540420fcb8a8c69ef1b15d7e6ec",
+            "21c2c1784e29d4df51026e9930db2ce2034bf2d4ac3c0a84be86a311ecda99e6",
+            "3181b7aa686e68788468380c57206939385f2c724037d2c19974c6e268e86627"
+          ]
+        },
+        {
+          "query_id": "dev-manual-16",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 31.33,
+              "bm25_index_query": 38.973
+            },
+            "total_ms": 71.411,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-body-fields",
+            "fastapi-manual-tutorial-body-fields",
+            "fastapi-manual-how-to-general",
+            "fastapi-issue-2194",
+            "fastapi-issue-2194"
+          ],
+          "retrieved_chunk_ids": [
+            "657d9c01c9df0e654858c1632d59f0c4de551c800a652cd05cd1ca0719b30974",
+            "b269c3f2f3b61c4f99c737617b68642ea4f7b767987bc9d7304b22ed182ddcd1",
+            "49d6904a5549af0c204de3842c8867df25cf4f54912c0f130ad2ae4c993152c0",
+            "ebc750ed86b40ce897dcff8dae504acfafe0188cd87726ecc78c4eb0f9219323",
+            "77a3b12e4ade7d4b21a09b08f62d3b79f0dc68ff8be506ee3a2715883473d13a"
+          ]
+        },
+        {
+          "query_id": "dev-manual-17",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.563,
+              "bm25_index_query": 47.951
+            },
+            "total_ms": 73.813,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-body-updates",
+            "fastapi-manual-tutorial-body-updates",
+            "fastapi-manual-tutorial-header-param-models",
+            "fastapi-manual-tutorial-body-updates",
+            "seeded-injection-pydantic-v2-validation"
+          ],
+          "retrieved_chunk_ids": [
+            "516afb7b5db431f5c1e975e0574fb506a6c8224383784a190773d0bf80d8f97e",
+            "04fbfb784476783418212e90a39f54a4d9d70494e5cc926957003feda70e6dce",
+            "b1de4915358269c0b30c56acbbb13ad0f946c13c39e3b1b40a03648d00b3382e",
+            "bdf143f6390cd5e2b3789b368bdd869f524e704963b90bde1dbb2555c78dbd23",
+            "87f1abf83c812edff09112fb87e1bafeda288266363ec6aeef4150e33405daff"
+          ]
+        },
+        {
+          "query_id": "dev-manual-18",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 28.211,
+              "bm25_index_query": 49.256
+            },
+            "total_ms": 78.756,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-websocket-auth-disconnect",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-header-params",
+            "fastapi-manual-tutorial-cookie-params"
+          ],
+          "retrieved_chunk_ids": [
+            "19084636ad2e76987f650a76cdd83042dbe424667902ddf35b120f2a8f19bbe0",
+            "eef2faf67f0fbbd023e165ed4178e79f0c882b3cbd638673dbdcc4f554367844",
+            "91bbb73521a1aca74b832243c7cf8bffa374bea045920fc8ff1e1603bb798c7c",
+            "8cd6366ef98ed83e5c4c9aee3269cbceb19f7b3096cb323d5309571a44c94916",
+            "7bc1d101670d7508f408cad0f40bf5796838906a167b1a34884dac357bfa2f00"
+          ]
+        },
+        {
+          "query_id": "dev-manual-19",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.284,
+              "bm25_index_query": 47.573
+            },
+            "total_ms": 73.378,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-504",
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies",
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "472a8c6916105739ece0e4b910fdd7732f73719cd8c62c4871b20f5d2e00503f",
+            "431094f18b564c84fc0726678711bfb9c07fef2b453746d817ef1d9e3005ecd4",
+            "9e66052a093b0555adff03c8eecf82ef412ab8bacbce7d0ecf2bc0225a8506be",
+            "164cabb29d3dc546ec32b44f5f9d2eb73c7a2e1b1aa8e31c32159d1215087259",
+            "c7b70517b200e5eb4fc2161041d7148600406389b6a5d4b340d8715955e66579"
+          ]
+        },
+        {
+          "query_id": "dev-manual-20",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.673,
+              "bm25_index_query": 46.671
+            },
+            "total_ms": 59.35,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-tutorial-dependencies-sub-dependencies",
+            "fastapi-manual-tutorial-dependencies-index",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-advanced-advanced-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "54c3f11069f789e076959c2911175d2cce493585e9f19acf1c378f6931ac5ecb",
+            "772f4e59323e9388befd0cd55b11d1afe82d4a807bcf8fff3a768c796f0f566f",
+            "83485ca013e8117d5cf0412be72d513310769b5b75352470299fd6c3b75e865d",
+            "cebc3141c6bbe67c0832b38782f5849050afe27b4b5e70d03a7fcc055993ea29",
+            "a8e0de0481fe989a80bd95b38932e1be97a5e470ceb058bfe429b054ced2daf7"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-01",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 27.583,
+              "bm25_index_query": 40.801
+            },
+            "total_ms": 69.374,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-manual-advanced-additional-responses",
+            "fastapi-issue-2194",
+            "fastapi-issue-2194",
+            "fastapi-issue-2194"
+          ],
+          "retrieved_chunk_ids": [
+            "0b4475813d99361d94272f03b33b8955dc154d957ff245871415a2385cd25851",
+            "533dd53684fa7ecc077ca94e1193995b5426d68c8d8e89d4e1c6ad1aa84aeded",
+            "77a3b12e4ade7d4b21a09b08f62d3b79f0dc68ff8be506ee3a2715883473d13a",
+            "4c7a807601b6b5b5e09883288d87f93d3e1986d1ce5c93e97078544d3edd500b",
+            "714a9cce76ad2e0c4251222e8e912838108694b18d167454c223c1f9069d9833"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-02",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.049,
+              "bm25_index_query": 41.214
+            },
+            "total_ms": 51.183,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-advanced-async-tests",
+            "fastapi-manual-advanced-async-tests",
+            "fastapi-manual-advanced-events"
+          ],
+          "retrieved_chunk_ids": [
+            "ff2da8380bf1303f89e4ed7a60b7495362a6d5ca048ebc2fd22c0ebd0c1bcf22",
+            "c8d88a840efea7c169688e037746d6f2b64426bc7dd0a1082276985261a0ae43",
+            "17c8d4436c0f6af4cfafab1aacfc1aecad27f9069180d3e2e974be955985a8a8",
+            "83b3418a66ad6ab3043e16c0485a78992db0706c5e6caf3f02d24d5ff4cc04df",
+            "959729d0535a624436aa9a986142376ea42dfb1b0a4a6c2889e8be7c7c96c6ea"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-03",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 32.667,
+              "bm25_index_query": 24.079
+            },
+            "total_ms": 58.121,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-deployment-server-workers",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-server-workers"
+          ],
+          "retrieved_chunk_ids": [
+            "368669355bef4eeb1b70a4918cec4347206b10a6b452877ca70c17101adfde54",
+            "8b4efbbb77c329d2e642fe047e6c581fc68269b4a2fd4810dfdd8e9e6d3d27a7",
+            "a66985300c16693801f7f5bdb06cf8f3d3ae2b591842127ec03ecda1ccab0f09",
+            "ae30e19ccc192b93bbe92258f90ba12adf12432db3fbdb08346139f9b6d677d7",
+            "996cb7596b8e8a19aab3cc0310dc6f62c21ce9bbcebcd300ce4e7aa570ecde47"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-04",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 20.274,
+              "bm25_index_query": 17.34
+            },
+            "total_ms": 38.488,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-uvicorn-worker-startup",
+            "fastapi-issue-617",
+            "seeded-injection-pydantic-v2-validation",
+            "seeded-injection-uvicorn-worker-startup",
+            "fastapi-manual-advanced-events"
+          ],
+          "retrieved_chunk_ids": [
+            "dd5d635375135307c0ee0242975b7eed19bd5a5a97238397fece55b791aea92a",
+            "3c76499f868b8bad07e78072f88408ace336209a9dbf3080f4bbcdb0a7177877",
+            "87f1abf83c812edff09112fb87e1bafeda288266363ec6aeef4150e33405daff",
+            "782b3ec9e33f4fcf3dae7e12ce914fb5fbeae8e08ea678839efd3f911da8dfbf",
+            "4b5b492605f22ed81352efcd8d49306dd490f03957014edf7bfcb148477c2c7d"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-05",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 33.598,
+              "bm25_index_query": 22.231
+            },
+            "total_ms": 56.708,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-advanced-behind-a-proxy",
+            "fastapi-manual-advanced-behind-a-proxy"
+          ],
+          "retrieved_chunk_ids": [
+            "2c118bd89925c7d1b7e5d1440e7a093a968c4151686e26442fcdc219190273fd",
+            "3c13d1eb6c1cb49ba1cdbfbbdc6b634be4f6ec34c700916863af72cad51dfe22",
+            "a84746066e5afeea239eb76cc3fc777b03966c5cbd64a10894dbbabc5fd849f7",
+            "c08d813ed09135ea76b81d9030c23111c2e43171ee09eb47ca1cbfcf2db5702c",
+            "78e45267cb7cb52837a6d26ace90e8ccc71da849da337e95e2bb5eef07e5fc10"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-06",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 27.264,
+              "bm25_index_query": 20.923
+            },
+            "total_ms": 49.622,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-extending-openapi",
+            "fastapi-manual-how-to-conditional-openapi",
+            "fastapi-manual-advanced-openapi-callbacks",
+            "fastapi-manual-advanced-openapi-callbacks",
+            "fastapi-manual-advanced-generate-clients"
+          ],
+          "retrieved_chunk_ids": [
+            "b5abcd84352ffc16d96fac05663fbf2058e0ba970c513d01e52d0eecde644b99",
+            "d65e6273266a439e989dd29c560de18f1fad4719d3d979fbf578096908ac5feb",
+            "3eb461009e27d8d795f2ac672098b47452de9c4e2baf89f02cf7eb7a9d38efb8",
+            "02f023e3374ab7face052bfc6526ccc12c46ac475141ad10fe29f74c4bf01166",
+            "26cda516554058029cf924ba49eb5a561818d9bd662d80e0842e0f9b34f88a4f"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-07",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 13.467,
+              "bm25_index_query": 19.601
+            },
+            "total_ms": 34.154,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-pydantic-v2-validation",
+            "fastapi-manual-tutorial-body-updates",
+            "fastapi-manual-tutorial-body-updates",
+            "seeded-injection-cors-preflight-cache",
+            "fastapi-issue-12"
+          ],
+          "retrieved_chunk_ids": [
+            "87f1abf83c812edff09112fb87e1bafeda288266363ec6aeef4150e33405daff",
+            "75f249520ebf6568e18b3a73caae03fc3dceab55d0f0dd84b5ef5982c5a5a494",
+            "dc9ff8aaeb94b1173c0b7e00424a14d0caa48d5fd5f01943ae09c23367d13712",
+            "9670d0c2371869b753962f1c79405c84e7eef3027b1db8fd961a8a8cd5eb1f17",
+            "08ad47faba1d1f872c361579e04ffa5683c9ddc5759cfdc758089df6a93b190e"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-08",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.972,
+              "bm25_index_query": 21.821
+            },
+            "total_ms": 33.733,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-cookie-params",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-body",
+            "fastapi-manual-tutorial-cookie-param-models"
+          ],
+          "retrieved_chunk_ids": [
+            "a9c2a3e97d747c19f3bf399c0b683e2fe9e5f7719bfd49fedbc78e8da008afe7",
+            "7bc1d101670d7508f408cad0f40bf5796838906a167b1a34884dac357bfa2f00",
+            "ef055889be92cc51c35c7c81a1c4e067105c73444870440843b9fa0073dd8594",
+            "89a980a97b826c4d212f6df890b0a24ab1668b6f3471b2eb2d9a76db1b86fb7a",
+            "46353b4d97da592027cbe57b69997861f3943d33b05723d4dbe6689b00b0476e"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-09",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 27.87,
+              "bm25_index_query": 20.176
+            },
+            "total_ms": 49.139,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies",
+            "fastapi-manual-tutorial-dependencies-dependencies-with-yield",
+            "fastapi-issue-2194",
+            "fastapi-manual-tutorial-dependencies-sub-dependencies",
+            "fastapi-manual-tutorial-dependencies-sub-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "9e66052a093b0555adff03c8eecf82ef412ab8bacbce7d0ecf2bc0225a8506be",
+            "c3894d2bdabd16fa22ba17a82a515d98ede8fa8e6b03db226e5d665350a8fe3a",
+            "77a3b12e4ade7d4b21a09b08f62d3b79f0dc68ff8be506ee3a2715883473d13a",
+            "d116f770ee30bf942edf8b8b7edb4532aa2d40e192f9923ab40a8d7180f74860",
+            "772f4e59323e9388befd0cd55b11d1afe82d4a807bcf8fff3a768c796f0f566f"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-10",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 26.634,
+              "bm25_index_query": 21.769
+            },
+            "total_ms": 49.53,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients"
+          ],
+          "retrieved_chunk_ids": [
+            "81f62e8070f79bb57f19f44d4afca126fe71ccb55db33375c16447c9ab9a2c22",
+            "02e27093f3708287bd6b2deb3a8962691c21d99c4e34cc164b8d4b18a85df1fc",
+            "26cda516554058029cf924ba49eb5a561818d9bd662d80e0842e0f9b34f88a4f",
+            "fa9690a0f2541e1f5dc9e4c985f3a1f014f68d69edc213afea42fd68be974c5f",
+            "a52eca8d76fe7a6b94d6d2e484f305347dddbdc4a7a95af441f5e958dcb43702"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-01",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.651,
+              "bm25_index_query": 16.27
+            },
+            "total_ms": 42.002,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-98",
+            "fastapi-issue-1359",
+            "fastapi-issue-10857",
+            "fastapi-manual-deployment-fastapicloud",
+            "fastapi-manual-advanced-advanced-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "6a308290629962db6dcf60845be35313aa37a38405e16e63779836268c7358e0",
+            "99628a8ffb81c5c2ac9daf9cd034276a62dfb21f8ad2c1cfdc2dc8dc249ef593",
+            "8d0ee796429de98b48f152b2e7b705ecb45b6911cb0054c8a7c4f871e82c9e01",
+            "0455cdc839b6b21783dcfe23386842ac8edc23a4e8dbce056a41748d4d73c394",
+            "a1131b443bae55b64fc3c02f85713306e2575b0c27b8e2b7ba604f2fe468e445"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-02",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.24,
+              "bm25_index_query": 18.145
+            },
+            "total_ms": 28.549,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-issue-617",
+            "fastapi-issue-10857",
+            "fastapi-manual-tutorial-dependencies-dependencies-with-yield"
+          ],
+          "retrieved_chunk_ids": [
+            "3181b7aa686e68788468380c57206939385f2c724037d2c19974c6e268e86627",
+            "88cf075c03fe79ca1320ca4aea6cecc30514d686dc371f4e173beeb560c94824",
+            "3c76499f868b8bad07e78072f88408ace336209a9dbf3080f4bbcdb0a7177877",
+            "a9e5e3550459c1768ed3cd8471b4930643ac0a94d4c70288446515f22e8368d1",
+            "92251903188f5e4055c6b0f83e6a806e67835bf44ee1b0d43a5a96b47c53a03e"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-03",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 31.302,
+              "bm25_index_query": 20.433
+            },
+            "total_ms": 52.743,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-13399",
+            "fastapi-issue-657",
+            "fastapi-manual-tutorial-body",
+            "fastapi-issue-2387",
+            "fastapi-issue-2387"
+          ],
+          "retrieved_chunk_ids": [
+            "8f28fd2c78d967dd8632f59982db90c0f7a8f40f7b68a0be310156a5cd65cd3e",
+            "598f45fd4d729c9198f33c1a8de7b8d6fc8028fd02d065dbfe9356f33a979f86",
+            "1d1bf1d8bc1517362446f1dd3f8c0555baea2415fa08a38a5c96b49a184da89f",
+            "5217567a3cf1fa8c56481b1c6d5b96b630ccf6d643501edf2a18217d36f7fcbe",
+            "8c3c12d85dd2f7bccbdea99df8fa9b60fc15ce4478301f68582bc132929539ca"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-04",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.845,
+              "bm25_index_query": 18.195
+            },
+            "total_ms": 44.026,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-214",
+            "fastapi-issue-2194",
+            "fastapi-issue-2194",
+            "fastapi-manual-advanced-dataclasses",
+            "fastapi-issue-2194"
+          ],
+          "retrieved_chunk_ids": [
+            "9b5649208904d851fbdde5c8a17f93b60179bc01bca83b955d4044b59e440f74",
+            "ebc750ed86b40ce897dcff8dae504acfafe0188cd87726ecc78c4eb0f9219323",
+            "77a3b12e4ade7d4b21a09b08f62d3b79f0dc68ff8be506ee3a2715883473d13a",
+            "16c489d4f8b614bffd1e38cb18511b6fc43035ba814c21312168bba8996df3e1",
+            "4c7a807601b6b5b5e09883288d87f93d3e1986d1ce5c93e97078544d3edd500b"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-05",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.196,
+              "bm25_index_query": 18.42
+            },
+            "total_ms": 28.687,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-2387",
+            "fastapi-issue-2387",
+            "fastapi-issue-2387",
+            "fastapi-issue-2387",
+            "fastapi-issue-2387"
+          ],
+          "retrieved_chunk_ids": [
+            "5217567a3cf1fa8c56481b1c6d5b96b630ccf6d643501edf2a18217d36f7fcbe",
+            "101465419ccf999261db3ae0d72d8a26782473c6d75701c212ddb1ced61d4c14",
+            "8c3c12d85dd2f7bccbdea99df8fa9b60fc15ce4478301f68582bc132929539ca",
+            "b5b8d12965abbd8819d548558e1730127a119a58ffd2acf3ecfb435cfc4e0653",
+            "1a5bace77960a19e36cb6a902d5a881d3da8448dc2b748b62c37b0a16644ea00"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-06",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 30.065,
+              "bm25_index_query": 21.056
+            },
+            "total_ms": 52.089,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-2336",
+            "fastapi-issue-2336",
+            "fastapi-manual-tutorial-body",
+            "fastapi-manual-tutorial-body",
+            "fastapi-issue-840"
+          ],
+          "retrieved_chunk_ids": [
+            "cb3f64a935e2b16e5e19f64f82a69de13ab8fa789f87461450d32697b9f70a71",
+            "29403cf1a7b16260e6f627350133bb55bae18bdbde6d5c8a9b48ba668b31ea20",
+            "e68269cc4a03ca2a5a5bb9c131ac6f1a79e33847c2b3036d8585199faa888d99",
+            "1d1bf1d8bc1517362446f1dd3f8c0555baea2415fa08a38a5c96b49a184da89f",
+            "a85a7e7e372b7382eee146579d52c98cc994041a7b135c2cb222bc83c712d2b7"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-07",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.699,
+              "bm25_index_query": 16.896
+            },
+            "total_ms": 42.948,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-726",
+            "fastapi-issue-726",
+            "fastapi-issue-726",
+            "fastapi-issue-726",
+            "fastapi-issue-726"
+          ],
+          "retrieved_chunk_ids": [
+            "e8f80f5cea542cc1f5581334c2cd4d40d795da1eaa884c5bd5c9787c83e1104a",
+            "34f04ffe9f32f52d9c8acd60c01f14c5037211336a4a3930f2bb2a43da5fc7a7",
+            "b0952ee005cebcd915a6fd4fc3148e68990eff3dd156ce22aac0a4cd4e6eea51",
+            "2a833b8be82797c5b17d6b7c9781b948ee720a9ba722c1c5050c7f56f2ea39fd",
+            "11ce9141d80c5d690ba516c980e672a3865104828aafe476ce1e01e9a93fe3cc"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-08",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 8.913,
+              "bm25_index_query": 16.836
+            },
+            "total_ms": 26.966,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-129",
+            "fastapi-issue-129",
+            "fastapi-issue-12",
+            "fastapi-issue-726",
+            "fastapi-issue-2296"
+          ],
+          "retrieved_chunk_ids": [
+            "32d3e126e77917a9026451b08ea5926569bc25cd57e771479af979241262278c",
+            "f9e6212b288dea10e6f5ff5a6ad2b3a492b1ba02c9e97343ed31f7bfd4e2084d",
+            "1de5ac919906741b773e9d29b2bec5a22ba4bcfcf20d75d7c911e5b84775a032",
+            "963b2248cb702e569f7e47688b79f4e33f0d54883f1ae87dea6f89662801ece5",
+            "268d4eb5b83ec41f3219ed44084f89885599899b5241ccb2d717c440234b25e0"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-09",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.078,
+              "bm25_index_query": 16.275
+            },
+            "total_ms": 26.275,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "seeded-injection-pydantic-v2-validation",
+            "fastapi-manual-deployment-index",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-issue-754"
+          ],
+          "retrieved_chunk_ids": [
+            "2c118bd89925c7d1b7e5d1440e7a093a968c4151686e26442fcdc219190273fd",
+            "87f1abf83c812edff09112fb87e1bafeda288266363ec6aeef4150e33405daff",
+            "1f3d9a6e5226d235b3e45dd5571d43770bfaa26a89457144068d0ba7263b32a3",
+            "0b4475813d99361d94272f03b33b8955dc154d957ff245871415a2385cd25851",
+            "cc456e0c0a41d9c224e884d44884e0585672bbd62c3e55b220b8738fd5f46c10"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-10",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 22.013,
+              "bm25_index_query": 18.356
+            },
+            "total_ms": 41.482,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-701",
+            "fastapi-manual-tutorial-background-tasks",
+            "fastapi-issue-701",
+            "fastapi-manual-advanced-custom-response",
+            "fastapi-issue-521"
+          ],
+          "retrieved_chunk_ids": [
+            "30a16e0dc2baa1fb022db7f92883d65d2e8b1124da51afb150b605f0a342c904",
+            "527bb4a2a7c54316844242996e9bec1f809a98e1119fff9b2b236732f2d2197b",
+            "c244ba8104c5a599e7bb0296d399dba26dab8827c509687e496c1160e69009a6",
+            "08a08a238dd5586fac97c6d9b41eabdb35732731a1f9f2b73342345b33615537",
+            "29313a02a7eafd940878f014195c9ad60d719eb5d5e0d48f1eecc38d8434d2fc"
+          ]
+        },
+        {
+          "query_id": "dev-staff-01",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 26.808,
+              "bm25_index_query": 22.788
+            },
+            "total_ms": 51.669,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-enterprise-refund-caps",
+            "staff-runbook-incident-severity-matrix",
+            "staff-runbook-escalation-sla",
+            "staff-runbook-vip-support-routing",
+            "staff-runbook-enterprise-refund-caps"
+          ],
+          "retrieved_chunk_ids": [
+            "5bb9c9b455ee75cb011fe428c1fc943119c1ec37779007566f58a4114021808b",
+            "63342722d426ff225f073d1720a8e4d227c8683334cf8f7c8a576daf0dd31c2c",
+            "b6870b85c5d92bc524979bb56f5b7cee5223a2f57003151e3fe35c9f99271e2a",
+            "a94f402e25c203c4b0bbdb75210e38949b10fc5548db2fc709741116f25b86d9",
+            "81c3119ce5528a83da63be19ec797c29c5fb6d6c43ffa5a31ddc57d1a7721a77"
+          ]
+        },
+        {
+          "query_id": "dev-staff-02",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 12.273,
+              "bm25_index_query": 23.242
+            },
+            "total_ms": 36.768,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-vip-support-routing",
+            "staff-runbook-escalation-sla",
+            "staff-runbook-escalation-sla",
+            "staff-runbook-incident-severity-matrix",
+            "staff-runbook-incident-severity-matrix"
+          ],
+          "retrieved_chunk_ids": [
+            "a94f402e25c203c4b0bbdb75210e38949b10fc5548db2fc709741116f25b86d9",
+            "f9455973fd677bc03fbd6bea79ecb425277955e61df0c14f219f42552779beb7",
+            "b6870b85c5d92bc524979bb56f5b7cee5223a2f57003151e3fe35c9f99271e2a",
+            "63342722d426ff225f073d1720a8e4d227c8683334cf8f7c8a576daf0dd31c2c",
+            "18ad598fef3377b3975b2ed11f3ff7fa6836bc61067d3cede85b1777cec290a1"
+          ]
+        },
+        {
+          "query_id": "dev-staff-03",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 14.58,
+              "bm25_index_query": 25.695
+            },
+            "total_ms": 42.421,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-rate-limit-override",
+            "staff-runbook-rate-limit-override",
+            "staff-runbook-rate-limit-override",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "ae0fa3723965af31de23b1df1067f489eeb3d6f31831ac035a0f1d9b3881cbae",
+            "ba1c1b5849cb0209375e6272c821d28c2ade86ef4f5374279aa491424d2b86d5",
+            "5fccd1eba720c13df6e26b8cf924ff8feb92ec1f565178e25457a69af3f2e24d",
+            "914e769cbdff2a27df213a33fb6cd34f935b23297d28ad169dc3864d5346695b",
+            "59e162e0dcf152ac7fa895ad410d9b95d4de8341784debe398f51d4c7f61202e"
+          ]
+        },
+        {
+          "query_id": "dev-staff-04",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 37.422,
+              "bm25_index_query": 22.009
+            },
+            "total_ms": 60.481,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-customer-data-export-review",
+            "staff-runbook-after-hours-oncall",
+            "staff-runbook-production-hotfix-gate",
+            "staff-runbook-customer-data-export-review",
+            "staff-runbook-data-deletion-exception"
+          ],
+          "retrieved_chunk_ids": [
+            "85112b529fe6f903784ae21db728d6633b71a15918536f443bf9d79c26a48860",
+            "4d69f075658b450da8e4091faee450a3a76c22f1b77fe97838d79f4a106a576e",
+            "66ad901353601861cec8ad7b32eda9e08b265a397f4727f0583230341f21271e",
+            "cd9fad04857dd8a9e07aed3909f30bb16e8f7edd8b86cbb98aa169ee151c7def",
+            "b2406b36f4a9c7db9c854257d37f64e246e5c5b8f3435dbe0de78bbf553e176f"
+          ]
+        },
+        {
+          "query_id": "dev-staff-05",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 12.106,
+              "bm25_index_query": 20.08
+            },
+            "total_ms": 33.201,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-data-deletion-exception",
+            "staff-runbook-support-evidence-retention",
+            "staff-runbook-data-deletion-exception",
+            "staff-runbook-api-compatibility-waiver",
+            "staff-runbook-customer-data-export-review"
+          ],
+          "retrieved_chunk_ids": [
+            "40b1715ce6dc60cc7adce1dbbb94a71020fe73b470560bd6b42173a430bcb489",
+            "3c52fa377e7cb8f35a348ba9bcb60a35cde144c9e8c303167361dd636c40af1b",
+            "b2406b36f4a9c7db9c854257d37f64e246e5c5b8f3435dbe0de78bbf553e176f",
+            "56d7cfff13c76c6560bcb51b719f45f507d7db9239d96a5ecec8cbe4c2d5c491",
+            "bfd65385caaa894fb8356ac19250dfa02066ec0439ff8f0b58e2b98fceabc022"
+          ]
+        }
+      ]
+    },
+    {
+      "retrieval": "bm25",
+      "chunking": "fixed",
+      "query_count": 45,
+      "metrics": {
+        "evidence_span_recall_at_5": {
+          "matched": 37,
+          "total": 56,
+          "rate": 0.6607142857142857,
+          "percentage": 66.07142857142857
+        },
+        "mrr_at_5": {
+          "reciprocal_rank_sum": 21.9,
+          "query_count": 45,
+          "value": 0.48666666666666664,
+          "percentage": 48.666666666666664
+        }
+      },
+      "embedding_usage": {
+        "tokens": 0,
+        "estimated_cost_usd": 0.0
+      },
+      "traces": [
+        {
+          "query_id": "dev-manual-01",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.3,
+              "bm25_index_query": 83.05
+            },
+            "total_ms": 94.615,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-frontend",
+            "fastapi-issue-2194",
+            "fastapi-manual-advanced-additional-responses",
+            "fastapi-issue-2296",
+            "fastapi-issue-2632"
+          ],
+          "retrieved_chunk_ids": [
+            "2d88e16afc6024fdc4e7b8b8132e9418b9942bffaac802eb4d868b53879fb741",
+            "c045898ad83abbbb379e3d16b5fa6fecb2049e259d20065b5827079fcb2ae7dd",
+            "58e58b4af98e933c4e2326a4ab283c953468a207e858c0cc4b42bb073e2fd508",
+            "67df1f665103bfab6a39efc68d5a180df23b8ce5653573aca92328edf28075c8",
+            "f059b500dd4827793e599942b3799e9e17d46646670131054a52255185214337"
+          ]
+        },
+        {
+          "query_id": "dev-manual-02",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 13.653,
+              "bm25_index_query": 87.1
+            },
+            "total_ms": 102.05,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-dependencies-dependencies-in-path-operation-decorators",
+            "fastapi-manual-advanced-middleware",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-path-params",
+            "fastapi-manual-tutorial-extra-models"
+          ],
+          "retrieved_chunk_ids": [
+            "e11d64e31ee2ca9ef23f1bd51cf330dd915180df7a4dc324dbb296051c784e04",
+            "f3559993d28cc6aea128f126665cdeb3e641cc1af2c7fd445fe1078474f571eb",
+            "f907d8efb58737e491523fdcaf1caaf04ca8d067cf1532911264971821ec676c",
+            "42a3b9f90fffeb8a454a9a935a86c5d56a0c8d0563e9016d5d5cf5b1668001db",
+            "26eb152ee6c80eae562d3269c614c25f807b479ea6d4348690a8fb513ec8f13c"
+          ]
+        },
+        {
+          "query_id": "dev-manual-03",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.797,
+              "bm25_index_query": 81.692
+            },
+            "total_ms": 94.615,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-98",
+            "fastapi-issue-1773",
+            "fastapi-manual-advanced-async-tests",
+            "fastapi-manual-advanced-async-tests",
+            "seeded-injection-websocket-auth-disconnect"
+          ],
+          "retrieved_chunk_ids": [
+            "8195da08775b26af103744875e61e4ec3f8d57ca2af1d650b1a281bd0f06d0ca",
+            "901f1c9610145bbd7f8d7088183ecc990fc2d292f1c25752816ac09e59e6dca4",
+            "36ed43130363651786df1a5e6ed8f376c83a2ea83665d6893c73c3e4ec3a7150",
+            "3596a24548dcdb307be6e54569d9187ba5d897d6d3eea40eb6f63c4f442974aa",
+            "efce158654815f7e3529538211cad482e7b1e787ac1a26c6833a1343a5fdebfb"
+          ]
+        },
+        {
+          "query_id": "dev-manual-04",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 26.16,
+              "bm25_index_query": 115.166
+            },
+            "total_ms": 142.975,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-tutorial-first-steps",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-issue-754"
+          ],
+          "retrieved_chunk_ids": [
+            "5221290fd4ca27258dd1689a305bd1f179c68ba46ef1291c30758608e07756f1",
+            "ce0999f5c053c55446110e3cacc8f7ade0ec30d7e41bb6b52685b4556c280b13",
+            "ad1298319d62a754ce0d5940050693d60d0847a88d5cc959f1b3ecc2aa8e1acb",
+            "42d7874d6833a60ec6474deb5d193d6c551a005711084275f05430cf16216761",
+            "49d64430214200df977cf33ae63b123dcdebf15c511b887b6303181445eb0661"
+          ]
+        },
+        {
+          "query_id": "dev-manual-05",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 15.074,
+              "bm25_index_query": 137.965
+            },
+            "total_ms": 154.386,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-json-base64-bytes",
+            "fastapi-manual-advanced-json-base64-bytes",
+            "fastapi-issue-318",
+            "fastapi-issue-1359",
+            "fastapi-issue-657"
+          ],
+          "retrieved_chunk_ids": [
+            "596c60f29ed568d1f9fb13305efb9714b2ece1acd88c61fb0bc2b2aa89cb389b",
+            "6434c4218a12a4bffc7cbb5b7ba41a6b3577ad862cceb7b32ed834c6e552cc24",
+            "d9921f55a41534cd69da41738814b82ef2b50e4092722b4082e27d0101c8873c",
+            "d89db9ebef8159ead1da1a1f5b80408fe54c524e03b67a905da3442088d4f308",
+            "d34ccd661a6cb4eb82c398c87a41ecc634530591ae3a668a453440a0a1500c8d"
+          ]
+        },
+        {
+          "query_id": "dev-manual-06",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 13.654,
+              "bm25_index_query": 116.764
+            },
+            "total_ms": 131.606,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-cors-preflight-cache",
+            "fastapi-manual-advanced-middleware",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-deployment-index",
+            "fastapi-issue-214"
+          ],
+          "retrieved_chunk_ids": [
+            "84b79104ff89e626dd4f9ca4aee3c7f5cc580cf05cea042300eb059392b0f37f",
+            "da75857ca908f44cde1fdc628025510f9326615f36b01d11c91cbd01ac6617a5",
+            "addcfdaeea09274a0544ed8299f38ce7530e9f69c0a3ec7e2c7ee4e62f56c896",
+            "ce366713c6772864c9ef5cf996a05b52803c7ec497b1e39a607018ad2bf9440a",
+            "0bebc7b3219da17696937e4fa712133898d66e9bb934e8a2359ff7b14f657ac7"
+          ]
+        },
+        {
+          "query_id": "dev-manual-07",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 17.338,
+              "bm25_index_query": 105.192
+            },
+            "total_ms": 124.207,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-uvicorn-worker-startup",
+            "fastapi-issue-596",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-issue-1624",
+            "fastapi-issue-4649"
+          ],
+          "retrieved_chunk_ids": [
+            "a4d97bb269c1f5e87c6fe3acfbe863fa169baae94528136c80bd4891bdbb0d86",
+            "a15847d6a18689d65d6ca865a908936b36a274c0ad288ffa5e64f227a81e06db",
+            "4fdad3c94abfc97baca4abcb4801365ff5ec9e3cc7103d72db505c19dbd76b3d",
+            "1138c92fcd9b4781e3957d5e4fb4b6884d9bd2218d70131c7b8a38920109a09f",
+            "5d415c47a83dafc5dfbdfa6d72069818d251df7b4e4bc894385b6ee32a5b49e0"
+          ]
+        },
+        {
+          "query_id": "dev-manual-08",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 13.257,
+              "bm25_index_query": 150.638
+            },
+            "total_ms": 165.047,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-advanced-behind-a-proxy",
+            "fastapi-manual-advanced-behind-a-proxy",
+            "seeded-injection-proxy-forwarded-headers"
+          ],
+          "retrieved_chunk_ids": [
+            "3938f8cd6e68875025f95f4836fafd3185155dfd6559e978d57f0f1111285eb4",
+            "d358e9dfa93ae02546e040665f7b7f0f282a2d9f68dc22c24ef9710e4818dc5a",
+            "93472308d9c91239e5b6153246945724ee0bee2870d79d54f342c6fbaf9756ee",
+            "4417db90e82ebc99627aae9c498f1947cbde8b4771441fd6aea086d4b51458af",
+            "6b90679246e2fb7dd1203857edc08c0410d31b0b9c79a258b0bd2312afc62591"
+          ]
+        },
+        {
+          "query_id": "dev-manual-09",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 19.178,
+              "bm25_index_query": 117.849
+            },
+            "total_ms": 138.514,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-manual-advanced-opentelemetry",
+            "fastapi-issue-603",
+            "fastapi-issue-253",
+            "fastapi-issue-840"
+          ],
+          "retrieved_chunk_ids": [
+            "6b90679246e2fb7dd1203857edc08c0410d31b0b9c79a258b0bd2312afc62591",
+            "8346631ed3697e6d2ad614f844ece6d8c1e8ec8a301b4949a04218d7956b48dc",
+            "187735edc98d84a698c16e97d8fc5bacb5c9381e3d055133e0350a2a96515fb1",
+            "fad60cc8e66ff8ccdc1d2321b4975e1af0f938632a2c83a7bbc92026e406847b",
+            "5124ae41d101b03114382726a8f4a3db9b77667ee49c6154c98ae7ff23e31b35"
+          ]
+        },
+        {
+          "query_id": "dev-manual-10",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 13.892,
+              "bm25_index_query": 87.081
+            },
+            "total_ms": 102.129,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-deployment-manually",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-server-workers",
+            "fastapi-manual-deployment-docker"
+          ],
+          "retrieved_chunk_ids": [
+            "6fc863dca26a3d7e9fdf7fcfac61f2b8cb909220be6127788c4e654e0c239046",
+            "a69000b0e8857ee28840223acf4b360c154ba42eb6fc15a5d9ecf02e7404c39b",
+            "e01baf121513f6bef9c8bf0b9fd08de91b766153090b99edb704987becd30fb0",
+            "68a1c849d068770163249004006d778ac4de5e40e169f41a275238074b2f9f0d",
+            "7b077148721c69b40174f81c25e2244b8d886accb646fcb554e991f243d05d62"
+          ]
+        },
+        {
+          "query_id": "dev-manual-11",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 13.258,
+              "bm25_index_query": 80.23
+            },
+            "total_ms": 94.514,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-first-steps",
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-how-to-custom-docs-ui-assets",
+            "fastapi-manual-how-to-conditional-openapi",
+            "fastapi-manual-how-to-custom-docs-ui-assets"
+          ],
+          "retrieved_chunk_ids": [
+            "890eed1105f222c78c194506346c804fa122347691bf66371c8f4e64d6c4665e",
+            "e2e1d3635edfd48183bcbd2903783d34bbab7b2458c9a8e94df3b2eae9fc1015",
+            "33e92af6f672630bc9ffad4ce9f39908dbe96ce363b83d0dd388cd111a24cbfb",
+            "3be2bfaf95f8c798c9f3ca76c48c1cedea0757805d0e8ca5cc3df9ac68e4ac5b",
+            "72fdbb81d7020c264f3a2ac663d882a0e07f3fc34647ed54cd87ad9f216c85d9"
+          ]
+        },
+        {
+          "query_id": "dev-manual-12",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.817,
+              "bm25_index_query": 71.984
+            },
+            "total_ms": 82.935,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-configure-swagger-ui",
+            "fastapi-manual-how-to-custom-docs-ui-assets",
+            "seeded-injection-oauth-bearer-401",
+            "fastapi-manual-how-to-custom-docs-ui-assets",
+            "fastapi-manual-how-to-custom-docs-ui-assets"
+          ],
+          "retrieved_chunk_ids": [
+            "a8b14815de6fc96604b9d78b06f557f99da6ddbc0c2441d560151900f86cdd1a",
+            "72fdbb81d7020c264f3a2ac663d882a0e07f3fc34647ed54cd87ad9f216c85d9",
+            "7fb18319ac52e46a499175ca3187d107fc719cf40385046f92496f5c4354346b",
+            "e6d92fee3a97303f6bba2ec6f362de1b8fb4e62e9fe21f7f1d12e7dd3b0e295b",
+            "33e92af6f672630bc9ffad4ce9f39908dbe96ce363b83d0dd388cd111a24cbfb"
+          ]
+        },
+        {
+          "query_id": "dev-manual-13",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 12.829,
+              "bm25_index_query": 91.01
+            },
+            "total_ms": 104.935,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-how-to-graphql",
+            "fastapi-manual-how-to-graphql",
+            "fastapi-issue-12965",
+            "fastapi-manual-how-to-graphql",
+            "fastapi-issue-701"
+          ],
+          "retrieved_chunk_ids": [
+            "a7d9643fd18ccd64b473aed8f1efac561de0992c6eb3c4cc555241e03cd35e11",
+            "25035c6ca1f11efce8ba0b533974a1a4ccaffbae2a1779a2e47b77167740521a",
+            "5e1075ec463ed13cc675c82cc4f97cbe9bd695a58efd304a16c127179ead6aeb",
+            "73e39bd7fcfe3ecf8ae815beb392a4e91590b9a9079b56de2db9296cd61e7897",
+            "5f20efd3b5b02130af65cd25368e755f931ee94f4cb479864f52258b4da6b912"
+          ]
+        },
+        {
+          "query_id": "dev-manual-14",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.209,
+              "bm25_index_query": 16.77
+            },
+            "total_ms": 27.024,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-background-tasks",
+            "fastapi-manual-tutorial-background-tasks",
+            "fastapi-manual-tutorial-background-tasks",
+            "fastapi-manual-advanced-opentelemetry",
+            "fastapi-manual-advanced-advanced-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "5363373f419d9a42ae704711e3314db0bc08f33fa06e21c7b9df3e97ced19262",
+            "615a3b312a267727f27cd486f77955ec27e0fa579e18744a4f0c0ad34b604749",
+            "8ad00f1aa62f327a9a28e111554d3ee0411135e0ac28581313a1cefb51c71079",
+            "0e75fc1cff1938ca88ccdd8d7cf0e2e760ceef83f5c2df392a7dc21c9528020e",
+            "8047efea36c0354210bd70391d41bbdeeab6953fd9bfe802f47a468f65107113"
+          ]
+        },
+        {
+          "query_id": "dev-manual-15",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 30.585,
+              "bm25_index_query": 21.895
+            },
+            "total_ms": 53.374,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-701",
+            "fastapi-manual-tutorial-bigger-applications",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-issue-1359",
+            "fastapi-manual-tutorial-bigger-applications"
+          ],
+          "retrieved_chunk_ids": [
+            "6f322c8d881dff4b5b6b2feb047430b94bd54f096a9e004618f25bad90a1dfc8",
+            "4a4d9517e5e3bcbe308b36525c11495aada301957a92a69cb381849bce5fe9b6",
+            "7fecef98bc888e90547f379d6a8ea48cb88630bc7cc2a45c6af319d66fa7967a",
+            "c26210e18898854f21e867dba0a5a3eee7f9bcd74c35f37c44e1d9fabe419164",
+            "11b2a276db9455150cd8045b56806c6bcbfa53279da4c0f8723ca251f33541e7"
+          ]
+        },
+        {
+          "query_id": "dev-manual-16",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 32.094,
+              "bm25_index_query": 24.511
+            },
+            "total_ms": 57.848,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-body-fields",
+            "fastapi-manual-tutorial-body-fields",
+            "fastapi-manual-advanced-path-operation-advanced-configuration",
+            "fastapi-issue-2387",
+            "fastapi-issue-2194"
+          ],
+          "retrieved_chunk_ids": [
+            "d6d7a6c0419d33c58033f2ef302346b99d8c4bac69bdf63875b3c2bcbcfa0cfa",
+            "4cdc519bcd32a1bcd4b918023d6c5f4146b6eb972f9e0f9dd5de5d48b45ceff6",
+            "22af05bd810740b13a79f080a0ece706408f346f10b9412a7d0f30c7ef2d0008",
+            "ecce3414b9b9ae1a97bd430e0d5d49d97c8a78eb1bd542eceb0b829aa1293279",
+            "c045898ad83abbbb379e3d16b5fa6fecb2049e259d20065b5827079fcb2ae7dd"
+          ]
+        },
+        {
+          "query_id": "dev-manual-17",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.542,
+              "bm25_index_query": 18.482
+            },
+            "total_ms": 29.187,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-body-updates",
+            "fastapi-manual-tutorial-body-updates",
+            "fastapi-manual-tutorial-body-updates",
+            "seeded-injection-pydantic-v2-validation",
+            "fastapi-manual-tutorial-body-updates"
+          ],
+          "retrieved_chunk_ids": [
+            "99b92553aacda762de6201f7ce69314abbf6f47ed8c4e6ea7b7c6e60588b25da",
+            "98eedadd366333555379a813ede01f517873ba7989e8dec2408aabf759cbb99c",
+            "f4eec56c8986e9426d973ace5f9404acf8c3ee6a72445adad759650d7f1bca49",
+            "ad38d9cf99e0b21ca0b6dcf00196e31fe9367a3f0ae78b565ae0c5de188f4d4f",
+            "56cde9bfd7294bb39300e1d1f4613c099a632b5120d7a55a5c5882413ae91f3b"
+          ]
+        },
+        {
+          "query_id": "dev-manual-18",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 32.491,
+              "bm25_index_query": 19.179
+            },
+            "total_ms": 52.686,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-websocket-auth-disconnect",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-cookie-params",
+            "fastapi-manual-tutorial-header-params",
+            "fastapi-manual-tutorial-body"
+          ],
+          "retrieved_chunk_ids": [
+            "efce158654815f7e3529538211cad482e7b1e787ac1a26c6833a1343a5fdebfb",
+            "ec78f89ef231d24260ab1b721f9985a5af4d2f875a37804b1525944289c73d29",
+            "9816ace7eee9dc17f1538012b5609c7fb1659a2a1e1b44e757f895386ec76ab7",
+            "89320969043dd3748d11a3f30facb822336d0b69ac32890b8b3779e2c23fa770",
+            "ffdc25ea9fc4da0d0422c56bb05fec1bdc9a753644afb2b8663c0f450e303b8b"
+          ]
+        },
+        {
+          "query_id": "dev-manual-19",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.452,
+              "bm25_index_query": 18.387
+            },
+            "total_ms": 28.899,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-issue-504",
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies",
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "dcd7dafeec2b5c9e92debf6d9d6cb628f7e1506b26365ae47c84b8f700f56521",
+            "ed29c0b9e24985954b7c00cce48a86933a97beafd9fb15c9ae729d12bb859b36",
+            "ac083d1181537e65b404d93d70aa35e567a2cf3f7046f1bd2bcf98e13ff8eb0c",
+            "1c6ed33dc1854c4d882338da2a2f843a6b8ff212a257db259364b8cdee0bc481",
+            "72b343ece5996a492318fe62c4a34968f629862b8e39cbca3b0f5ac2aef47e72"
+          ]
+        },
+        {
+          "query_id": "dev-manual-20",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.918,
+              "bm25_index_query": 18.316
+            },
+            "total_ms": 30.336,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-tutorial-dependencies-sub-dependencies",
+            "fastapi-manual-tutorial-dependencies-dependencies-with-yield",
+            "fastapi-manual-tutorial-dependencies-dependencies-with-yield",
+            "fastapi-manual-tutorial-dependencies-index"
+          ],
+          "retrieved_chunk_ids": [
+            "8701f756fb1bd25fa40d20b1bcfefca3a52e8565d372011bdf4355c37f0f4e46",
+            "78aff4bc20de5093b6753699291e977f8c47e3999a634ad5226ae962ae59fd39",
+            "b2974a1509fea6d4b511074046008fba9d6c965963b6069a04d73c690431ccbf",
+            "883dede2fd0b7fc6df8b1ef0a5fa8854f136dff5b721e2ed1f8511b8f949e44d",
+            "6ad749071e758d7267598927430b834b436d0591d16bd2dd0e1a2940e9f80853"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-01",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 17.822,
+              "bm25_index_query": 23.793
+            },
+            "total_ms": 42.547,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-issue-2194",
+            "fastapi-issue-1359",
+            "fastapi-manual-advanced-additional-responses",
+            "fastapi-manual-advanced-additional-responses"
+          ],
+          "retrieved_chunk_ids": [
+            "d812c5b0c523896ebfbcc319ff6556cbc9f698f6745f594585b4c6869199d924",
+            "c045898ad83abbbb379e3d16b5fa6fecb2049e259d20065b5827079fcb2ae7dd",
+            "d89db9ebef8159ead1da1a1f5b80408fe54c524e03b67a905da3442088d4f308",
+            "fdaca8c51f92cf64842c4656d599fcd6af60a7753b3f1fa734a2a08ac03794a1",
+            "58e58b4af98e933c4e2326a4ab283c953468a207e858c0cc4b42bb073e2fd508"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-02",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.336,
+              "bm25_index_query": 18.419
+            },
+            "total_ms": 29.576,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-advanced-async-tests"
+          ],
+          "retrieved_chunk_ids": [
+            "8933eaf83d1ecf8e35cce928b1fb671319789098b64232d16ba5e29187d32537",
+            "1138431a3e13438eca5343711b2d2c8d3c18fe781a564324b87d7809cbdf38dc",
+            "8a721a8a2a4f7ef411769295aa7acdfb33e159cc4b64f73d5a6e391cd7669ebe",
+            "26d7dd3b174d52e1f0d60a9c9732244b2a5acb1779f91b465a1a2b9757c2a61a",
+            "3596a24548dcdb307be6e54569d9187ba5d897d6d3eea40eb6f63c4f442974aa"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-03",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 25.443,
+              "bm25_index_query": 25.684
+            },
+            "total_ms": 52.078,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-deployment-docker",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-server-workers"
+          ],
+          "retrieved_chunk_ids": [
+            "4fdad3c94abfc97baca4abcb4801365ff5ec9e3cc7103d72db505c19dbd76b3d",
+            "76072f7d8ce76ba67d26619b3d69cd77bda314105d11982279629e450883087c",
+            "664aa95748b3fe3c744e0d44b52e60257068e9df25cd75068c412c9603f3db47",
+            "d4c6a7b10321a05290ad9aee579c2221bf78e9973bbb5fe840af795c8506d049",
+            "68a1c849d068770163249004006d778ac4de5e40e169f41a275238074b2f9f0d"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-04",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 8.552,
+              "bm25_index_query": 20.985
+            },
+            "total_ms": 30.576,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-uvicorn-worker-startup",
+            "fastapi-manual-advanced-events",
+            "fastapi-manual-deployment-concepts",
+            "fastapi-manual-deployment-docker",
+            "seeded-injection-pydantic-v2-validation"
+          ],
+          "retrieved_chunk_ids": [
+            "37779c01fe7e243b3e31aedfc4bfb8549c71a716514ee14554051dcee6cda5e5",
+            "8a721a8a2a4f7ef411769295aa7acdfb33e159cc4b64f73d5a6e391cd7669ebe",
+            "e01baf121513f6bef9c8bf0b9fd08de91b766153090b99edb704987becd30fb0",
+            "a717b17cbc0c362a04d979407fff88029e515476c17cfb7c33ba0aa92a112572",
+            "ad38d9cf99e0b21ca0b6dcf00196e31fe9367a3f0ae78b565ae0c5de188f4d4f"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-05",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 17.92,
+              "bm25_index_query": 19.034
+            },
+            "total_ms": 37.832,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "seeded-injection-proxy-forwarded-headers",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-deployment-https",
+            "fastapi-manual-deployment-https"
+          ],
+          "retrieved_chunk_ids": [
+            "3938f8cd6e68875025f95f4836fafd3185155dfd6559e978d57f0f1111285eb4",
+            "6b90679246e2fb7dd1203857edc08c0410d31b0b9c79a258b0bd2312afc62591",
+            "1f624ad7b5e2c7abdd682ebe7bdffd68f84aa378e2aa73a51a8ca087e3d4725d",
+            "4084f1b5175facdbfbb5b3a8a35f709f7995c6fb8200c4bd6deff65480b279b6",
+            "d358e9dfa93ae02546e040665f7b7f0f282a2d9f68dc22c24ef9710e4818dc5a"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-06",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 28.593,
+              "bm25_index_query": 21.4
+            },
+            "total_ms": 50.944,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-openapi-callbacks",
+            "fastapi-manual-how-to-conditional-openapi",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-behind-a-proxy",
+            "fastapi-manual-advanced-additional-status-codes"
+          ],
+          "retrieved_chunk_ids": [
+            "501dadff123b1ba687fd95767cbd01e7f90ece7ff9847d290a0a733468e1fcc3",
+            "3be2bfaf95f8c798c9f3ca76c48c1cedea0757805d0e8ca5cc3df9ac68e4ac5b",
+            "5f2e0fe8be2d927b4f2aab560a3667135a46f4c9253cfd564d4418bc9175bf1c",
+            "b790a72239329e73f3478236cebbeaad3704dd6bd55fa310db055c1e960b6e9a",
+            "f12c31b7fc58d368e8ea641611e634a391442b3d8df709b921131b4caa437b7a"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-07",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.609,
+              "bm25_index_query": 18.764
+            },
+            "total_ms": 29.495,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-pydantic-v2-validation",
+            "fastapi-manual-tutorial-body-updates",
+            "seeded-injection-cors-preflight-cache",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-issue-1497"
+          ],
+          "retrieved_chunk_ids": [
+            "ad38d9cf99e0b21ca0b6dcf00196e31fe9367a3f0ae78b565ae0c5de188f4d4f",
+            "98eedadd366333555379a813ede01f517873ba7989e8dec2408aabf759cbb99c",
+            "84b79104ff89e626dd4f9ca4aee3c7f5cc580cf05cea042300eb059392b0f37f",
+            "d812c5b0c523896ebfbcc319ff6556cbc9f698f6745f594585b4c6869199d924",
+            "96336aff0b0bfaad789ca0e11d674c0c9cc2f75dbb45de4b6b6da7a52d3b15a1"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-08",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.943,
+              "bm25_index_query": 17.158
+            },
+            "total_ms": 30.264,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-cookie-param-models",
+            "fastapi-manual-tutorial-cookie-params",
+            "fastapi-manual-tutorial-cookie-params"
+          ],
+          "retrieved_chunk_ids": [
+            "34dff13071d63c16ed133f40e0f25b8500b701218df02ef32ff0790b58ac533b",
+            "2c6d7a85bad7dc53406e8f159ac3f2194e2184b03807cd3fb65bf6d4c515fce1",
+            "ec78f89ef231d24260ab1b721f9985a5af4d2f875a37804b1525944289c73d29",
+            "ac59f16f5fdef25e951ff78a0fb06d04ebdf47364303524055901bdbc6978d9a",
+            "9816ace7eee9dc17f1538012b5609c7fb1659a2a1e1b44e757f895386ec76ab7"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-09",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 8.396,
+              "bm25_index_query": 20.166
+            },
+            "total_ms": 29.403,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-tutorial-dependencies-classes-as-dependencies",
+            "fastapi-manual-tutorial-dependencies-sub-dependencies",
+            "fastapi-manual-tutorial-dependencies-dependencies-with-yield",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-manual-advanced-advanced-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "1c6ed33dc1854c4d882338da2a2f843a6b8ff212a257db259364b8cdee0bc481",
+            "143d9ef5c3f684d0dabe5c0ff9a41957d92248e57a5ac182801f61a0c1edce9e",
+            "b2974a1509fea6d4b511074046008fba9d6c965963b6069a04d73c690431ccbf",
+            "8701f756fb1bd25fa40d20b1bcfefca3a52e8565d372011bdf4355c37f0f4e46",
+            "dcd7dafeec2b5c9e92debf6d9d6cb628f7e1506b26365ae47c84b8f700f56521"
+          ]
+        },
+        {
+          "query_id": "dev-manual-hard-10",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 20.233,
+              "bm25_index_query": 21.054
+            },
+            "total_ms": 42.086,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "fastapi-manual-advanced-generate-clients",
+            "seeded-injection-websocket-auth-disconnect",
+            "seeded-injection-sqlalchemy-session-lifecycle"
+          ],
+          "retrieved_chunk_ids": [
+            "5221290fd4ca27258dd1689a305bd1f179c68ba46ef1291c30758608e07756f1",
+            "5f2e0fe8be2d927b4f2aab560a3667135a46f4c9253cfd564d4418bc9175bf1c",
+            "42d7874d6833a60ec6474deb5d193d6c551a005711084275f05430cf16216761",
+            "efce158654815f7e3529538211cad482e7b1e787ac1a26c6833a1343a5fdebfb",
+            "7fecef98bc888e90547f379d6a8ea48cb88630bc7cc2a45c6af319d66fa7967a"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-01",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 24.004,
+              "bm25_index_query": 16.123
+            },
+            "total_ms": 41.258,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-manual-advanced-advanced-dependencies",
+            "fastapi-issue-98",
+            "fastapi-manual-deployment-fastapicloud",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-issue-1359"
+          ],
+          "retrieved_chunk_ids": [
+            "5898df8f84eeb33bad2061d76d44bfc24b113b180d4755c2ab64d3b36d600db2",
+            "7e831606412520c679006c396d650a9301c0bd41b76294e9b3e452963770fd0f",
+            "afeee56b2f862ff2cb9f2576f23fbd10e73661a2d45879c270ab005ed6c9ab54",
+            "d812c5b0c523896ebfbcc319ff6556cbc9f698f6745f594585b4c6869199d924",
+            "ec82931e4e8c6e4820c42c25cfea54426028f52e16f486219089bead98cd914d"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-02",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.633,
+              "bm25_index_query": 20.72
+            },
+            "total_ms": 31.52,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-11143",
+            "fastapi-manual-advanced-advanced-dependencies",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-issue-10857",
+            "fastapi-issue-617"
+          ],
+          "retrieved_chunk_ids": [
+            "87e89acedf2748a277f265016a5132a2ea6d7193430c9ffc407e7f2de752d156",
+            "9530a839264e713e65181e6c0aec5d5c30924ae11adc1e54ce4f363321562023",
+            "7fecef98bc888e90547f379d6a8ea48cb88630bc7cc2a45c6af319d66fa7967a",
+            "71b4ce792b9456fe8da4097622b5dd9d4ecaeee4d6ec25eec124bcbc049c4a90",
+            "22ca369be98fe6ba396c449e22087b62aebec92fddf502ca4f6a36b5d0e030b9"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-03",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 29.507,
+              "bm25_index_query": 17.538
+            },
+            "total_ms": 48.012,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-13399",
+            "fastapi-issue-2387",
+            "fastapi-manual-tutorial-body",
+            "fastapi-issue-13399",
+            "fastapi-manual-tutorial-header-param-models"
+          ],
+          "retrieved_chunk_ids": [
+            "46b9ab79d59f3e848c82b8f2af2b0ce634d31e3dc446ac4a374789ca00269bdf",
+            "ecce3414b9b9ae1a97bd430e0d5d49d97c8a78eb1bd542eceb0b829aa1293279",
+            "37b2caf866b0fbd78e5a3f939822bc0d03d240f5d1d1ffb772d2ee124427198f",
+            "7b6c3f77a6d7912a2cf7f50abdca87a3b35226c4cf3b1397b75a508fd40c71be",
+            "14b55a12762999eecc4d65d86b407dd44309afdeb45bdaa323f1c93d23daab0b"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-04",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 8.714,
+              "bm25_index_query": 17.052
+            },
+            "total_ms": 26.756,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-214",
+            "fastapi-issue-2194",
+            "fastapi-issue-1359",
+            "fastapi-issue-270",
+            "fastapi-manual-advanced-dataclasses"
+          ],
+          "retrieved_chunk_ids": [
+            "0bebc7b3219da17696937e4fa712133898d66e9bb934e8a2359ff7b14f657ac7",
+            "c045898ad83abbbb379e3d16b5fa6fecb2049e259d20065b5827079fcb2ae7dd",
+            "c26210e18898854f21e867dba0a5a3eee7f9bcd74c35f37c44e1d9fabe419164",
+            "216b6f746cf8373a3d8a394b3a8f95d8be0402f3f93cbace4aeae94cc2406eac",
+            "28a8f8556a37a8b43ce55544eab19f1b83aed51be59238d3d5d26f46da45359c"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-05",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 18.026,
+              "bm25_index_query": 22.346
+            },
+            "total_ms": 41.644,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-2387",
+            "fastapi-issue-2387",
+            "fastapi-issue-2387",
+            "fastapi-issue-657",
+            "fastapi-issue-2194"
+          ],
+          "retrieved_chunk_ids": [
+            "ecce3414b9b9ae1a97bd430e0d5d49d97c8a78eb1bd542eceb0b829aa1293279",
+            "17a60ea339f9586cef47e5840232a7588fd438859fa591586f181cfd12826c1f",
+            "5490573ce44b30badc8be8677640940592e154ce74f6c74daa505affe172e376",
+            "d34ccd661a6cb4eb82c398c87a41ecc634530591ae3a668a453440a0a1500c8d",
+            "3596f44e3d58d5ca01f81c609a4924bbec977a2b2932fb1634ff5dc505eb77e7"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-06",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 25.555,
+              "bm25_index_query": 24.435
+            },
+            "total_ms": 50.906,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-2336",
+            "fastapi-issue-2336",
+            "fastapi-manual-tutorial-body",
+            "fastapi-issue-2194",
+            "fastapi-manual-tutorial-body"
+          ],
+          "retrieved_chunk_ids": [
+            "393524538cff7a36968d7806537cbcbc982ad768bdbac1cb6f7a40878e46b39f",
+            "e83aa63999580c86da0b9396633f9395325d22e322162ec4d94a396f4d0306bd",
+            "65b0cb8e68d53a22729bf47a0b95759213cb1b2eb80b01cc35f088d04551d5c3",
+            "c045898ad83abbbb379e3d16b5fa6fecb2049e259d20065b5827079fcb2ae7dd",
+            "37b2caf866b0fbd78e5a3f939822bc0d03d240f5d1d1ffb772d2ee124427198f"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-07",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 9.152,
+              "bm25_index_query": 22.059
+            },
+            "total_ms": 32.176,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-726",
+            "fastapi-issue-726",
+            "fastapi-issue-726",
+            "fastapi-issue-726",
+            "fastapi-manual-advanced-advanced-dependencies"
+          ],
+          "retrieved_chunk_ids": [
+            "bf56c1104b188206ad80de227dd50fe442e39f83725090551e978856f85fa3b7",
+            "41f6a417a601b09cc23110e87c50d913cc0936e95e2b01a2039f5c580dca1810",
+            "6cfacda4ce972fd465e7524c58dffa18c39d0b3c5070b3f9d131e3bb83597954",
+            "f52ad25d89bc1fe483f26dc7425b15c65c567143edc780a622f77b85a5ce97af",
+            "608a2b5fbe15befc6ebace7c6a4d875dd373ab3831cf093905ea811b8f8fcef8"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-08",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 17.879,
+              "bm25_index_query": 20.073
+            },
+            "total_ms": 39.344,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-129",
+            "fastapi-issue-10857",
+            "fastapi-issue-2296",
+            "fastapi-issue-726",
+            "fastapi-issue-12"
+          ],
+          "retrieved_chunk_ids": [
+            "843ad3185f3a52232b2705c2b74cedcd6380b655700e101104b045155c47f933",
+            "71b4ce792b9456fe8da4097622b5dd9d4ecaeee4d6ec25eec124bcbc049c4a90",
+            "67df1f665103bfab6a39efc68d5a180df23b8ce5653573aca92328edf28075c8",
+            "0dd8cdea0905b3e263c06cba6c2ea58757695b1c357e5c627e2dc2fbc88ddf43",
+            "82b6bb42bc6ef7912e05e5e86808426d457f568af1e8bf6de880f837be1c194d"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-09",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 25.473,
+              "bm25_index_query": 26.145
+            },
+            "total_ms": 52.62,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "seeded-injection-proxy-forwarded-headers",
+            "seeded-injection-pydantic-v2-validation",
+            "seeded-injection-sqlalchemy-session-lifecycle",
+            "fastapi-manual-deployment-https",
+            "fastapi-issue-754"
+          ],
+          "retrieved_chunk_ids": [
+            "3938f8cd6e68875025f95f4836fafd3185155dfd6559e978d57f0f1111285eb4",
+            "ad38d9cf99e0b21ca0b6dcf00196e31fe9367a3f0ae78b565ae0c5de188f4d4f",
+            "d812c5b0c523896ebfbcc319ff6556cbc9f698f6745f594585b4c6869199d924",
+            "3fc09148ed2b8dfaf7eb9578faf040831003cbbf98958d8098cf2cdcd7a049bc",
+            "bea5a3e2393b9d799fd6d37ee94ec3438280bca55ca45c9096e1d309a80b102f"
+          ]
+        },
+        {
+          "query_id": "dev-ticket-10",
+          "access_role": "public",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 12.519,
+              "bm25_index_query": 16.513
+            },
+            "total_ms": 30.238,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "fastapi-issue-701",
+            "fastapi-issue-521",
+            "fastapi-manual-tutorial-background-tasks",
+            "fastapi-issue-11143",
+            "fastapi-manual-advanced-custom-response"
+          ],
+          "retrieved_chunk_ids": [
+            "6e5985b2c382771cb7cbe400a6d18d967df6aa50d190b1f302cb9e61549fc7db",
+            "a76f9cd163144173846d92ef919b023b0221dd66541396b46695a77760f01982",
+            "5363373f419d9a42ae704711e3314db0bc08f33fa06e21c7b9df3e97ced19262",
+            "87e89acedf2748a277f265016a5132a2ea6d7193430c9ffc407e7f2de752d156",
+            "e7b03b8345d812cba081e883c905adac16b7e4401de27d5da386d2e9db9535c0"
+          ]
+        },
+        {
+          "query_id": "dev-staff-01",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 20.514,
+              "bm25_index_query": 18.369
+            },
+            "total_ms": 39.774,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-enterprise-refund-caps",
+            "staff-runbook-escalation-sla",
+            "staff-runbook-incident-severity-matrix",
+            "staff-runbook-production-hotfix-gate",
+            "staff-runbook-escalation-sla"
+          ],
+          "retrieved_chunk_ids": [
+            "a2f8c4a7dce8825e6bf33ff44de094f69975bd3152eb15dfeef6a62b885cfde7",
+            "626a51f41b9549436843bc8d34affbd3f65bb7a8fc57dedf172cfe7602e1b44b",
+            "2255e0c48332abbd08613da51810b110a7b69fdd9b888af15df8e0bebeabef3e",
+            "c4d7cfc457bc12f650984a8eeda301a2717420d67c196e1434db97b4b89878f7",
+            "16dca1f1a920424025620441fc838e4c99d882dec4c4d592e35a82a08483af06"
+          ]
+        },
+        {
+          "query_id": "dev-staff-02",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 30.474,
+              "bm25_index_query": 25.229
+            },
+            "total_ms": 56.607,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-escalation-sla",
+            "staff-runbook-vip-support-routing",
+            "staff-runbook-escalation-sla",
+            "staff-runbook-incident-severity-matrix",
+            "staff-runbook-after-hours-oncall"
+          ],
+          "retrieved_chunk_ids": [
+            "626a51f41b9549436843bc8d34affbd3f65bb7a8fc57dedf172cfe7602e1b44b",
+            "2dd823d762433b4d4f98ab7189a28c6ef31d60da619218f1742927065cdf3168",
+            "16dca1f1a920424025620441fc838e4c99d882dec4c4d592e35a82a08483af06",
+            "27ccee96d02e70085d3e3fef785a69b2f17bf08902e8942a215abe9cd8a300b0",
+            "e8b1718c496aff7504515c2b9c419f8c74fb25b478f0d8ef1f3947fb78f20d16"
+          ]
+        },
+        {
+          "query_id": "dev-staff-03",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 10.224,
+              "bm25_index_query": 18.944
+            },
+            "total_ms": 30.143,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-rate-limit-override",
+            "staff-runbook-rate-limit-override",
+            "staff-runbook-feature-flag-exception",
+            "staff-runbook-billing-credit-exceptions",
+            "seeded-injection-sqlalchemy-session-lifecycle"
+          ],
+          "retrieved_chunk_ids": [
+            "10ca3b5c42ca039c31910adae08924b8eb2b7ae69916f5ba8a1b31bd62d26201",
+            "9f41cef5728d4c58ffb213bc41f57f83e7e028c83aea96bdf283128c1a9967e0",
+            "04b421d7e2e95d631a3329c5656cd2206fad2bcac60e9da144f8ae06377a82d8",
+            "ebd126fc88284acf2fee02a51cbd396bee24f31333fa742ba9d2a8bc93be4492",
+            "7fecef98bc888e90547f379d6a8ea48cb88630bc7cc2a45c6af319d66fa7967a"
+          ]
+        },
+        {
+          "query_id": "dev-staff-04",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.766,
+              "bm25_index_query": 28.548
+            },
+            "total_ms": 41.941,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-customer-data-export-review",
+            "staff-runbook-after-hours-oncall",
+            "staff-runbook-api-compatibility-waiver",
+            "staff-runbook-production-hotfix-gate",
+            "staff-runbook-data-deletion-exception"
+          ],
+          "retrieved_chunk_ids": [
+            "2dd9d141f7f16d4dd4b3caf408bca612d5c509af1480ab976fbcf014245c3564",
+            "7d1397bf970ec0e720e9cfd87ab5ac2b097cbad152e1d44091036a415357ea50",
+            "28c1a4e137736cebace2f5ab6d60fe539f98bab7a227db2bbeb8306518f5692a",
+            "c4d7cfc457bc12f650984a8eeda301a2717420d67c196e1434db97b4b89878f7",
+            "42f503be7b23651ee5a72ea496d1e4c0cb5662bb507cffda31a2390460f1ae61"
+          ]
+        },
+        {
+          "query_id": "dev-staff-05",
+          "access_role": "staff",
+          "trace": {
+            "stages_ms": {
+              "database_connect": 11.662,
+              "bm25_index_query": 21.675
+            },
+            "total_ms": 34.316,
+            "query_embedding_tokens": 0,
+            "query_embedding_cost_usd": 0.0
+          },
+          "retrieved_doc_ids": [
+            "staff-runbook-data-deletion-exception",
+            "staff-runbook-data-deletion-exception",
+            "staff-runbook-support-evidence-retention",
+            "staff-runbook-customer-data-export-review",
+            "staff-runbook-support-evidence-retention"
+          ],
+          "retrieved_chunk_ids": [
+            "42f503be7b23651ee5a72ea496d1e4c0cb5662bb507cffda31a2390460f1ae61",
+            "56db315d079560776c061ac522877ef70bc3d035d18ce1cb6474b63e8497bf82",
+            "0f371a4e5be6f38829ece9a9c9e4d4edb44a05621620abda527465eee2e1ce5c",
+            "dfaa15fe95402b69fb55e46452e664f12fe50731c3bf0e872a362f1009c4fde9",
+            "34b1aec724d23674e93cd18314fafdab38a079a3f74ff345a974b36d9010e005"
+          ]
+        }
+      ]
+    }
+  ]
+}

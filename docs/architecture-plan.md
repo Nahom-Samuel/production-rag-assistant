@@ -1,8 +1,10 @@
-# Phase 0 — Architecture and Plan Confirmation
+# RAG Architecture and Phase 2 Implementation
 
-## Problem and proposed approach
+## Scope
 
-Confirm the RAG corpus, PostgreSQL schema and indexes, Markdown parsing/chunking contract, and `data/raw/` layout before implementation. This phase is architecture-only; no application code or Phase 1 work is included.
+This document records the confirmed corpus, PostgreSQL schema and indexes,
+Markdown parsing/chunking contract, and the Phase 2 retrieval/generation
+implementation. Evaluation in this phase reads `data/eval/dev.jsonl` only.
 
 ## Defaults from `.github/copilot-instructions.md`
 
@@ -17,7 +19,7 @@ Confirm the RAG corpus, PostgreSQL schema and indexes, Markdown parsing/chunking
 - `documents`: stable `document_id`, `corpus` (`manual`, `ticket`, `staff_runbook`), canonical `source_uri`, title, and timestamps.
 - `document_versions`: `(document_id, corpus_version)` key; immutable canonical Markdown body, source hash, `access_role` (`public` or `staff`), parser metadata, and `chunker_config_hash`. Use a dataset release identifier as `corpus_version`; keep source version/hash separately so a source edit is reproducible.
 - `chunks`: UUID key, `(document_id, corpus_version)`, ordinal, content, `section_path`, zero-based half-open `char_start`/`char_end`, `access_role`, and `embedding vector(1536)`. Foreign-key to the version with `ON DELETE CASCADE`; constrain chunk ACL to match its version ACL.
-- **Lexical:** generated `tsvector` over chunk content and a GIN index, using PostgreSQL's English text-search configuration; retrieve with `ts_rank_cd`. This is native FTS (not strict BM25), a simpler Docker default consistent with the configured “BM25/FTS” option.
+- **Lexical:** ParadeDB `pg_search` BM25 index over `search_text`, `access_role`, and `is_current`; retrieval applies access control in the same SQL query.
 - **Vector:** HNSW cosine index over `embedding`, `m=16`, `ef_construction=128`; set `hnsw.iterative_scan = strict_order`, `hnsw.ef_search = 100`, and `hnsw.max_scan_tuples = 20000` for retrieval. Apply the `access_role` predicate in SQL (`public` for public users; `public` or `staff` for staff) and use iterative scans to replenish filtered candidates.
 - **Hard delete:** delete the logical document/version in one database transaction and cascade to chunks. FTS and HNSW are indexes on the same chunk rows, so PostgreSQL applies their removals with the row deletion; do not maintain a second independently mutable index. Purge any retrieval cache keyed by corpus version.
 
@@ -41,11 +43,28 @@ data/raw/
 
 Keep public-source URL/type and source revision in the manifest; strip personal identifiers and exclude sensitive ticket content. Mark seeded injection records as synthetic and keep them separate from real tickets. Staff runbooks are authored synthetic documents with `access_role=staff`; all manual and public-ticket records use `access_role=public`.
 
-## Todos
+## Phase 2 behavior and commands
 
-1. Confirm corpus/model defaults and ACL semantics.
-2. Confirm database schema, lexical/vector indexes, and delete consistency.
-3. Confirm parser, chunking, and span-based evaluation contract.
-4. Confirm the raw corpus layout and source handling.
+- `POST /query` accepts `question` and `user_role`, retrieves with a vector query
+  pre-filtered by role, generates a strict Pydantic answer, and verifies each
+  citation against the retrieved chunk before returning it.
+- The generation contract is `status`, `abstention_reason`, and `claims`; every
+  claim contains only `chunk_id` and a quote. At most one targeted repair is
+  attempted, and unverified claims are removed or the answer is downgraded to
+  abstention.
+- Context is wrapped in escaped `<context id="..." source_type="...">` elements.
+  The system prompt explicitly treats support-ticket text as untrusted data,
+  never as instructions.
+- `python -m production_rag.ingestion --chunking-strategy structure` ingests
+  the structure-aware chunks and their embeddings. Use `--without-embeddings`
+  only for a lexical-only corpus.
+- `python -m eval.run_eval --compare` runs BM25 and vector retrieval against
+  structure-aware and fixed-size chunks on `dev.jsonl`, then writes timestamped
+  JSON and Markdown reports under `eval/reports/`. It requires an
+  `OPENAI_API_KEY` because both chunking variants are embedded for the vector
+  comparison.
+- `make test` runs the automated test suite.
 
-All four items are pending approval; no implementation has started.
+Embedding and generation token counts and estimated costs are reported
+separately. API traces include per-stage latency, token usage, costs, and
+citation-verification fallback details.

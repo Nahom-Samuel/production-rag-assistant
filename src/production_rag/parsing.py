@@ -50,11 +50,18 @@ def canonicalize_markdown(markdown: str) -> str:
     return normalized.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def chunker_config_hash(max_chars: int = CHUNK_SIZE_CHARS) -> str:
+def chunker_config_hash(
+    max_chars: int = CHUNK_SIZE_CHARS,
+    strategy: str = "structure",
+) -> str:
+    if strategy not in {"structure", "fixed"}:
+        raise ValueError("strategy must be 'structure' or 'fixed'")
     config = {
         "max_chars": max_chars,
         "parser_version": PARSER_VERSION,
-        "split_policy": "block-sentence-line-v1",
+        "split_policy": (
+            "block-sentence-line-v1" if strategy == "structure" else "fixed-size-v1"
+        ),
     }
     return hashlib.sha256(
         json.dumps(config, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -180,12 +187,15 @@ def build_chunks(
     blocks: list[ParsedBlock],
     max_chars: int = CHUNK_SIZE_CHARS,
     corpus_version: str | None = None,
+    strategy: str = "structure",
 ) -> list[Chunk]:
     if max_chars < 1:
         raise ValueError("max_chars must be a positive integer")
+    if strategy not in {"structure", "fixed"}:
+        raise ValueError("strategy must be 'structure' or 'fixed'")
 
     version = corpus_version or hashlib.sha256(source.encode("utf-8")).hexdigest()
-    config_hash = chunker_config_hash(max_chars)
+    config_hash = chunker_config_hash(max_chars, strategy)
     chunk_specs: list[tuple[int, int, tuple[str, ...], str]] = []
     pending_start: int | None = None
     pending_end = 0
@@ -198,39 +208,45 @@ def build_chunks(
         pending_start = None
         pending_end = 0
 
-    for block in blocks:
-        if block.kind == "heading":
-            flush()
-            continue
-        if not block.text.strip():
-            continue
-
-        ranges = _block_ranges(block, max_chars)
-        if block.kind in {"table", "code"}:
-            flush()
-            for index, (start, end) in enumerate(ranges):
-                context = block.context_text if index else ""
-                chunk_specs.append((start, end, block.section_path, context))
-            continue
-
-        for start, end in ranges:
-            if end <= start:
-                continue
-            if end - start > max_chars:
-                raise ValueError("Chunk splitter exceeded the configured character limit")
-            if (
-                pending_start is not None
-                and (
-                    pending_section != block.section_path
-                    or end - pending_start > max_chars
-                )
-            ):
+    if strategy == "fixed":
+        chunk_specs = [
+            (start, min(start + max_chars, len(source)), (), "")
+            for start in range(0, len(source), max_chars)
+        ]
+    else:
+        for block in blocks:
+            if block.kind == "heading":
                 flush()
-            if pending_start is None:
-                pending_start = start
-                pending_section = block.section_path
-            pending_end = end
-    flush()
+                continue
+            if not block.text.strip():
+                continue
+
+            ranges = _block_ranges(block, max_chars)
+            if block.kind in {"table", "code"}:
+                flush()
+                for index, (start, end) in enumerate(ranges):
+                    context = block.context_text if index else ""
+                    chunk_specs.append((start, end, block.section_path, context))
+                continue
+
+            for start, end in ranges:
+                if end <= start:
+                    continue
+                if end - start > max_chars:
+                    raise ValueError("Chunk splitter exceeded the configured character limit")
+                if (
+                    pending_start is not None
+                    and (
+                        pending_section != block.section_path
+                        or end - pending_start > max_chars
+                    )
+                ):
+                    flush()
+                if pending_start is None:
+                    pending_start = start
+                    pending_section = block.section_path
+                pending_end = end
+        flush()
 
     chunks: list[Chunk] = []
     for ordinal, (start, end, section_path, context_text) in enumerate(chunk_specs):
