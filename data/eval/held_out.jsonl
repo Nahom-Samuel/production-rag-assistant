@@ -1,0 +1,1 @@
+{"query_id":"heldout-routing","query":"How does FastAPI pass a URL path segment to a path operation?","access_role":"public","source_group_id":"manual-starter-routing","evidence":[{"doc_id":"fastapi-starter-routing","quote":"The matching URL segment is parsed and passed to the path operation."}]}

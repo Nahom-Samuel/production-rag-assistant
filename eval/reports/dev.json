@@ -1,0 +1,86 @@
+{
+  "split": "dev",
+  "evaluated_at": "2026-11-25T14:56:09.755320+00:00",
+  "query_count": 2,
+  "corpus": {
+    "active_document_count": 4,
+    "synthetic_fixture_count": 4,
+    "by_corpus": {
+      "manual": {
+        "documents": 2,
+        "synthetic_fixtures": 2
+      },
+      "staff_runbook": {
+        "documents": 1,
+        "synthetic_fixtures": 1
+      },
+      "ticket": {
+        "documents": 1,
+        "synthetic_fixtures": 1
+      }
+    },
+    "note": "All active corpus documents are synthetic starter fixtures; these scores are a smoke-test baseline, not representative corpus metrics."
+  },
+  "metrics": {
+    "evidence_span_recall_at_5": {
+      "matched": 2,
+      "total": 2,
+      "rate": 1.0,
+      "percentage": 100.0
+    },
+    "mrr_at_5": {
+      "reciprocal_rank_sum": 2.0,
+      "query_count": 2,
+      "value": 1.0,
+      "percentage": 100.0
+    }
+  },
+  "traces": [
+    {
+      "query_id": "dev-dependencies",
+      "access_role": "public",
+      "trace": {
+        "stages_ms": {
+          "database_connect": 21.91,
+          "bm25_index_query": 17.883
+        },
+        "total_ms": 40.882
+      },
+      "retrieved_doc_ids": [
+        "fastapi-starter-dependencies",
+        "fastapi-starter-routing",
+        "fastapi-starter-dependencies",
+        "fastapi-starter-validation-issue"
+      ],
+      "retrieved_chunk_ids": [
+        "e31fbd369177a05ac24eae46c4f3bbe6d12e765e43c800181a659b246e9a474c",
+        "7c414f8f7b77d75075c8079822ce008cfcce4ebdbb8a2c03158d553c964934da",
+        "ea38fbe073ca71773c8934429890ec04f267968272b060ff31ba8bacd8b96c4b",
+        "07feb5cb971cc33bc865d6fc0033a14a23301476edfdf28f8c8a1e0034bf3fb2"
+      ]
+    },
+    {
+      "query_id": "dev-validation",
+      "access_role": "public",
+      "trace": {
+        "stages_ms": {
+          "database_connect": 9.199,
+          "bm25_index_query": 12.31
+        },
+        "total_ms": 22.675
+      },
+      "retrieved_doc_ids": [
+        "fastapi-starter-validation-issue",
+        "fastapi-starter-routing",
+        "fastapi-starter-dependencies",
+        "fastapi-starter-routing"
+      ],
+      "retrieved_chunk_ids": [
+        "07feb5cb971cc33bc865d6fc0033a14a23301476edfdf28f8c8a1e0034bf3fb2",
+        "d9889c55b95cc9309d4ddefb5e9b628122cbe23b73fb86f9684fdee97f377239",
+        "e31fbd369177a05ac24eae46c4f3bbe6d12e765e43c800181a659b246e9a474c",
+        "7c414f8f7b77d75075c8079822ce008cfcce4ebdbb8a2c03158d553c964934da"
+      ]
+    }
+  ]
+}
