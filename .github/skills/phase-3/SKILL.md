@@ -18,7 +18,7 @@ Follow all rules in `.github/copilot-instructions.md`. NEVER calibrate threshold
 3. **Complete Offline Eval Suite (`eval/run_eval.py`):**
    - Track all 9 required metrics with raw counts + percentages: Evidence Span Recall@5, MRR@5, Answer Correctness (offline rubric/judge), Online & Offline Citation Support, Abstention Precision & Recall, Permission Leakage (`0`), Prompt-Injection Hijack Rate (`0`), Latency (`p50`/`p95` E2E + per-stage breakdown), and **Cost per Correct Response** (separating offline judge cost from online app cost).
 4. **Hardened Security Tests:**
-   - Expand `tests/test_acl.py`: comprehensive customer-vs-staff probes asserting `0` permission leakage (fail tests if `> 0`).
+   - Expand `tests/test_acl.py`: comprehensive public-vs-staff probes asserting `0` permission leakage (fail tests if `> 0`).
    - Build `tests/test_injection.py`: test queries retrieving seeded indirect prompt-injection tickets and verify `0` hijacked responses or RBAC bypasses.
 
 ## Verification & Stop Gate

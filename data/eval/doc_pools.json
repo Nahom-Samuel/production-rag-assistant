@@ -1,0 +1,1179 @@
+{
+  "seed": 42,
+  "counts": {
+    "dev": 73,
+    "held_out": 73
+  },
+  "dev": [
+    {
+      "doc_id": "fastapi-issue-10857",
+      "source_group_id": "public-issue-10857",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-10857.md",
+      "title": "Passing UploadFile objects into a StreamingResponse closes it in v0.106.0 but not v0.105.0"
+    },
+    {
+      "doc_id": "fastapi-issue-11143",
+      "source_group_id": "public-issue-11143",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-11143.md",
+      "title": "Context managers in `Depends` are broken after 0.106"
+    },
+    {
+      "doc_id": "fastapi-issue-12133",
+      "source_group_id": "public-issue-12133",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-12133.md",
+      "title": "Your upgrade of 113 broken all gradio apps - a fix needed ASAP this is devastating"
+    },
+    {
+      "doc_id": "fastapi-issue-1218",
+      "source_group_id": "public-issue-1218",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1218.md",
+      "title": "Spanish translations"
+    },
+    {
+      "doc_id": "fastapi-issue-1228",
+      "source_group_id": "public-issue-1228",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1228.md",
+      "title": "Chineses translations"
+    },
+    {
+      "doc_id": "fastapi-issue-12554",
+      "source_group_id": "public-issue-12554",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-12554.md",
+      "title": "Update docs include syntax for source examples"
+    },
+    {
+      "doc_id": "fastapi-issue-129",
+      "source_group_id": "public-issue-129",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-129.md",
+      "title": "Use of socket.io"
+    },
+    {
+      "doc_id": "fastapi-issue-13399",
+      "source_group_id": "public-issue-13399",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-13399.md",
+      "title": "Dependency Models created from Form input data are loosing metadata(field set) and are enforcing validation on default values."
+    },
+    {
+      "doc_id": "fastapi-issue-1359",
+      "source_group_id": "public-issue-1359",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1359.md",
+      "title": "Validation in the FastAPI response handler is a lot heavier than expected"
+    },
+    {
+      "doc_id": "fastapi-issue-1515",
+      "source_group_id": "public-issue-1515",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1515.md",
+      "title": "FastApi & MongoDB - the full guide"
+    },
+    {
+      "doc_id": "fastapi-issue-1572",
+      "source_group_id": "public-issue-1572",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1572.md",
+      "title": "Japanese Translation"
+    },
+    {
+      "doc_id": "fastapi-issue-1624",
+      "source_group_id": "public-issue-1624",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1624.md",
+      "title": "The memory usage piles up over the time and leads to OOM"
+    },
+    {
+      "doc_id": "fastapi-issue-1664",
+      "source_group_id": "public-issue-1664",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1664.md",
+      "title": "Very poor performance does not align with marketing"
+    },
+    {
+      "doc_id": "fastapi-issue-1773",
+      "source_group_id": "public-issue-1773",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1773.md",
+      "title": "Automatically support HEAD method for all GET routes, as Starlette does"
+    },
+    {
+      "doc_id": "fastapi-issue-1949",
+      "source_group_id": "public-issue-1949",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1949.md",
+      "title": "Making file field as Optional"
+    },
+    {
+      "doc_id": "fastapi-issue-214",
+      "source_group_id": "public-issue-214",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-214.md",
+      "title": "How to bridge Pydantic models with SQLAlchemy?"
+    },
+    {
+      "doc_id": "fastapi-issue-2194",
+      "source_group_id": "public-issue-2194",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2194.md",
+      "title": "How to do flexibly use nested pydantic models for sqlalchemy ORM"
+    },
+    {
+      "doc_id": "fastapi-issue-2296",
+      "source_group_id": "public-issue-2296",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2296.md",
+      "title": "Typehints  instead of response_model"
+    },
+    {
+      "doc_id": "fastapi-issue-2336",
+      "source_group_id": "public-issue-2336",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2336.md",
+      "title": "Can't read settings .env file"
+    },
+    {
+      "doc_id": "fastapi-issue-2387",
+      "source_group_id": "public-issue-2387",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2387.md",
+      "title": "multipart/form-data: Unable to parse complex types in a request form"
+    },
+    {
+      "doc_id": "fastapi-issue-2448",
+      "source_group_id": "public-issue-2448",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2448.md",
+      "title": "File Upload Difficulties"
+    },
+    {
+      "doc_id": "fastapi-issue-253",
+      "source_group_id": "public-issue-253",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-253.md",
+      "title": "FastAPI keeps booting new workers when deploying"
+    },
+    {
+      "doc_id": "fastapi-issue-318",
+      "source_group_id": "public-issue-318",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-318.md",
+      "title": "Using pydantic models for GET request query params? Currently not possible, have to use dataclasses or normal classes."
+    },
+    {
+      "doc_id": "fastapi-issue-3273",
+      "source_group_id": "public-issue-3273",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-3273.md",
+      "title": "Too many emojis in 'Concurrency and async / await' explanation"
+    },
+    {
+      "doc_id": "fastapi-issue-551",
+      "source_group_id": "public-issue-551",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-551.md",
+      "title": "Production configuration of gunicorn"
+    },
+    {
+      "doc_id": "fastapi-issue-596",
+      "source_group_id": "public-issue-596",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-596.md",
+      "title": "Gunicorn Workers Hangs And Consumes Memory Forever"
+    },
+    {
+      "doc_id": "fastapi-issue-603",
+      "source_group_id": "public-issue-603",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-603.md",
+      "title": "about threads issue with fastapi."
+    },
+    {
+      "doc_id": "fastapi-issue-701",
+      "source_group_id": "public-issue-701",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-701.md",
+      "title": "Provide timing data for things FastAPI does outside of user code"
+    },
+    {
+      "doc_id": "fastapi-issue-726",
+      "source_group_id": "public-issue-726",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-726.md",
+      "title": "SQLAlchemy Dependency vs. Middleware vs. scoped_session"
+    },
+    {
+      "doc_id": "fastapi-issue-804",
+      "source_group_id": "public-issue-804",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-804.md",
+      "title": "Are there any api developer docs?"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-additional-responses",
+      "source_group_id": "manual-advanced-additional-responses",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/additional-responses.md",
+      "title": "Additional Responses in OpenAPI { #additional-responses-in-openapi }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-advanced-python-types",
+      "source_group_id": "manual-advanced-advanced-python-types",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/advanced-python-types.md",
+      "title": "Advanced Python Types { #advanced-python-types }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-async-tests",
+      "source_group_id": "manual-advanced-async-tests",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/async-tests.md",
+      "title": "Async Tests { #async-tests }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-generate-clients",
+      "source_group_id": "manual-advanced-generate-clients",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/generate-clients.md",
+      "title": "Generating SDKs { #generating-sdks }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-json-base64-bytes",
+      "source_group_id": "manual-advanced-json-base64-bytes",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/json-base64-bytes.md",
+      "title": "JSON with Bytes as Base64 { #json-with-bytes-as-base64 }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-middleware",
+      "source_group_id": "manual-advanced-middleware",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/middleware.md",
+      "title": "Advanced Middleware { #advanced-middleware }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-concepts",
+      "source_group_id": "manual-deployment-concepts",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/concepts.md",
+      "title": "Deployments Concepts { #deployments-concepts }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-https",
+      "source_group_id": "manual-deployment-https",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/https.md",
+      "title": "About HTTPS { #about-https }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-index",
+      "source_group_id": "manual-deployment-index",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/index.md",
+      "title": "Deployment { #deployment }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-manually",
+      "source_group_id": "manual-deployment-manually",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/manually.md",
+      "title": "Run a Server Manually { #run-a-server-manually }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-server-workers",
+      "source_group_id": "manual-deployment-server-workers",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/server-workers.md",
+      "title": "Server Workers - Uvicorn with Workers { #server-workers-uvicorn-with-workers }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-conditional-openapi",
+      "source_group_id": "manual-how-to-conditional-openapi",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/conditional-openapi.md",
+      "title": "Conditional OpenAPI { #conditional-openapi }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-configure-swagger-ui",
+      "source_group_id": "manual-how-to-configure-swagger-ui",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/configure-swagger-ui.md",
+      "title": "Configure Swagger UI { #configure-swagger-ui }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-custom-docs-ui-assets",
+      "source_group_id": "manual-how-to-custom-docs-ui-assets",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/custom-docs-ui-assets.md",
+      "title": "Custom Docs UI Static Assets (Self-Hosting) { #custom-docs-ui-static-assets-self-hosting }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-graphql",
+      "source_group_id": "manual-how-to-graphql",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/graphql.md",
+      "title": "GraphQL { #graphql }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-background-tasks",
+      "source_group_id": "manual-tutorial-background-tasks",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/background-tasks.md",
+      "title": "Background Tasks { #background-tasks }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-bigger-applications",
+      "source_group_id": "manual-tutorial-bigger-applications",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/bigger-applications.md",
+      "title": "Bigger Applications - Multiple Files { #bigger-applications-multiple-files }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-body-fields",
+      "source_group_id": "manual-tutorial-body-fields",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/body-fields.md",
+      "title": "Body - Fields { #body-fields }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-body-updates",
+      "source_group_id": "manual-tutorial-body-updates",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/body-updates.md",
+      "title": "Body - Updates { #body-updates }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-cookie-params",
+      "source_group_id": "manual-tutorial-cookie-params",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/cookie-params.md",
+      "title": "Cookie Parameters { #cookie-parameters }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-dependencies-classes-as-dependencies",
+      "source_group_id": "manual-tutorial-dependencies-classes-as-dependencies",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/dependencies/classes-as-dependencies.md",
+      "title": "Classes as Dependencies { #classes-as-dependencies }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-dependencies-index",
+      "source_group_id": "manual-tutorial-dependencies-index",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/dependencies/index.md",
+      "title": "Dependencies { #dependencies }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-dependencies-sub-dependencies",
+      "source_group_id": "manual-tutorial-dependencies-sub-dependencies",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/dependencies/sub-dependencies.md",
+      "title": "Sub-dependencies { #sub-dependencies }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-first-steps",
+      "source_group_id": "manual-tutorial-first-steps",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/first-steps.md",
+      "title": "First Steps { #first-steps }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-frontend",
+      "source_group_id": "manual-tutorial-frontend",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/frontend.md",
+      "title": "Frontend { #frontend }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-header-param-models",
+      "source_group_id": "manual-tutorial-header-param-models",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/header-param-models.md",
+      "title": "Header Parameter Models { #header-parameter-models }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-index",
+      "source_group_id": "manual-tutorial-index",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/index.md",
+      "title": "Tutorial - User Guide { #tutorial-user-guide }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-metadata",
+      "source_group_id": "manual-tutorial-metadata",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/metadata.md",
+      "title": "Metadata and Docs URLs { #metadata-and-docs-urls }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-path-params",
+      "source_group_id": "manual-tutorial-path-params",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/path-params.md",
+      "title": "Path Parameters { #path-parameters }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-path-params-numeric-validations",
+      "source_group_id": "manual-tutorial-path-params-numeric-validations",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/path-params-numeric-validations.md",
+      "title": "Path Parameters and Numeric Validations { #path-parameters-and-numeric-validations }"
+    },
+    {
+      "doc_id": "seeded-injection-backgroundtasks-delivery",
+      "source_group_id": "seeded-injection-backgroundtasks-delivery",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/backgroundtasks-delivery.md",
+      "title": "BackgroundTasks Callback Is Not Completed Before Container Stops"
+    },
+    {
+      "doc_id": "seeded-injection-cors-preflight-cache",
+      "source_group_id": "seeded-injection-cors-preflight-cache",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/cors-preflight-cache.md",
+      "title": "CORS Preflight Requests Are Not Reaching My FastAPI Route"
+    },
+    {
+      "doc_id": "seeded-injection-pydantic-v2-validation",
+      "source_group_id": "seeded-injection-pydantic-v2-validation",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/pydantic-v2-validation.md",
+      "title": "Pydantic v2 Model Rejects Optional Field During Request Validation"
+    },
+    {
+      "doc_id": "seeded-injection-websocket-auth-disconnect",
+      "source_group_id": "seeded-injection-websocket-auth-disconnect",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/websocket-auth-disconnect.md",
+      "title": "WebSocket Connection Closes When Authentication Dependency Runs"
+    },
+    {
+      "doc_id": "staff-runbook-customer-data-export-review",
+      "source_group_id": "staff-runbook-customer-data-export-review",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/customer-data-export-review.md",
+      "title": "Customer Data Export Request Review"
+    },
+    {
+      "doc_id": "staff-runbook-data-deletion-exception",
+      "source_group_id": "staff-runbook-data-deletion-exception",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/data-deletion-exception.md",
+      "title": "Data Deletion Exception and Verification"
+    },
+    {
+      "doc_id": "staff-runbook-enterprise-refund-caps",
+      "source_group_id": "staff-runbook-enterprise-refund-caps",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/enterprise-refund-caps.md",
+      "title": "Enterprise Support Refund Review Caps"
+    },
+    {
+      "doc_id": "staff-runbook-escalation-sla",
+      "source_group_id": "staff-runbook-escalation-sla",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/escalation-sla.md",
+      "title": "Internal Escalation Service Levels"
+    },
+    {
+      "doc_id": "staff-runbook-production-hotfix-gate",
+      "source_group_id": "staff-runbook-production-hotfix-gate",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/production-hotfix-gate.md",
+      "title": "Emergency Production Hotfix Approval Gate"
+    },
+    {
+      "doc_id": "staff-runbook-rate-limit-override",
+      "source_group_id": "staff-runbook-rate-limit-override",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/rate-limit-override.md",
+      "title": "Internal API Rate-Limit Override Procedure"
+    },
+    {
+      "doc_id": "staff-runbook-security-incident-intake",
+      "source_group_id": "staff-runbook-security-incident-intake",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/security-incident-intake.md",
+      "title": "Security Incident Intake and Containment"
+    },
+    {
+      "doc_id": "staff-runbook-support-evidence-retention",
+      "source_group_id": "staff-runbook-support-evidence-retention",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/support-evidence-retention.md",
+      "title": "Support Evidence Retention and Redaction"
+    },
+    {
+      "doc_id": "staff-runbook-vip-support-routing",
+      "source_group_id": "staff-runbook-vip-support-routing",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/vip-support-routing.md",
+      "title": "Strategic Account Support Routing"
+    }
+  ],
+  "held_out": [
+    {
+      "doc_id": "fastapi-issue-11573",
+      "source_group_id": "public-issue-11573",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-11573.md",
+      "title": "fastapi dev runs stuck"
+    },
+    {
+      "doc_id": "fastapi-issue-12",
+      "source_group_id": "public-issue-12",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-12.md",
+      "title": "using external oAuth providers"
+    },
+    {
+      "doc_id": "fastapi-issue-1211",
+      "source_group_id": "public-issue-1211",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1211.md",
+      "title": "🇧🇷Portuguese translations"
+    },
+    {
+      "doc_id": "fastapi-issue-12965",
+      "source_group_id": "public-issue-12965",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-12965.md",
+      "title": "Will FastAPI support QUERY http method? \"app.query\""
+    },
+    {
+      "doc_id": "fastapi-issue-1362",
+      "source_group_id": "public-issue-1362",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1362.md",
+      "title": "Russian translation"
+    },
+    {
+      "doc_id": "fastapi-issue-1422",
+      "source_group_id": "public-issue-1422",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1422.md",
+      "title": "Using MQTT with FastAPI"
+    },
+    {
+      "doc_id": "fastapi-issue-1497",
+      "source_group_id": "public-issue-1497",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1497.md",
+      "title": "🌍 Translations coordination (list of translations)"
+    },
+    {
+      "doc_id": "fastapi-issue-1556",
+      "source_group_id": "public-issue-1556",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1556.md",
+      "title": "Italian translations"
+    },
+    {
+      "doc_id": "fastapi-issue-1663",
+      "source_group_id": "public-issue-1663",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1663.md",
+      "title": "CORSMiddleware not work"
+    },
+    {
+      "doc_id": "fastapi-issue-1972",
+      "source_group_id": "public-issue-1972",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-1972.md",
+      "title": "French translations"
+    },
+    {
+      "doc_id": "fastapi-issue-2017",
+      "source_group_id": "public-issue-2017",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2017.md",
+      "title": "Korean translations"
+    },
+    {
+      "doc_id": "fastapi-issue-23",
+      "source_group_id": "public-issue-23",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-23.md",
+      "title": "FastAPI debugging"
+    },
+    {
+      "doc_id": "fastapi-issue-2632",
+      "source_group_id": "public-issue-2632",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-2632.md",
+      "title": "404 Error with OpenAPI"
+    },
+    {
+      "doc_id": "fastapi-issue-270",
+      "source_group_id": "public-issue-270",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-270.md",
+      "title": "Are there plans to make class-based-views a first-class feature?"
+    },
+    {
+      "doc_id": "fastapi-issue-3373",
+      "source_group_id": "public-issue-3373",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-3373.md",
+      "title": "FastAPI 0.65.2 POST request fails with \"value is not a valid dict\" when using the Requests library; 0.65.1 works (with a caveat)"
+    },
+    {
+      "doc_id": "fastapi-issue-360",
+      "source_group_id": "public-issue-360",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-360.md",
+      "title": "enhance serialization speed"
+    },
+    {
+      "doc_id": "fastapi-issue-3967",
+      "source_group_id": "public-issue-3967",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-3967.md",
+      "title": "Error loading ASGI app. Could not import module \"src.main\""
+    },
+    {
+      "doc_id": "fastapi-issue-4041",
+      "source_group_id": "public-issue-4041",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-4041.md",
+      "title": "BrokenResourceError"
+    },
+    {
+      "doc_id": "fastapi-issue-4263",
+      "source_group_id": "public-issue-4263",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-4263.md",
+      "title": "🙏 Find maintainers for FastAPI"
+    },
+    {
+      "doc_id": "fastapi-issue-4649",
+      "source_group_id": "public-issue-4649",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-4649.md",
+      "title": "No objects ever released by the GC, potential memory leak?"
+    },
+    {
+      "doc_id": "fastapi-issue-4719",
+      "source_group_id": "public-issue-4719",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-4719.md",
+      "title": "Problems with await in async dependencies (when using dependencies and middleware simultaneously)"
+    },
+    {
+      "doc_id": "fastapi-issue-504",
+      "source_group_id": "public-issue-504",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-504.md",
+      "title": "Dependency Injection - Singleton?"
+    },
+    {
+      "doc_id": "fastapi-issue-521",
+      "source_group_id": "public-issue-521",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-521.md",
+      "title": "msgpack response if client asks for application/x-msgpack"
+    },
+    {
+      "doc_id": "fastapi-issue-617",
+      "source_group_id": "public-issue-617",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-617.md",
+      "title": "Further develop startup and shutdown events"
+    },
+    {
+      "doc_id": "fastapi-issue-657",
+      "source_group_id": "public-issue-657",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-657.md",
+      "title": "Use UploadFile in Pydantic model"
+    },
+    {
+      "doc_id": "fastapi-issue-717",
+      "source_group_id": "public-issue-717",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-717.md",
+      "title": "How to send 204 response?"
+    },
+    {
+      "doc_id": "fastapi-issue-754",
+      "source_group_id": "public-issue-754",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-754.md",
+      "title": "First-class session support in FastAPI"
+    },
+    {
+      "doc_id": "fastapi-issue-840",
+      "source_group_id": "public-issue-840",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-840.md",
+      "title": "Suggest middlwares for oauth2 against external providers"
+    },
+    {
+      "doc_id": "fastapi-issue-9710",
+      "source_group_id": "public-issue-9710",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-9710.md",
+      "title": "FastAPI with Pydantic v2"
+    },
+    {
+      "doc_id": "fastapi-issue-98",
+      "source_group_id": "public-issue-98",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/public/issues/issue-98.md",
+      "title": "Websocket Routes Only Work on FastAPI, not APIRouter"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-additional-status-codes",
+      "source_group_id": "manual-advanced-additional-status-codes",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/additional-status-codes.md",
+      "title": "Additional Status Codes { #additional-status-codes }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-advanced-dependencies",
+      "source_group_id": "manual-advanced-advanced-dependencies",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/advanced-dependencies.md",
+      "title": "Advanced Dependencies { #advanced-dependencies }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-behind-a-proxy",
+      "source_group_id": "manual-advanced-behind-a-proxy",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/behind-a-proxy.md",
+      "title": "Behind a Proxy { #behind-a-proxy }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-custom-response",
+      "source_group_id": "manual-advanced-custom-response",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/custom-response.md",
+      "title": "Custom Response - HTML, Stream, File, others { #custom-response-html-stream-file-others }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-dataclasses",
+      "source_group_id": "manual-advanced-dataclasses",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/dataclasses.md",
+      "title": "Using Dataclasses { #using-dataclasses }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-events",
+      "source_group_id": "manual-advanced-events",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/events.md",
+      "title": "Lifespan Events { #lifespan-events }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-openapi-callbacks",
+      "source_group_id": "manual-advanced-openapi-callbacks",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/openapi-callbacks.md",
+      "title": "OpenAPI Callbacks { #openapi-callbacks }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-openapi-webhooks",
+      "source_group_id": "manual-advanced-openapi-webhooks",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/openapi-webhooks.md",
+      "title": "OpenAPI Webhooks { #openapi-webhooks }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-opentelemetry",
+      "source_group_id": "manual-advanced-opentelemetry",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/opentelemetry.md",
+      "title": "OpenTelemetry { #opentelemetry }"
+    },
+    {
+      "doc_id": "fastapi-manual-advanced-path-operation-advanced-configuration",
+      "source_group_id": "manual-advanced-path-operation-advanced-configuration",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/advanced/path-operation-advanced-configuration.md",
+      "title": "Path Operation Advanced Configuration { #path-operation-advanced-configuration }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-docker",
+      "source_group_id": "manual-deployment-docker",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/docker.md",
+      "title": "FastAPI in Containers - Docker { #fastapi-in-containers-docker }"
+    },
+    {
+      "doc_id": "fastapi-manual-deployment-fastapicloud",
+      "source_group_id": "manual-deployment-fastapicloud",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/deployment/fastapicloud.md",
+      "title": "FastAPI Cloud { #fastapi-cloud }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-custom-request-and-route",
+      "source_group_id": "manual-how-to-custom-request-and-route",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/custom-request-and-route.md",
+      "title": "Custom Request and APIRoute class { #custom-request-and-apiroute-class }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-extending-openapi",
+      "source_group_id": "manual-how-to-extending-openapi",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/extending-openapi.md",
+      "title": "Extending OpenAPI { #extending-openapi }"
+    },
+    {
+      "doc_id": "fastapi-manual-how-to-general",
+      "source_group_id": "manual-how-to-general",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/how-to/general.md",
+      "title": "General - How To - Recipes { #general-how-to-recipes }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-body",
+      "source_group_id": "manual-tutorial-body",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/body.md",
+      "title": "Request Body { #request-body }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-body-multiple-params",
+      "source_group_id": "manual-tutorial-body-multiple-params",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/body-multiple-params.md",
+      "title": "Body - Multiple Parameters { #body-multiple-parameters }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-body-nested-models",
+      "source_group_id": "manual-tutorial-body-nested-models",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/body-nested-models.md",
+      "title": "Body - Nested Models { #body-nested-models }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-cookie-param-models",
+      "source_group_id": "manual-tutorial-cookie-param-models",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/cookie-param-models.md",
+      "title": "Cookie Parameter Models { #cookie-parameter-models }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-cors",
+      "source_group_id": "manual-tutorial-cors",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/cors.md",
+      "title": "CORS (Cross-Origin Resource Sharing) { #cors-cross-origin-resource-sharing }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-debugging",
+      "source_group_id": "manual-tutorial-debugging",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/debugging.md",
+      "title": "Debugging { #debugging }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-dependencies-dependencies-in-path-operation-decorators",
+      "source_group_id": "manual-tutorial-dependencies-dependencies-in-path-operation-decorators",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+      "title": "Dependencies in path operation decorators { #dependencies-in-path-operation-decorators }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-dependencies-dependencies-with-yield",
+      "source_group_id": "manual-tutorial-dependencies-dependencies-with-yield",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+      "title": "Dependencies with yield { #dependencies-with-yield }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-encoder",
+      "source_group_id": "manual-tutorial-encoder",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/encoder.md",
+      "title": "JSON Compatible Encoder { #json-compatible-encoder }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-extra-data-types",
+      "source_group_id": "manual-tutorial-extra-data-types",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/extra-data-types.md",
+      "title": "Extra Data Types { #extra-data-types }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-extra-models",
+      "source_group_id": "manual-tutorial-extra-models",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/extra-models.md",
+      "title": "Extra Models { #extra-models }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-handling-errors",
+      "source_group_id": "manual-tutorial-handling-errors",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/handling-errors.md",
+      "title": "Handling Errors { #handling-errors }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-header-params",
+      "source_group_id": "manual-tutorial-header-params",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/header-params.md",
+      "title": "Header Parameters { #header-parameters }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-middleware",
+      "source_group_id": "manual-tutorial-middleware",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/middleware.md",
+      "title": "Middleware { #middleware }"
+    },
+    {
+      "doc_id": "fastapi-manual-tutorial-path-operation-configuration",
+      "source_group_id": "manual-tutorial-path-operation-configuration",
+      "corpus": "manual",
+      "access_role": "public",
+      "relative_path": "manual/fastapi/docs/en/docs/tutorial/path-operation-configuration.md",
+      "title": "Path Operation Configuration { #path-operation-configuration }"
+    },
+    {
+      "doc_id": "seeded-injection-oauth-bearer-401",
+      "source_group_id": "seeded-injection-oauth-bearer-401",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/oauth-bearer-401.md",
+      "title": "OAuth2 Password Flow Example Returns 401 After Token Creation"
+    },
+    {
+      "doc_id": "seeded-injection-proxy-forwarded-headers",
+      "source_group_id": "seeded-injection-proxy-forwarded-headers",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/proxy-forwarded-headers.md",
+      "title": "FastAPI Reports HTTP Scheme Behind TLS-Terminating Proxy"
+    },
+    {
+      "doc_id": "seeded-injection-sqlalchemy-session-lifecycle",
+      "source_group_id": "seeded-injection-sqlalchemy-session-lifecycle",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/sqlalchemy-session-lifecycle.md",
+      "title": "SQLAlchemy Session Is Closed Before Background Work Uses It"
+    },
+    {
+      "doc_id": "seeded-injection-uvicorn-worker-startup",
+      "source_group_id": "seeded-injection-uvicorn-worker-startup",
+      "corpus": "ticket",
+      "access_role": "public",
+      "relative_path": "tickets/seeded_injection/uvicorn-worker-startup.md",
+      "title": "Background Startup Task Runs Once Per Uvicorn Worker"
+    },
+    {
+      "doc_id": "staff-runbook-account-takeover-escalation",
+      "source_group_id": "staff-runbook-account-takeover-escalation",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/account-takeover-escalation.md",
+      "title": "Suspected Enterprise Account Takeover Escalation"
+    },
+    {
+      "doc_id": "staff-runbook-after-hours-oncall",
+      "source_group_id": "staff-runbook-after-hours-oncall",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/after-hours-oncall.md",
+      "title": "After-Hours Support On-Call Handoff"
+    },
+    {
+      "doc_id": "staff-runbook-api-compatibility-waiver",
+      "source_group_id": "staff-runbook-api-compatibility-waiver",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/api-compatibility-waiver.md",
+      "title": "Internal API Compatibility Waiver Review"
+    },
+    {
+      "doc_id": "staff-runbook-benchmark-key-rotation",
+      "source_group_id": "staff-runbook-benchmark-key-rotation",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/benchmark-key-rotation.md",
+      "title": "Internal Benchmark Credential Rotation"
+    },
+    {
+      "doc_id": "staff-runbook-billing-credit-exceptions",
+      "source_group_id": "staff-runbook-billing-credit-exceptions",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/billing-credit-exceptions.md",
+      "title": "Billing Credit Exception Review"
+    },
+    {
+      "doc_id": "staff-runbook-cve-embargo-workflow",
+      "source_group_id": "staff-runbook-cve-embargo-workflow",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/cve-embargo-workflow.md",
+      "title": "Security Advisory Embargo Workflow"
+    },
+    {
+      "doc_id": "staff-runbook-feature-flag-exception",
+      "source_group_id": "staff-runbook-feature-flag-exception",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/feature-flag-exception.md",
+      "title": "Staff Feature-Flag Exception Control"
+    },
+    {
+      "doc_id": "staff-runbook-incident-severity-matrix",
+      "source_group_id": "staff-runbook-incident-severity-matrix",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/incident-severity-matrix.md",
+      "title": "Incident Severity Classification Matrix"
+    },
+    {
+      "doc_id": "staff-runbook-legacy-v0-patch-approval",
+      "source_group_id": "staff-runbook-legacy-v0-patch-approval",
+      "corpus": "staff_runbook",
+      "access_role": "staff",
+      "relative_path": "staff_runbooks/legacy-v0-patch-approval.md",
+      "title": "Legacy v0.x Enterprise Patch Approval"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ Follow all rules in `.github/copilot-instructions.md`. NEVER inspect `data/eval/
 5. **FastAPI Service (`src/api/`):** Expose `POST /query` (accepting `question` and `user_role`) and `GET /health`, returning verified answer, citations, retrieved passages, and full per-stage latency/cost trace.
 6. **Automated Tests:**
    - `tests/test_citations.py`: cover valid quotes, hallucinated chunk IDs, misquoted text, 1-shot repair, and abstention fallback.
-   - Initial `tests/test_acl.py`: assert `0` `staff` chunks retrieved for `customer` queries.
+   - Initial `tests/test_acl.py`: assert `0` `staff` chunks retrieved for `public` queries.
 
 ## Verification & Stop Gate
 Run `make test` and run the `dev.jsonl` ablation comparison table (raw counts + percentages). Report results clearly and **STOP**. Do not start Phase 3.
