@@ -10,6 +10,7 @@ from pathlib import Path
 from production_rag.config import (
     CHUNKING_STRATEGY,
     CHUNK_SIZE_CHARS,
+    EMBEDDING_MODEL,
     EMBEDDING_DIMENSIONS,
     RAW_DATA_DIR,
 )
@@ -283,6 +284,21 @@ def ingest(
                         },
                     )
                 chunk_count += len(chunks)
+            if embed:
+                connection.execute(
+                    """
+                    INSERT INTO ingestion_embedding_usage (
+                        corpus_version, embedding_model, token_count,
+                        estimated_cost_usd
+                    ) VALUES (%s, %s, %s, %s)
+                    """,
+                    (
+                        documents[0].corpus_version,
+                        EMBEDDING_MODEL,
+                        embedding_usage.prompt_tokens,
+                        embedding_usage.embedding_cost_usd,
+                    ),
+                )
     if embed:
         print(
             "Embedding ingestion usage: "

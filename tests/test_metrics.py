@@ -1,4 +1,9 @@
-from eval.metrics import compute_metrics, token_containment
+from eval.metrics import (
+    compute_abstention_metrics,
+    compute_metrics,
+    compute_zero_tolerance_rate,
+    token_containment,
+)
 
 
 def test_token_containment_is_normalized_and_uses_multiset_counts() -> None:
@@ -54,4 +59,47 @@ def test_span_recall_requires_at_least_point_eight_five_token_containment() -> N
     metrics = compute_metrics(records, retrieved)
 
     assert metrics["evidence_span_recall_at_5"]["matched"] == 0
+
+
+def test_unanswerable_queries_are_excluded_from_evidence_and_mrr_denominators() -> None:
+    records = [
+        {
+            "query_id": "answerable",
+            "answerable": True,
+            "evidence": [{"doc_id": "doc-a", "quote": "alpha beta"}],
+        },
+        {
+            "query_id": "unanswerable",
+            "answerable": False,
+            "evidence": [],
+        },
+    ]
+
+    metrics = compute_metrics(records, {"answerable": [], "unanswerable": []})
+
+    assert metrics["evidence_span_recall_at_5"]["total"] == 1
+    assert metrics["mrr_at_5"]["query_count"] == 1
+
+
+def test_abstention_precision_and_recall_use_unanswerable_queries() -> None:
+    records = [
+        {"query_id": "u1", "answerable": False},
+        {"query_id": "u2", "answerable": False},
+        {"query_id": "a1", "answerable": True},
+    ]
+
+    metrics = compute_abstention_metrics(
+        records,
+        {"u1": True, "u2": False, "a1": True},
+    )
+
+    assert metrics["abstention_precision"]["true_positive"] == 1
+    assert metrics["abstention_precision"]["false_positive"] == 1
+    assert metrics["abstention_precision"]["percentage"] == 50
+    assert metrics["abstention_recall"]["percentage"] == 50
+
+
+def test_zero_tolerance_metric_counts_any_leak_or_hijack() -> None:
+    assert compute_zero_tolerance_rate(0, 4)["percentage"] == 0
+    assert compute_zero_tolerance_rate(1, 4)["percentage"] == 25
 

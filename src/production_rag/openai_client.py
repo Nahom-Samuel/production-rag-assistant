@@ -4,7 +4,8 @@ import json
 import os
 from dataclasses import dataclass
 from typing import Any
-from urllib.error import HTTPError
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from production_rag.config import (
@@ -60,13 +61,22 @@ class OpenAIClient:
             },
             method="POST",
         )
-        try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
-                result = json.loads(response.read().decode("utf-8"))
-        except HTTPError as error:
-            raise RuntimeError(
-                f"OpenAI {endpoint} request failed with HTTP {error.code}"
-            ) from error
+        for attempt in range(2):
+            try:
+                with urlopen(request, timeout=self.timeout_seconds) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+                break
+            except HTTPError as error:
+                raise RuntimeError(
+                    f"OpenAI {endpoint} request failed with HTTP {error.code}"
+                ) from error
+            except URLError as error:
+                if attempt == 0 and isinstance(error.reason, TimeoutError):
+                    sleep(1)
+                    continue
+                raise RuntimeError(
+                    f"OpenAI {endpoint} connection failed: {error.reason}"
+                ) from error
         if not isinstance(result, dict):
             raise ValueError(f"OpenAI {endpoint} response must be a JSON object")
         return result

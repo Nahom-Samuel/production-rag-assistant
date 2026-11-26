@@ -131,3 +131,19 @@ def test_quote_normalization_and_fuzzy_containment_threshold() -> None:
         "A standard export is limited to 90 days from missing records.",
         passage,
     )
+
+
+def test_explicit_abstention_is_preserved_and_discards_claims() -> None:
+    answer = StructuredAnswer(
+        status="abstained",
+        abstention_reason="The context does not answer this.",
+        claims=[
+            Claim(chunk_id="chunk-1", quote="FastAPI supports OpenAPI 3.1")
+        ],
+    )
+
+    result = verify_answer(answer, (_passage(),), repair=lambda _: [])
+
+    assert result.answer.status == "abstained"
+    assert result.answer.claims == []
+    assert result.repair_attempts == 0

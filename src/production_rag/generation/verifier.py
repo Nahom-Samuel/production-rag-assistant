@@ -81,6 +81,18 @@ def verify_answer(
     repair: RepairClaims | None = None,
 ) -> VerificationResult:
     passages_by_id = {passage.chunk_id: passage for passage in retrieved}
+    if answer.status == "abstained":
+        return VerificationResult(
+            answer=StructuredAnswer(
+                status="abstained",
+                abstention_reason=answer.abstention_reason,
+                claims=[],
+            ),
+            repair_attempts=0,
+            removed_claim_count=len(answer.claims),
+            downgraded_to_abstention=False,
+        )
+
     verified_claims = [claim for claim in answer.claims if _verified(claim, passages_by_id)]
     invalid_claims = [claim for claim in answer.claims if not _verified(claim, passages_by_id)]
     repair_attempts = 0

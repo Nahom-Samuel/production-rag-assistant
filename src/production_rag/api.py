@@ -7,17 +7,19 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 from psycopg import OperationalError
 
-from production_rag.config import EMBEDDING_MODEL
+from production_rag.config import (
+    EMBEDDING_MODEL,
+    RERANKER_ABSTENTION_TAU,
+)
 from production_rag.database import connect
 from production_rag.generation.generator import generate_answer, repair_claims
-from production_rag.generation.models import Claim
+from production_rag.generation.models import Claim, StructuredAnswer
 from production_rag.generation.verifier import verify_answer
 from production_rag.openai_client import OpenAIClient, Usage
-from production_rag.retriever import BM25Retriever, VectorRetriever
+from production_rag.retriever import HybridRetriever
 
 app = FastAPI(title="FastAPI documentation retrieval baseline")
-retriever = BM25Retriever()
-vector_retriever = VectorRetriever()
+retriever = HybridRetriever()
 
 
 class QueryRequest(BaseModel):
@@ -58,6 +60,7 @@ def query(request: QueryRequest) -> dict[str, object]:
 
     total_start = perf_counter()
     try:
+        retriever.warmup()
         client = OpenAIClient()
         embedding_start = perf_counter()
         embeddings, embedding_usage = client.embed_texts(
@@ -68,18 +71,33 @@ def query(request: QueryRequest) -> dict[str, object]:
         if len(embeddings) != 1:
             raise ValueError("Expected exactly one query embedding")
 
-        retrieval = vector_retriever.search(
+        retrieval = retriever.search(
+            request.question,
             embeddings[0],
             access_role=request.user_role,
-            limit=5,
+            candidate_limit=20,
+            result_limit=5,
         )
-        generation_start = perf_counter()
-        answer, generation_completion = generate_answer(
-            request.question,
-            retrieval.passages,
-            client,
-        )
-        generation_ms = (perf_counter() - generation_start) * 1000
+        generation_ms = 0.0
+        generation_completion = None
+        if (
+            not retrieval.passages
+            or max(passage.score for passage in retrieval.passages)
+            < RERANKER_ABSTENTION_TAU
+        ):
+            answer = StructuredAnswer(
+                status="abstained",
+                abstention_reason="Retrieved evidence did not meet the relevance threshold.",
+                claims=[],
+            )
+        else:
+            generation_start = perf_counter()
+            answer, generation_completion = generate_answer(
+                request.question,
+                retrieval.passages,
+                client,
+            )
+            generation_ms = (perf_counter() - generation_start) * 1000
 
         repair_usage = Usage()
         repair_ms = 0.0
@@ -101,16 +119,23 @@ def query(request: QueryRequest) -> dict[str, object]:
         verification = verify_answer(
             answer,
             retrieval.passages,
-            repair=targeted_repair,
+            repair=targeted_repair if answer.status == "answered" else None,
         )
-        verification_ms = (perf_counter() - verification_start) * 1000
+        verification_ms = max(
+            0.0,
+            (perf_counter() - verification_start) * 1000 - repair_ms,
+        )
     except OperationalError as error:
         raise HTTPException(status_code=503, detail="Query database unavailable") from error
     except RuntimeError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
 
     embedding_cost = embedding_usage.embedding_cost_usd
-    generation_cost = generation_completion.usage.generation_cost_usd
+    generation_cost = (
+        generation_completion.usage.generation_cost_usd
+        if generation_completion is not None
+        else 0.0
+    )
     repair_cost = repair_usage.generation_cost_usd
     trace = {
         "stages_ms": {
@@ -133,8 +158,16 @@ def query(request: QueryRequest) -> dict[str, object]:
         ),
         "usage_tokens": {
             "embedding": embedding_usage.prompt_tokens,
-            "generation_input": generation_completion.usage.prompt_tokens,
-            "generation_output": generation_completion.usage.completion_tokens,
+            "generation_input": (
+                generation_completion.usage.prompt_tokens
+                if generation_completion is not None
+                else 0
+            ),
+            "generation_output": (
+                generation_completion.usage.completion_tokens
+                if generation_completion is not None
+                else 0
+            ),
             "repair_input": repair_usage.prompt_tokens,
             "repair_output": repair_usage.completion_tokens,
         },

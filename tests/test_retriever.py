@@ -1,5 +1,10 @@
 from production_rag import retriever as retriever_module
-from production_rag.retriever import BM25Retriever
+from production_rag.retriever import (
+    BM25Retriever,
+    HybridRetriever,
+    Passage,
+    SearchResponse,
+)
 
 
 class FakeConnection:
@@ -54,3 +59,58 @@ def test_staff_scope_includes_public_and_staff_records(monkeypatch) -> None:
         "staff",
         5,
     )
+
+
+def test_hybrid_fuses_top_twenty_then_returns_reranker_top_five() -> None:
+    def passage(chunk_id: str, score: float) -> Passage:
+        return Passage(
+            chunk_id=chunk_id,
+            doc_id=f"doc-{chunk_id}",
+            corpus_version="v1",
+            content=chunk_id,
+            section_path=(),
+            char_start=0,
+            char_end=len(chunk_id),
+            access_role="public",
+            title=chunk_id,
+            source_type="manual",
+            score=score,
+        )
+
+    class FakeSearch:
+        def __init__(self, passages):
+            self.passages = passages
+
+        def search(self, *args, **kwargs):
+            return SearchResponse(
+                passages=tuple(self.passages),
+                trace={
+                    "stages_ms": {
+                        "bm25_index_query": 1.0,
+                        "vector_index_query": 2.0,
+                    }
+                },
+            )
+
+    class FakeReranker:
+        def __init__(self):
+            self.scored_ids = []
+
+        def score(self, query, passages):
+            self.scored_ids = [item.chunk_id for item in passages]
+            return [float(index) / 10 for index in range(len(passages))]
+
+    reranker = FakeReranker()
+    hybrid = HybridRetriever(
+        bm25=FakeSearch([passage("a", 0.1), passage("b", 0.1)]),
+        vector=FakeSearch([passage("b", 0.9), passage("c", 0.8)]),
+        reranker=reranker,
+    )
+
+    response = hybrid.search("query", [0.1] * 1536)
+
+    assert set(reranker.scored_ids) == {"a", "b", "c"}
+    assert len(response.passages) == 3
+    assert response.passages[0].chunk_id == reranker.scored_ids[-1]
+    assert response.passages[0].score == 0.2
+    assert response.trace["rrf"]["candidate_limit"] == 20

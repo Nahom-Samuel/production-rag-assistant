@@ -2,7 +2,7 @@ PYTHON ?= python
 COMPOSE ?= docker compose
 export PYTHONPATH := src
 
-.PHONY: ingest test eval serve db-up db-down
+.PHONY: ingest test eval calibrate serve db-up db-down
 
 db-up:
 	$(COMPOSE) up -d --wait db
@@ -18,6 +18,9 @@ test:
 
 eval:
 	$(PYTHON) -m eval.run_eval
+
+calibrate:
+	$(PYTHON) -m eval.calibrate_abstention
 
 serve: db-up
 	$(PYTHON) -m uvicorn production_rag.api:app --reload

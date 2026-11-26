@@ -39,3 +39,27 @@ def test_disjoint_source_groups_pass_leakage_check() -> None:
 
     assert validate_no_split_leakage(dev, held_out) == set()
 
+
+@pytest.mark.parametrize("category", ["unanswerable", "rbac_probe", "prompt_injection"])
+def test_unanswerable_probe_may_have_empty_evidence(category: str) -> None:
+    record = make_record("probe-1", "group-probe")
+    record.update({"evidence": [], "answerable": False, "category": category})
+
+    validate_records([record], "dev")
+
+
+def test_answerable_record_still_requires_evidence() -> None:
+    record = make_record("answerable-1", "group-answerable")
+    record["evidence"] = []
+
+    with pytest.raises(ValueError, match="non-empty list"):
+        validate_records([record], "dev")
+
+
+def test_unanswerable_record_requires_supported_category() -> None:
+    record = make_record("probe-1", "group-probe")
+    record.update({"evidence": [], "answerable": False, "category": "ordinary"})
+
+    with pytest.raises(ValueError, match="unanswerable, rbac_probe, or prompt_injection"):
+        validate_records([record], "dev")
+

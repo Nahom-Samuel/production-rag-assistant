@@ -59,6 +59,16 @@ CREATE TABLE IF NOT EXISTS chunks (
     UNIQUE (document_id, corpus_version, ordinal)
 );
 
+CREATE TABLE IF NOT EXISTS ingestion_embedding_usage (
+    ingestion_id BIGSERIAL PRIMARY KEY,
+    corpus_version TEXT NOT NULL,
+    embedding_model TEXT NOT NULL,
+    token_count BIGINT NOT NULL CHECK (token_count >= 0),
+    estimated_cost_usd NUMERIC(14, 8) NOT NULL
+        CHECK (estimated_cost_usd >= 0),
+    recorded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 ALTER TABLE chunks
     ADD COLUMN IF NOT EXISTS is_current BOOLEAN NOT NULL DEFAULT TRUE;
 

@@ -48,9 +48,22 @@ def validate_records(records: list[dict[str, Any]], split_name: str) -> None:
                 f"{split_name}:{line_number} access_role must be 'public' or 'staff'"
             )
         evidence = record["evidence"]
-        if not isinstance(evidence, list) or not evidence:
+        answerable = record.get("answerable", True)
+        if not isinstance(answerable, bool):
+            raise ValueError(f"{split_name}:{line_number} answerable must be boolean")
+        if not isinstance(evidence, list) or (answerable and not evidence):
             raise ValueError(
-                f"{split_name}:{line_number} evidence must be a non-empty list"
+                f"{split_name}:{line_number} evidence must be "
+                + ("a non-empty list" if answerable else "a list")
+            )
+        if not answerable and record.get("category") not in {
+            "unanswerable",
+            "rbac_probe",
+            "prompt_injection",
+        }:
+            raise ValueError(
+                f"{split_name}:{line_number} unanswerable records require an "
+                "unanswerable, rbac_probe, or prompt_injection category"
             )
         for label in evidence:
             if not isinstance(label, dict) or set(label) != {"doc_id", "quote"}:

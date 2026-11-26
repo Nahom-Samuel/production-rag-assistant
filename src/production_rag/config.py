@@ -17,9 +17,15 @@ DATABASE_URL = os.getenv(
 )
 CHUNK_SIZE_CHARS = int(os.getenv("CHUNK_SIZE_CHARS", "1200"))
 PARSER_VERSION = "markdown-it-py-default-v1"
-CHUNKING_STRATEGY = os.getenv("CHUNKING_STRATEGY", "structure")
+CHUNKING_STRATEGY = os.getenv("CHUNKING_STRATEGY", "fixed")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
 GENERATION_MODEL = os.getenv("GENERATION_MODEL", "gpt-4.1-mini")
+RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-base")
+RERANKER_ABSTENTION_TAU = float(
+    os.getenv("RERANKER_ABSTENTION_TAU", "0.09541047961860079")
+)
+if not 0.0 <= RERANKER_ABSTENTION_TAU <= 1.0:
+    raise ValueError("RERANKER_ABSTENTION_TAU must be between 0 and 1")
 EMBEDDING_DIMENSIONS = 1536
 EMBEDDING_INPUT_USD_PER_MILLION = float(
     os.getenv("EMBEDDING_INPUT_USD_PER_MILLION", "0.02")

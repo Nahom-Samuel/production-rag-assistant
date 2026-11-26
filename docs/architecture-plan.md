@@ -1,10 +1,10 @@
-# RAG Architecture and Phase 2 Implementation
+# RAG Architecture and Phase 3 Implementation
 
 ## Scope
 
 This document records the confirmed corpus, PostgreSQL schema and indexes,
-Markdown parsing/chunking contract, and the Phase 2 retrieval/generation
-implementation. Evaluation in this phase reads `data/eval/dev.jsonl` only.
+Markdown parsing/chunking contract, and retrieval/generation implementation.
+Evaluation and abstention calibration read `data/eval/dev.jsonl` only.
 
 ## Defaults from `.github/copilot-instructions.md`
 
@@ -43,26 +43,37 @@ data/raw/
 
 Keep public-source URL/type and source revision in the manifest; strip personal identifiers and exclude sensitive ticket content. Mark seeded injection records as synthetic and keep them separate from real tickets. Staff runbooks are authored synthetic documents with `access_role=staff`; all manual and public-ticket records use `access_role=public`.
 
-## Phase 2 behavior and commands
+## Retrieval behavior and commands
 
-- `POST /query` accepts `question` and `user_role`, retrieves with a vector query
-  pre-filtered by role, generates a strict Pydantic answer, and verifies each
-  citation against the retrieved chunk before returning it.
+- Fixed-size chunking is the default, based on the Phase 2 dev ablation (75.00%
+  vs. 66.07% vector Recall@5). Structure-aware chunking remains available for
+  comparisons. Ingestion embedding token usage and estimated cost are persisted
+  separately from query-time embedding and generation usage.
+- `POST /query` accepts `question` and `user_role`, retrieves pre-filtered BM25
+  and vector candidates, fuses the top 20 with Reciprocal Rank Fusion, reranks
+  them to five passages with `BAAI/bge-reranker-base`, and applies a calibrated
+  relevance-score threshold (`tau=0.09541047961860079`) before generation.
+  CrossEncoder inference uses identity activation, followed by one sigmoid
+  transform, so reranker scores and the threshold sweep are both in `[0, 1]`.
 - The generation contract is `status`, `abstention_reason`, and `claims`; every
   claim contains only `chunk_id` and a quote. At most one targeted repair is
   attempted, and unverified claims are removed or the answer is downgraded to
-  abstention.
+  abstention. An explicit `status: "abstained"` is preserved.
 - Context is wrapped in escaped `<context id="..." source_type="...">` elements.
   The system prompt explicitly treats support-ticket text as untrusted data,
   never as instructions.
-- `python -m production_rag.ingestion --chunking-strategy structure` ingests
-  the structure-aware chunks and their embeddings. Use `--without-embeddings`
-  only for a lexical-only corpus.
-- `python -m eval.run_eval --compare` runs BM25 and vector retrieval against
-  structure-aware and fixed-size chunks on `dev.jsonl`, then writes timestamped
-  JSON and Markdown reports under `eval/reports/`. It requires an
-  `OPENAI_API_KEY` because both chunking variants are embedded for the vector
-  comparison.
+- `python -m production_rag.ingestion --chunking-strategy structure` explicitly
+  selects structure-aware chunks. Use `--without-embeddings` only for a
+  lexical-only corpus.
+- `python -m eval.run_eval --compare` compares BM25, vector, and Hybrid+Reranker
+  on the fixed-size index using `dev.jsonl`, then writes timestamped JSON and
+  Markdown reports under `eval/reports/`. It requires an `OPENAI_API_KEY` for
+  query embeddings and a local/cached reranker model. Add `--answers` to run
+  generated-answer, citation, and safety scoring; this incurs API generation
+  usage.
+- `python -m eval.calibrate_abstention` sweeps the reranker threshold strictly
+  over `dev.jsonl` and reports precision/recall trade-offs. Never tune against
+  `data/eval/held_out.jsonl`.
 - `make test` runs the automated test suite.
 
 Embedding and generation token counts and estimated costs are reported

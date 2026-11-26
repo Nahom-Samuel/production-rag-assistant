@@ -1,6 +1,6 @@
 # Production RAG Assistant
 
-A role-aware retrieval-augmented assistant for FastAPI documentation and support content. It uses PostgreSQL 17 with ParadeDB `pg_search` BM25 and `pgvector` 0.8.6 vector retrieval, then generates structured answers whose quoted citations are checked deterministically before they are returned.
+A role-aware retrieval-augmented assistant for FastAPI documentation and support content. It uses PostgreSQL 17 with ParadeDB `pg_search` BM25 and `pgvector` 0.8.6, fuses role-filtered results with Reciprocal Rank Fusion, reranks candidates with `BAAI/bge-reranker-base`, and verifies structured citations before returning them.
 
 ## Architecture
 
@@ -10,19 +10,25 @@ A role-aware retrieval-augmented assistant for FastAPI documentation and support
                     | question + public/staff role|
                     +-------------+--------------+
                                   |
-                         query embedding
+                    query embedding
                                   |
                                   v
 +--------------------------------------------------------------+
 | PostgreSQL 17                                                |
-| pre-retrieval role filter -> pgvector 0.8.6 iterative HNSW   |
-| BM25 alternative: ParadeDB pg_search                         |
+| pre-filtered BM25 + pgvector iterative HNSW -> RRF top 20    |
 +-------------------------------+------------------------------+
-                                | passages
+                                | candidates
                                 v
+                     +------------------------+
+                     | BAAI cross-encoder      |
+                     | reranker -> top 5       |
+                     +-----------+------------+
+                                 | calibrated scores
+                                 v
                      +------------------------+
                      | OpenAI structured      |
                      | answer generation      |
+                     | after retrieval gate   |
                      +-----------+------------+
                                  | claims + quoted citations
                                  v
@@ -35,7 +41,7 @@ A role-aware retrieval-augmented assistant for FastAPI documentation and support
                               API client
 ```
 
-Ingestion chunks the corpus and stores searchable text and embeddings. At query time, the caller's `public` or `staff` role is applied as a retrieval filter; the answer verifier checks structured claims and their quoted evidence against retrieved passages.
+Ingestion uses the fixed-size chunking configuration that won the Phase 2 dev ablation and stores searchable text and embeddings. It records corpus-embedding usage separately from query-time embeddings. At query time, the caller's `public` or `staff` role is applied in both retrieval SQL queries; the dev-calibrated reranker-score gate defaults to `0.09541047961860079` and can abstain before generation. The generation schema also supports explicit abstention, and the answer verifier checks structured claims and their quoted evidence against retrieved passages.
 
 ## Setup and run
 
@@ -73,22 +79,25 @@ PYTHONPATH=src uv run python -m production_rag.ingestion
 PYTHONPATH=src uv run python -m uvicorn production_rag.api:app --reload
 ```
 
-Run tests and the dev evaluation with:
+Run tests, the dev comparison, and the dev-only abstention calibration with:
 
 ```sh
 PYTHONPATH=src uv run python -m pytest
-PYTHONPATH=src uv run python -m eval.run_eval
+PYTHONPATH=src uv run python -m eval.run_eval --compare
+PYTHONPATH=src uv run python -m eval.calibrate_abstention
 ```
+
+`eval.run_eval --answers` additionally generates hybrid answers and reports rubric correctness, online/offline citation support, hijack rate, and online app cost separately from the deterministic offline judge cost. This option incurs OpenAI generation usage. Calibration reads only `data/eval/dev.jsonl`; it reports the selected threshold without modifying `.env`.
 
 The API exposes `GET /health`, `GET /search`, and `POST /query`. A public query can be sent to `/query` with `{"question":"How does FastAPI resolve dependencies?","user_role":"public"}`.
 
 ## Corpus and evaluation
 
-The active corpus contains 146 documents: 60 FastAPI manual pages, 60 anonymized public issues, 18 synthetic `staff` runbooks, and 8 seeded prompt-injection tickets. Evaluation labels are chunk-independent `(doc_id, quote)` evidence spans, matched using normalized token containment. Development and held-out query pools are disjoint; reported retrieval metrics here are from `dev.jsonl` only.
+The active corpus contains 146 documents: 60 FastAPI manual pages, 60 anonymized public issues, 18 synthetic `staff` runbooks, and 8 seeded prompt-injection tickets. Evaluation labels are chunk-independent `(doc_id, quote)` evidence spans, matched using normalized token containment. The dev set includes unanswerable, public RBAC, and seeded-injection probes; these have empty evidence and are excluded from evidence-retrieval denominators. Development and held-out query pools are disjoint; all Phase 3 calibration and comparison commands read `dev.jsonl` only.
 
 ## Phase 2 dev retrieval ablation
 
-The latest recorded 2x2 ablation is in [`eval/reports/dev-ablation-20261125T174030246841Z.md`](eval/reports/dev-ablation-20261125T174030246841Z.md), with embedding usage in the paired JSON report. Recall counts are matched evidence spans out of 56; MRR counts are reciprocal-rank sum out of 45 queries.
+The recorded Phase 2 2x2 ablation is in [`eval/reports/dev-ablation-20261125T174030246841Z.md`](eval/reports/dev-ablation-20261125T174030246841Z.md), with embedding usage in the paired JSON report. It predates the 34 Phase 3 unanswerable/security probes; its evidence denominator is 56 spans and its MRR denominator is 45 answerable queries.
 
 | Chunking | Retrieval | Recall@5 | MRR@5 | Recorded query-embedding usage / cost |
 | --- | --- | ---: | ---: | ---: |
@@ -97,7 +106,7 @@ The latest recorded 2x2 ablation is in [`eval/reports/dev-ablation-20261125T1740
 | Fixed-size | BM25 | 37/56 (66.07%) | 21.90/45 (48.67%) | 0 tokens / $0.00000000 |
 | Fixed-size | Vector | 42/56 (75.00%) | 27.70/45 (61.56%) | 1,067 tokens / $0.00002134 |
 
-The JSON report records query-time embedding usage for the vector arms; it does not report a separate corpus-ingestion embedding charge.
+The JSON report records query-time embedding usage for the vector arms. Ingestion embedding usage and estimated cost are now persisted independently in PostgreSQL.
 
 ### Key finding: fixed-size chunks beat structure-aware chunks
 
@@ -106,7 +115,7 @@ A Postgres chunk diagnostic found that unmerged structure-aware splitting produc
 ## Project status
 
 - **Phase 2 - Complete:** filtered vector retrieval, chunking ablation, structured citations, deterministic verification, and FastAPI service.
-- **Phase 3 - In Progress:** Hybrid RRF, reranker, two-stage abstention, and security evaluations.
+- **Phase 3 - In Progress:** Hybrid RRF, cross-encoder reranker, calibrated two-stage abstention, expanded offline evaluation, and security tests.
 - **Phase 4 - In Progress:** hard-delete consistency, MCP server, load test, held-out benchmark, and ADRs.
 
 No Phase 3 or Phase 4 evaluation results are reported here.
