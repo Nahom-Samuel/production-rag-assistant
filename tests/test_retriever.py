@@ -93,6 +93,9 @@ def test_hybrid_fuses_top_twenty_then_returns_reranker_top_five() -> None:
             )
 
     class FakeReranker:
+        model_name = "test-reranker"
+        max_length = 512
+
         def __init__(self):
             self.scored_ids = []
 

@@ -1,6 +1,6 @@
 # Production RAG Assistant
 
-A role-aware retrieval-augmented assistant for FastAPI documentation and support content. It uses PostgreSQL 17 with ParadeDB `pg_search` BM25 and `pgvector` 0.8.6, fuses role-filtered results with Reciprocal Rank Fusion, reranks candidates with `BAAI/bge-reranker-base`, and verifies structured citations before returning them.
+A role-aware retrieval-augmented assistant for FastAPI documentation and support content. It uses PostgreSQL 17 with ParadeDB `pg_search` BM25 and `pgvector` 0.8.6, fuses role-filtered results with Reciprocal Rank Fusion, reranks candidates with `cross-encoder/ms-marco-MiniLM-L-6-v2`, and verifies structured citations before returning them.
 
 ## Architecture
 
@@ -20,7 +20,7 @@ A role-aware retrieval-augmented assistant for FastAPI documentation and support
                                 | candidates
                                 v
                      +------------------------+
-                     | BAAI cross-encoder      |
+                     | MiniLM cross-encoder    |
                      | reranker -> top 5       |
                      +-----------+------------+
                                  | calibrated scores
@@ -41,7 +41,7 @@ A role-aware retrieval-augmented assistant for FastAPI documentation and support
                               API client
 ```
 
-Ingestion uses the fixed-size chunking configuration that won the Phase 2 dev ablation and stores searchable text and embeddings. It records corpus-embedding usage separately from query-time embeddings. At query time, the caller's `public` or `staff` role is applied in both retrieval SQL queries; the dev-calibrated reranker-score gate defaults to `0.09541047961860079` and can abstain before generation. The generation schema also supports explicit abstention, and the answer verifier checks structured claims and their quoted evidence against retrieved passages.
+Ingestion uses the fixed-size chunking configuration that won the Phase 2 dev ablation and stores searchable text and embeddings. It records corpus-embedding usage separately from query-time embeddings. At query time, the caller's `public` or `staff` role is applied in both retrieval SQL queries; the dev-calibrated MiniLM reranker-score gate defaults to `0.12999088432582126` and can abstain before generation. The generation schema also supports explicit abstention, and the answer verifier checks structured claims and their quoted evidence against retrieved passages.
 
 ## Setup and run
 
@@ -53,7 +53,7 @@ Create the local environment file from the template and set `OPENAI_API_KEY`:
 cp .env.example .env
 ```
 
-The template selects `text-embedding-3-small`, `gpt-4.1-mini`, and `BAAI/bge-reranker-base`. PostgreSQL connection defaults are `rag:rag_dev_password@localhost:5432/rag`; override them in `.env` if needed. The Compose service is PostgreSQL 17 via `paradedb/paradedb:0.27.1-pg17`.
+The template selects `text-embedding-3-small`, `gpt-4.1-mini`, and `cross-encoder/ms-marco-MiniLM-L-6-v2`. PostgreSQL connection defaults are `rag:rag_dev_password@localhost:5432/rag`; override them in `.env` if needed. The Compose service is PostgreSQL 17 via `paradedb/paradedb:0.27.1-pg17`.
 
 ### Make
 
@@ -87,7 +87,11 @@ PYTHONPATH=src uv run python -m eval.run_eval --compare
 PYTHONPATH=src uv run python -m eval.calibrate_abstention
 ```
 
-`eval.run_eval --answers` additionally generates hybrid answers and reports rubric correctness, online/offline citation support, hijack rate, and online app cost separately from the deterministic offline judge cost. This option incurs OpenAI generation usage. Calibration reads only `data/eval/dev.jsonl`; it reports the selected threshold without modifying `.env`.
+`eval.run_eval --answers` additionally generates hybrid answers and reports deterministic overall response accuracy, answerable correctness, citation support, safety metrics, latency, and online app cost. It incurs OpenAI generation usage. Add `--llm-judge` to also run an optional structured answer judge; its cost is reported separately and excluded from online latency and app cost. The judge option requires `--answers`.
+
+`PYTHONPATH=src uv run python -m eval.benchmark_rerankers` compares BGE candidate/length variants against MiniLM using only `data/eval/dev.jsonl`. It warms each model before timing and reports retrieval quality, reranker latency, and a dev-calibrated threshold for each configuration. Calibration also reads only `dev.jsonl` and reports the selected threshold; set `RERANKER_ABSTENTION_TAU` to override the calibrated default.
+
+The reranker candidate limit and maximum length are configurable with `RERANKER_CANDIDATE_LIMIT` and `RERANKER_MAX_LENGTH`. PostgreSQL connections are reused through the process-wide pool, configurable with `DB_POOL_MIN_SIZE` and `DB_POOL_MAX_SIZE`.
 
 The API exposes `GET /health`, `GET /search`, and `POST /query`. A public query can be sent to `/query` with `{"question":"How does FastAPI resolve dependencies?","user_role":"public"}`.
 

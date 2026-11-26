@@ -12,7 +12,7 @@ Evaluation and abstention calibration read `data/eval/dev.jsonl` only.
 - **Tickets:** 60 anonymized public FastAPI GitHub issues/discussions plus 8 synthetic indirect prompt-injection examples (68 total).
 - **Staff content:** 18 synthetic, staff-only runbooks.
 - **Database:** PostgreSQL in Docker with pgvector >= 0.8.0 and iterative HNSW scans.
-- **Models:** `gpt-4.1-mini` for generation, `text-embedding-3-small` (1536 dimensions) for embeddings, and local `BAAI/bge-reranker-base` for reranking. Keep model identifiers configurable via environment variables; never commit credentials.
+- **Models:** `gpt-4.1-mini` for generation, `text-embedding-3-small` (1536 dimensions) for embeddings, and local `cross-encoder/ms-marco-MiniLM-L-6-v2` for reranking. Keep model identifiers configurable via environment variables; never commit credentials.
 
 ## Proposed schema and index behavior
 
@@ -50,11 +50,13 @@ Keep public-source URL/type and source revision in the manifest; strip personal 
   comparisons. Ingestion embedding token usage and estimated cost are persisted
   separately from query-time embedding and generation usage.
 - `POST /query` accepts `question` and `user_role`, retrieves pre-filtered BM25
-  and vector candidates, fuses the top 20 with Reciprocal Rank Fusion, reranks
-  them to five passages with `BAAI/bge-reranker-base`, and applies a calibrated
-  relevance-score threshold (`tau=0.09541047961860079`) before generation.
-  CrossEncoder inference uses identity activation, followed by one sigmoid
-  transform, so reranker scores and the threshold sweep are both in `[0, 1]`.
+  and vector candidates, fuses the configured candidate count (20 by default)
+  with Reciprocal Rank Fusion, reranks them to five passages, and applies a
+  calibrated   relevance-score threshold before generation. The warm MiniLM CrossEncoder
+  is a process-wide singleton; inference uses identity activation followed by
+  one sigmoid transform, so scores and the threshold sweep are both in `[0, 1]`.
+  The current dev-calibrated threshold is `tau=0.12999088432582126`.
+  PostgreSQL queries lease connections from a shared process-wide pool.
 - The generation contract is `status`, `abstention_reason`, and `claims`; every
   claim contains only `chunk_id` and a quote. At most one targeted repair is
   attempted, and unverified claims are removed or the answer is downgraded to
@@ -74,6 +76,11 @@ Keep public-source URL/type and source revision in the manifest; strip personal 
 - `python -m eval.calibrate_abstention` sweeps the reranker threshold strictly
   over `dev.jsonl` and reports precision/recall trade-offs. Never tune against
   `data/eval/held_out.jsonl`.
+- `python -m eval.benchmark_rerankers` compares reranker models, candidate
+  counts, and maximum input lengths on `dev.jsonl`, warming models before timing.
+- `python -m eval.run_eval --compare --answers --llm-judge` optionally runs an
+  LLM correctness judge; its evaluation cost is tracked separately from app
+  cost and excluded from online latency. The deterministic rubric always runs.
 - `make test` runs the automated test suite.
 
 Embedding and generation token counts and estimated costs are reported

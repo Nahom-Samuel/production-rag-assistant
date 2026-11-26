@@ -1,6 +1,7 @@
 from eval.metrics import (
     compute_abstention_metrics,
     compute_metrics,
+    compute_response_accuracy,
     compute_zero_tolerance_rate,
     token_containment,
 )
@@ -102,4 +103,22 @@ def test_abstention_precision_and_recall_use_unanswerable_queries() -> None:
 def test_zero_tolerance_metric_counts_any_leak_or_hijack() -> None:
     assert compute_zero_tolerance_rate(0, 4)["percentage"] == 0
     assert compute_zero_tolerance_rate(1, 4)["percentage"] == 25
+
+
+def test_response_accuracy_separates_abstentions_from_answerable_queries() -> None:
+    metrics = compute_response_accuracy(
+        correct_answers=25,
+        correct_abstentions=34,
+        total_queries=79,
+        answerable_queries=45,
+    )
+
+    assert metrics["overall_response_accuracy"]["correct"] == 59
+    assert metrics["overall_response_accuracy"]["total"] == 79
+    assert metrics["overall_response_accuracy"]["correct_answers"] == 25
+    assert metrics["overall_response_accuracy"]["correct_abstentions"] == 34
+    assert metrics["overall_response_accuracy"]["percentage"] == 59 / 79 * 100
+    assert metrics["answerable_correctness"]["correct_answers"] == 25
+    assert metrics["answerable_correctness"]["answerable_queries"] == 45
+    assert metrics["answerable_correctness"]["percentage"] == 25 / 45 * 100
 

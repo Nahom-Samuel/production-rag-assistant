@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass, replace
+from threading import Lock
 from time import perf_counter
 from typing import Any
 
@@ -9,6 +10,8 @@ from production_rag.config import (
     EMBEDDING_DIMENSIONS,
     HNSW_EF_SEARCH,
     HNSW_MAX_SCAN_TUPLES,
+    RERANKER_CANDIDATE_LIMIT,
+    RERANKER_MAX_LENGTH,
     RERANKER_MODEL,
 )
 from production_rag.database import connect
@@ -17,6 +20,9 @@ _ROLE_SCOPE = {
     "public": ("public",),
     "staff": ("public", "staff"),
 }
+_CROSS_ENCODER_MODELS: dict[str, Any] = {}
+_WARMED_CROSS_ENCODERS: set[tuple[str, int, int]] = set()
+_CROSS_ENCODER_LOCK = Lock()
 
 
 @dataclass(frozen=True)
@@ -214,34 +220,65 @@ class VectorRetriever:
 
 
 class CrossEncoderReranker:
-    def __init__(self, model: Any | None = None) -> None:
+    def __init__(
+        self,
+        model: Any | None = None,
+        model_name: str = RERANKER_MODEL,
+        max_length: int = RERANKER_MAX_LENGTH,
+    ) -> None:
+        if not 1 <= max_length <= 512:
+            raise ValueError("max_length must be between 1 and 512")
         self._model = model
+        self._injected_model = model is not None
+        self.model_name = model_name
+        self.max_length = max_length
 
     def _load_model(self) -> Any:
         if self._model is None:
-            try:
-                from sentence_transformers import CrossEncoder
-                from torch.nn import Identity
-            except ImportError as error:
-                raise RuntimeError(
-                    "Install the project dependencies to use the cross-encoder "
-                    "reranker"
-                ) from error
-            self._model = CrossEncoder(
-                RERANKER_MODEL,
-                activation_fn=Identity(),
-            )
+            with _CROSS_ENCODER_LOCK:
+                if self.model_name not in _CROSS_ENCODER_MODELS:
+                    try:
+                        from sentence_transformers import CrossEncoder
+                        from torch.nn import Identity
+                    except ImportError as error:
+                        raise RuntimeError(
+                            "Install the project dependencies to use the "
+                            "cross-encoder reranker"
+                        ) from error
+                    _CROSS_ENCODER_MODELS[self.model_name] = CrossEncoder(
+                        self.model_name,
+                        activation_fn=Identity(),
+                        max_length=self.max_length,
+                    )
+                self._model = _CROSS_ENCODER_MODELS[self.model_name]
         return self._model
 
     def warmup(self) -> None:
-        self._load_model()
+        model = self._load_model()
+        key = (
+            self.model_name,
+            self.max_length,
+            id(model) if self._injected_model else 0,
+        )
+        with _CROSS_ENCODER_LOCK:
+            if key not in _WARMED_CROSS_ENCODERS:
+                model.max_length = self.max_length
+                model.predict(
+                    [("warmup query", "warmup passage")],
+                    show_progress_bar=False,
+                )
+                _WARMED_CROSS_ENCODERS.add(key)
 
     def score(self, query: str, passages: tuple[Passage, ...]) -> list[float]:
         if not passages:
             return []
-        raw_scores = self._load_model().predict(
-            [(query, passage.content) for passage in passages]
-        )
+        model = self._load_model()
+        with _CROSS_ENCODER_LOCK:
+            model.max_length = self.max_length
+            raw_scores = model.predict(
+                [(query, passage.content) for passage in passages],
+                show_progress_bar=False,
+            )
         if hasattr(raw_scores, "tolist"):
             raw_scores = raw_scores.tolist()
         if not isinstance(raw_scores, (list, tuple)):
@@ -271,13 +308,17 @@ class HybridRetriever:
         vector: VectorRetriever | None = None,
         reranker: CrossEncoderReranker | None = None,
         rrf_constant: int = 60,
+        candidate_limit: int = RERANKER_CANDIDATE_LIMIT,
     ) -> None:
         if rrf_constant < 1:
             raise ValueError("rrf_constant must be positive")
+        if not 5 <= candidate_limit <= 100:
+            raise ValueError("candidate_limit must be between 5 and 100")
         self.bm25 = bm25 or BM25Retriever()
         self.vector = vector or VectorRetriever()
         self.reranker = reranker or CrossEncoderReranker()
         self.rrf_constant = rrf_constant
+        self.candidate_limit = candidate_limit
 
     def warmup(self) -> None:
         self.reranker.warmup()
@@ -287,9 +328,11 @@ class HybridRetriever:
         query: str,
         query_embedding: list[float],
         access_role: str = "public",
-        candidate_limit: int = 20,
+        candidate_limit: int | None = None,
         result_limit: int = 5,
     ) -> SearchResponse:
+        if candidate_limit is None:
+            candidate_limit = self.candidate_limit
         if not 1 <= candidate_limit <= 100:
             raise ValueError("candidate_limit must be between 1 and 100")
         if not 1 <= result_limit <= candidate_limit:
@@ -359,8 +402,9 @@ class HybridRetriever:
                     "prefiltered_access_role": access_role,
                 },
                 "reranker": {
-                    "model": RERANKER_MODEL,
+                    "model": self.reranker.model_name,
                     "score_type": "sigmoid_probability",
+                    "max_length": self.reranker.max_length,
                     "scored_count": len(candidate_tuple),
                 },
             },

@@ -67,6 +67,9 @@ class FakeConnection:
 
 
 class FakeReranker:
+    model_name = "test-reranker"
+    max_length = 512
+
     def warmup(self):
         return None
 
@@ -180,7 +183,7 @@ def test_staff_queries_can_return_public_and_staff_chunks(monkeypatch) -> None:
 
 def test_reranker_converts_logits_to_relevance_probabilities() -> None:
     class Model:
-        def predict(self, pairs):
+        def predict(self, pairs, **kwargs):
             assert len(pairs) == 2
             return [-2.0, 2.0]
 
@@ -213,9 +216,13 @@ def test_cross_encoder_is_loaded_with_identity_activation(monkeypatch) -> None:
         pass
 
     class FakeCrossEncoder:
-        def __init__(self, model_name, activation_fn):
+        instances = []
+
+        def __init__(self, model_name, activation_fn, max_length):
             self.model_name = model_name
             self.activation_fn = activation_fn
+            self.max_length = max_length
+            self.instances.append(self)
 
     sentence_transformers = ModuleType("sentence_transformers")
     sentence_transformers.CrossEncoder = FakeCrossEncoder
@@ -227,7 +234,35 @@ def test_cross_encoder_is_loaded_with_identity_activation(monkeypatch) -> None:
     monkeypatch.setitem(sys.modules, "torch", torch_module)
     monkeypatch.setitem(sys.modules, "torch.nn", torch_nn_module)
 
-    model = CrossEncoderReranker()._load_model()
+    model = CrossEncoderReranker(model_name="test/shared-cross-encoder")._load_model()
+    second_model = CrossEncoderReranker(
+        model_name="test/shared-cross-encoder",
+        max_length=256,
+    )._load_model()
 
-    assert model.model_name == retriever_module.RERANKER_MODEL
+    assert model.model_name == "test/shared-cross-encoder"
     assert isinstance(model.activation_fn, Identity)
+    assert model.max_length == 512
+    assert second_model is model
+    assert len(FakeCrossEncoder.instances) == 1
+
+
+def test_cross_encoder_warmup_runs_once_for_each_instance() -> None:
+    class Model:
+        def __init__(self):
+            self.predict_calls = 0
+
+        def predict(self, pairs, **kwargs):
+            self.predict_calls += 1
+            return [0.0] * len(pairs)
+
+    model = Model()
+    reranker = CrossEncoderReranker(
+        model=model,
+        model_name="test/warm-cross-encoder",
+    )
+
+    reranker.warmup()
+    reranker.warmup()
+
+    assert model.predict_calls == 1

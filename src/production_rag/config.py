@@ -20,12 +20,30 @@ PARSER_VERSION = "markdown-it-py-default-v1"
 CHUNKING_STRATEGY = os.getenv("CHUNKING_STRATEGY", "fixed")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
 GENERATION_MODEL = os.getenv("GENERATION_MODEL", "gpt-4.1-mini")
-RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-base")
+RERANKER_MODEL = os.getenv(
+    "RERANKER_MODEL",
+    "cross-encoder/ms-marco-MiniLM-L-6-v2",
+)
+RERANKER_MAX_LENGTH = int(os.getenv("RERANKER_MAX_LENGTH", "512"))
+if not 1 <= RERANKER_MAX_LENGTH <= 512:
+    raise ValueError("RERANKER_MAX_LENGTH must be between 1 and 512")
+RERANKER_CANDIDATE_LIMIT = int(os.getenv("RERANKER_CANDIDATE_LIMIT", "20"))
+if not 5 <= RERANKER_CANDIDATE_LIMIT <= 100:
+    raise ValueError("RERANKER_CANDIDATE_LIMIT must be between 5 and 100")
 RERANKER_ABSTENTION_TAU = float(
-    os.getenv("RERANKER_ABSTENTION_TAU", "0.09541047961860079")
+    os.getenv("RERANKER_ABSTENTION_TAU", "0.12999088432582126")
 )
 if not 0.0 <= RERANKER_ABSTENTION_TAU <= 1.0:
     raise ValueError("RERANKER_ABSTENTION_TAU must be between 0 and 1")
+DB_POOL_MIN_SIZE = int(os.getenv("DB_POOL_MIN_SIZE", "1"))
+DB_POOL_MAX_SIZE = int(os.getenv("DB_POOL_MAX_SIZE", "10"))
+DB_POOL_TIMEOUT_SECONDS = float(os.getenv("DB_POOL_TIMEOUT_SECONDS", "30"))
+if DB_POOL_MIN_SIZE < 0 or DB_POOL_MAX_SIZE < 1:
+    raise ValueError("Database pool sizes must be non-negative and max must be positive")
+if DB_POOL_MIN_SIZE > DB_POOL_MAX_SIZE:
+    raise ValueError("DB_POOL_MIN_SIZE must not exceed DB_POOL_MAX_SIZE")
+if DB_POOL_TIMEOUT_SECONDS <= 0:
+    raise ValueError("DB_POOL_TIMEOUT_SECONDS must be positive")
 EMBEDDING_DIMENSIONS = 1536
 EMBEDDING_INPUT_USD_PER_MILLION = float(
     os.getenv("EMBEDDING_INPUT_USD_PER_MILLION", "0.02")

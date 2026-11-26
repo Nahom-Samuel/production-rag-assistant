@@ -1,17 +1,55 @@
 from __future__ import annotations
 
+import atexit
+from contextlib import AbstractContextManager
 from pathlib import Path
+from threading import Lock
 
 import psycopg
+from psycopg_pool import ConnectionPool
 
-from production_rag.config import DATABASE_URL
+from production_rag.config import (
+    DATABASE_URL,
+    DB_POOL_MAX_SIZE,
+    DB_POOL_MIN_SIZE,
+    DB_POOL_TIMEOUT_SECONDS,
+)
+
+_POOL: ConnectionPool | None = None
+_POOL_LOCK = Lock()
 
 
-def connect() -> psycopg.Connection:
-    return psycopg.connect(DATABASE_URL)
+def _get_pool() -> ConnectionPool:
+    global _POOL
+    with _POOL_LOCK:
+        if _POOL is None:
+            _POOL = ConnectionPool(
+                conninfo=DATABASE_URL,
+                min_size=DB_POOL_MIN_SIZE,
+                max_size=DB_POOL_MAX_SIZE,
+                timeout=DB_POOL_TIMEOUT_SECONDS,
+                open=True,
+            )
+        return _POOL
+
+
+def connect() -> AbstractContextManager[psycopg.Connection]:
+    return _get_pool().connection()
+
+
+def close_pool() -> None:
+    global _POOL
+    with _POOL_LOCK:
+        pool = _POOL
+        _POOL = None
+    if pool is not None:
+        pool.close()
 
 
 def initialize_schema(connection: psycopg.Connection) -> None:
     schema_path = Path(__file__).with_name("schema.sql")
     connection.execute(schema_path.read_text(encoding="utf-8"))
+
+
+atexit.register(close_pool)
 

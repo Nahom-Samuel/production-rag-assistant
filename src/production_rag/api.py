@@ -1,7 +1,8 @@
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from time import perf_counter
-from typing import Literal
+from typing import AsyncGenerator, Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
@@ -9,17 +10,32 @@ from psycopg import OperationalError
 
 from production_rag.config import (
     EMBEDDING_MODEL,
+    RERANKER_CANDIDATE_LIMIT,
     RERANKER_ABSTENTION_TAU,
 )
-from production_rag.database import connect
+from production_rag.database import close_pool, connect
 from production_rag.generation.generator import generate_answer, repair_claims
 from production_rag.generation.models import Claim, StructuredAnswer
 from production_rag.generation.verifier import verify_answer
 from production_rag.openai_client import OpenAIClient, Usage
 from production_rag.retriever import HybridRetriever
 
-app = FastAPI(title="FastAPI documentation retrieval baseline")
 retriever = HybridRetriever()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    retriever.warmup()
+    try:
+        yield
+    finally:
+        close_pool()
+
+
+app = FastAPI(
+    title="FastAPI documentation retrieval baseline",
+    lifespan=lifespan,
+)
 
 
 class QueryRequest(BaseModel):
@@ -60,7 +76,6 @@ def query(request: QueryRequest) -> dict[str, object]:
 
     total_start = perf_counter()
     try:
-        retriever.warmup()
         client = OpenAIClient()
         embedding_start = perf_counter()
         embeddings, embedding_usage = client.embed_texts(
@@ -75,7 +90,7 @@ def query(request: QueryRequest) -> dict[str, object]:
             request.question,
             embeddings[0],
             access_role=request.user_role,
-            candidate_limit=20,
+            candidate_limit=RERANKER_CANDIDATE_LIMIT,
             result_limit=5,
         )
         generation_ms = 0.0

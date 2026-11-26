@@ -4,7 +4,13 @@ import json
 from datetime import datetime, timezone
 from typing import Any
 
-from production_rag.config import EVAL_DATA_DIR, REPORT_DIR
+from production_rag.config import (
+    EVAL_DATA_DIR,
+    RERANKER_CANDIDATE_LIMIT,
+    RERANKER_MAX_LENGTH,
+    RERANKER_MODEL,
+    REPORT_DIR,
+)
 from production_rag.openai_client import OpenAIClient
 from production_rag.retriever import HybridRetriever
 
@@ -68,15 +74,15 @@ def collect_dev_scores() -> tuple[list[dict[str, Any]], dict[str, float]]:
     retriever = HybridRetriever()
     retriever.warmup()
     scores: dict[str, float] = {}
-    for record in records:
-        embeddings, _ = client.embed_texts([record["query"]])
-        if len(embeddings) != 1:
-            raise ValueError("Expected one query embedding during calibration")
+    embeddings, _ = client.embed_texts([record["query"] for record in records])
+    if len(embeddings) != len(records):
+        raise ValueError("Expected one query embedding for every dev record")
+    for record, embedding in zip(records, embeddings, strict=True):
         response = retriever.search(
             record["query"],
-            embeddings[0],
+            embedding,
             access_role=record["access_role"],
-            candidate_limit=20,
+            candidate_limit=RERANKER_CANDIDATE_LIMIT,
             result_limit=5,
         )
         scores[record["query_id"]] = max(
@@ -100,6 +106,9 @@ def run() -> dict[str, Any]:
     report = {
         "split": "dev",
         "method": "maximum sigmoid cross-encoder relevance score",
+        "reranker_model": RERANKER_MODEL,
+        "reranker_max_length": RERANKER_MAX_LENGTH,
+        "candidate_limit": RERANKER_CANDIDATE_LIMIT,
         "score_domain": (
             "probability in [0, 1]; CrossEncoder uses Identity activation so "
             "raw logits are sigmoid-transformed exactly once"

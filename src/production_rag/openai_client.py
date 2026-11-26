@@ -123,6 +123,7 @@ class OpenAIClient:
         messages: list[dict[str, str]],
         schema: dict[str, Any],
         model: str = GENERATION_MODEL,
+        schema_name: str = "verified_rag_answer",
     ) -> Completion:
         response = self._post(
             "chat/completions",
@@ -132,7 +133,7 @@ class OpenAIClient:
                 "response_format": {
                     "type": "json_schema",
                     "json_schema": {
-                        "name": "verified_rag_answer",
+                        "name": schema_name,
                         "strict": True,
                         "schema": schema,
                     },

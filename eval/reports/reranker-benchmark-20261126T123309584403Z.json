@@ -1,0 +1,192 @@
+{
+  "report_id": "20261126T123309584403Z",
+  "split": "dev",
+  "query_count": 79,
+  "embedding_usage": {
+    "tokens": 1617,
+    "estimated_cost_usd": 3.234e-05
+  },
+  "selection_rule": "maximum dev abstention F1, then precision, then lower tau",
+  "results": [
+    {
+      "model": "BAAI/bge-reranker-base",
+      "candidate_limit": 20,
+      "max_length": 512,
+      "score_domain": "sigmoid_probability",
+      "evidence_span_recall_at_5": {
+        "matched": 47,
+        "total": 56,
+        "rate": 0.8392857142857143,
+        "percentage": 83.92857142857143
+      },
+      "mrr_at_5": {
+        "reciprocal_rank_sum": 29.45,
+        "query_count": 45,
+        "value": 0.6544444444444444,
+        "percentage": 65.44444444444444
+      },
+      "latency_ms": {
+        "hybrid_search": {
+          "p50": 6856.77,
+          "p95": 8864.694
+        },
+        "cross_encoder_rerank": {
+          "p50": 6796.737,
+          "p95": 8821.092
+        }
+      },
+      "observed_max_score_range": {
+        "minimum": 4.100880851059717e-05,
+        "maximum": 0.9986795449591128
+      },
+      "calibrated_tau": 0.09541047961860079,
+      "abstention_f1": 0.8923076923076922,
+      "abstention_precision": 0.9354838709677419,
+      "abstention_recall": 0.8529411764705882
+    },
+    {
+      "model": "BAAI/bge-reranker-base",
+      "candidate_limit": 15,
+      "max_length": 512,
+      "score_domain": "sigmoid_probability",
+      "evidence_span_recall_at_5": {
+        "matched": 47,
+        "total": 56,
+        "rate": 0.8392857142857143,
+        "percentage": 83.92857142857143
+      },
+      "mrr_at_5": {
+        "reciprocal_rank_sum": 29.4,
+        "query_count": 45,
+        "value": 0.6533333333333333,
+        "percentage": 65.33333333333333
+      },
+      "latency_ms": {
+        "hybrid_search": {
+          "p50": 5682.332,
+          "p95": 6796.71
+        },
+        "cross_encoder_rerank": {
+          "p50": 5648.402,
+          "p95": 6763.591
+        }
+      },
+      "observed_max_score_range": {
+        "minimum": 4.100880851059717e-05,
+        "maximum": 0.9986795449591128
+      },
+      "calibrated_tau": 0.09541047961860079,
+      "abstention_f1": 0.8923076923076922,
+      "abstention_precision": 0.9354838709677419,
+      "abstention_recall": 0.8529411764705882
+    },
+    {
+      "model": "BAAI/bge-reranker-base",
+      "candidate_limit": 12,
+      "max_length": 512,
+      "score_domain": "sigmoid_probability",
+      "evidence_span_recall_at_5": {
+        "matched": 46,
+        "total": 56,
+        "rate": 0.8214285714285714,
+        "percentage": 82.14285714285714
+      },
+      "mrr_at_5": {
+        "reciprocal_rank_sum": 27.599999999999998,
+        "query_count": 45,
+        "value": 0.6133333333333333,
+        "percentage": 61.33333333333333
+      },
+      "latency_ms": {
+        "hybrid_search": {
+          "p50": 4203.908,
+          "p95": 5459.471
+        },
+        "cross_encoder_rerank": {
+          "p50": 4172.036,
+          "p95": 5423.208
+        }
+      },
+      "observed_max_score_range": {
+        "minimum": 4.100880851059717e-05,
+        "maximum": 0.9986795449591128
+      },
+      "calibrated_tau": 0.09541047961860079,
+      "abstention_f1": 0.8787878787878787,
+      "abstention_precision": 0.90625,
+      "abstention_recall": 0.8529411764705882
+    },
+    {
+      "model": "BAAI/bge-reranker-base",
+      "candidate_limit": 20,
+      "max_length": 256,
+      "score_domain": "sigmoid_probability",
+      "evidence_span_recall_at_5": {
+        "matched": 38,
+        "total": 56,
+        "rate": 0.6785714285714286,
+        "percentage": 67.85714285714286
+      },
+      "mrr_at_5": {
+        "reciprocal_rank_sum": 25.98333333333333,
+        "query_count": 45,
+        "value": 0.5774074074074074,
+        "percentage": 57.74074074074073
+      },
+      "latency_ms": {
+        "hybrid_search": {
+          "p50": 4424.523,
+          "p95": 5189.477
+        },
+        "cross_encoder_rerank": {
+          "p50": 4384.209,
+          "p95": 5089.209
+        }
+      },
+      "observed_max_score_range": {
+        "minimum": 4.209575870243613e-05,
+        "maximum": 0.9968284012631422
+      },
+      "calibrated_tau": 0.01566005398095189,
+      "abstention_f1": 0.9206349206349206,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.8529411764705882
+    },
+    {
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "candidate_limit": 20,
+      "max_length": 512,
+      "score_domain": "sigmoid_probability",
+      "evidence_span_recall_at_5": {
+        "matched": 47,
+        "total": 56,
+        "rate": 0.8392857142857143,
+        "percentage": 83.92857142857143
+      },
+      "mrr_at_5": {
+        "reciprocal_rank_sum": 30.016666666666662,
+        "query_count": 45,
+        "value": 0.667037037037037,
+        "percentage": 66.7037037037037
+      },
+      "latency_ms": {
+        "hybrid_search": {
+          "p50": 1291.803,
+          "p95": 1501.656
+        },
+        "cross_encoder_rerank": {
+          "p50": 1254.986,
+          "p95": 1468.05
+        }
+      },
+      "observed_max_score_range": {
+        "minimum": 1.2614534890376345e-05,
+        "maximum": 0.9991969125945905
+      },
+      "calibrated_tau": 0.12999088432582126,
+      "abstention_f1": 0.9295774647887325,
+      "abstention_precision": 0.8918918918918919,
+      "abstention_recall": 0.9705882352941176
+    }
+  ]
+}

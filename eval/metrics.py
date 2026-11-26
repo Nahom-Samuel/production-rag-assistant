@@ -133,3 +133,42 @@ def compute_zero_tolerance_rate(
         "percentage": rate * 100,
     }
 
+
+def compute_response_accuracy(
+    correct_answers: int,
+    correct_abstentions: int,
+    total_queries: int,
+    answerable_queries: int,
+) -> dict[str, dict[str, float | int]]:
+    if min(
+        correct_answers,
+        correct_abstentions,
+        total_queries,
+        answerable_queries,
+    ) < 0:
+        raise ValueError("accuracy counts must be non-negative")
+    if answerable_queries > total_queries or correct_answers > answerable_queries:
+        raise ValueError("answer counts must not exceed their query denominators")
+    if correct_answers + correct_abstentions > total_queries:
+        raise ValueError("correct response count must not exceed total queries")
+
+    overall_correct = correct_answers + correct_abstentions
+    overall_rate = overall_correct / total_queries if total_queries else 0.0
+    answerable_rate = (
+        correct_answers / answerable_queries if answerable_queries else 0.0
+    )
+    return {
+        "overall_response_accuracy": {
+            "correct": overall_correct,
+            "total": total_queries,
+            "percentage": overall_rate * 100,
+            "correct_answers": correct_answers,
+            "correct_abstentions": correct_abstentions,
+        },
+        "answerable_correctness": {
+            "correct_answers": correct_answers,
+            "answerable_queries": answerable_queries,
+            "percentage": answerable_rate * 100,
+        },
+    }
+
