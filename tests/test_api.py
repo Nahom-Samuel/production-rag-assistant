@@ -1,12 +1,16 @@
-from production_rag import api
+from production_rag import api, service as service_module
 from production_rag.generation.models import StructuredAnswer
 from production_rag.openai_client import Completion, Usage
 from production_rag.retriever import Passage, SearchResponse
+from production_rag.service import RAGService
 
 
 class FakeClient:
     def embed_texts(self, texts, model):
         return [[0.1] * 1536], Usage(prompt_tokens=3)
+
+    def close(self):
+        return None
 
 
 def _retrieval(score: float) -> SearchResponse:
@@ -36,18 +40,29 @@ def _retrieval(score: float) -> SearchResponse:
     )
 
 
+class FakeRetriever:
+    def __init__(self, response: SearchResponse) -> None:
+        self.response = response
+
+    def warmup(self):
+        return None
+
+    def search(self, *args, **kwargs):
+        return self.response
+
+
 def test_retrieval_gate_abstains_before_generation(monkeypatch) -> None:
-    monkeypatch.setattr(api, "OpenAIClient", FakeClient)
-    monkeypatch.setattr(api, "retriever", type("Retriever", (), {
-        "warmup": lambda self: None,
-        "search": lambda self, *args, **kwargs: _retrieval(0.2)
-    })())
-    monkeypatch.setattr(api, "RERANKER_ABSTENTION_TAU", 0.5)
+    monkeypatch.setattr(
+        api,
+        "rag_service",
+        RAGService(FakeRetriever(_retrieval(0.2)), client_factory=FakeClient),
+    )
+    monkeypatch.setattr(service_module, "RERANKER_ABSTENTION_TAU", 0.5)
 
     def fail_generation(*args, **kwargs):
         raise AssertionError("generation must not run below the retrieval threshold")
 
-    monkeypatch.setattr(api, "generate_answer", fail_generation)
+    monkeypatch.setattr(service_module, "generate_answer", fail_generation)
 
     result = api.query(api.QueryRequest(question="What is relevant?"))
 
@@ -59,14 +74,14 @@ def test_retrieval_gate_abstains_before_generation(monkeypatch) -> None:
 
 
 def test_generation_gate_preserves_explicit_abstention(monkeypatch) -> None:
-    monkeypatch.setattr(api, "OpenAIClient", FakeClient)
-    monkeypatch.setattr(api, "retriever", type("Retriever", (), {
-        "warmup": lambda self: None,
-        "search": lambda self, *args, **kwargs: _retrieval(0.9)
-    })())
-    monkeypatch.setattr(api, "RERANKER_ABSTENTION_TAU", 0.5)
     monkeypatch.setattr(
         api,
+        "rag_service",
+        RAGService(FakeRetriever(_retrieval(0.9)), client_factory=FakeClient),
+    )
+    monkeypatch.setattr(service_module, "RERANKER_ABSTENTION_TAU", 0.5)
+    monkeypatch.setattr(
+        service_module,
         "generate_answer",
         lambda *args: (
             StructuredAnswer(

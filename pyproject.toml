@@ -9,7 +9,9 @@ description = "A structure-aware FastAPI documentation retrieval baseline."
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
     "markdown-it-py>=3,<5",
+    "mcp>=1.12,<2",
     "psycopg[binary]>=3.2,<4",
     "psycopg-pool>=3.2,<4",
     "sentence-transformers>=3,<6",

@@ -1,8 +1,14 @@
 import json
 
-from eval.run_eval import _answer_is_correct, _judge_response
+from eval.run_eval import (
+    _answer_is_correct,
+    _evaluate,
+    _judge_response,
+    _markdown_report,
+)
 from production_rag.generation.models import Claim, StructuredAnswer
 from production_rag.openai_client import Completion, Usage
+from production_rag.retriever import SearchResponse
 
 
 def test_correctness_rubric_requires_every_gold_evidence_span() -> None:
@@ -72,3 +78,58 @@ def test_optional_llm_judge_uses_separate_structured_completion() -> None:
     assert judgment["correct"] is True
     assert usage.prompt_tokens == 10
     assert usage.generation_cost_usd > 0
+
+
+def test_judged_report_marks_nested_accuracy_metrics_as_evaluated() -> None:
+    class FakeClient:
+        def embed_texts(self, texts, model=None):
+            return [[0.1] * 1536], Usage(prompt_tokens=1)
+
+        def generate_json(self, messages, schema, model, schema_name):
+            return Completion(
+                content=json.dumps({"correct": True, "reason": "Correct."}),
+                usage=Usage(prompt_tokens=2, completion_tokens=1),
+            )
+
+    class FakeHybrid:
+        reranker = type(
+            "Reranker",
+            (),
+            {"model_name": "test-reranker", "max_length": 512},
+        )()
+
+        def search(self, *args, **kwargs):
+            return SearchResponse(passages=(), trace={"stages_ms": {}})
+
+    record = {
+        "query_id": "unanswerable-1",
+        "query": "Unsupported question?",
+        "access_role": "public",
+        "answerable": False,
+        "category": "unanswerable",
+        "evidence": [],
+    }
+    result = _evaluate(
+        [record],
+        "hybrid",
+        "fixed",
+        FakeClient(),
+        evaluate_answers=True,
+        llm_judge=True,
+        hybrid_retriever=FakeHybrid(),
+    )
+    report = _markdown_report(
+        [result],
+        {
+            "active_document_count": 0,
+            "by_corpus": {},
+            "synthetic_fixture_count": 0,
+            "note": "test",
+        },
+        "held_out",
+    )
+
+    judge_metrics = result["metrics"]["llm_judge"]
+    assert judge_metrics["overall_response_accuracy"]["evaluated"] is True
+    assert judge_metrics["answerable_correctness"]["evaluated"] is True
+    assert "### Optional LLM judge" in report

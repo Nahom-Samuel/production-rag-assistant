@@ -1,0 +1,137 @@
+{
+  "measured_at": "2026-11-26T15:06:57.736960+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "workers": 5,
+  "query": "How does FastAPI dependency injection work?",
+  "user_role": "public",
+  "http_client": "one persistent httpx.AsyncClient for both phases",
+  "cache_note": "Repeated identical requests run after the cold request; the service has no response cache, so these measure warmed model, DB, and keep-alive connections rather than cached answers.",
+  "cold": {
+    "client_e2e": {
+      "p50_ms": 12664.31,
+      "p95_ms": 12664.31,
+      "count": 1
+    },
+    "server_stages": {
+      "bm25_database_connect": {
+        "p50_ms": 0.035,
+        "p95_ms": 0.035,
+        "count": 1
+      },
+      "bm25_index_query": {
+        "p50_ms": 33.038,
+        "p95_ms": 33.038,
+        "count": 1
+      },
+      "citation_verification": {
+        "p50_ms": 1.244,
+        "p95_ms": 1.244,
+        "count": 1
+      },
+      "cross_encoder_rerank": {
+        "p50_ms": 1254.896,
+        "p95_ms": 1254.896,
+        "count": 1
+      },
+      "generation": {
+        "p50_ms": 7192.681,
+        "p95_ms": 7192.681,
+        "count": 1
+      },
+      "query_embedding": {
+        "p50_ms": 3722.451,
+        "p95_ms": 3722.451,
+        "count": 1
+      },
+      "rrf_fusion": {
+        "p50_ms": 0.038,
+        "p95_ms": 0.038,
+        "count": 1
+      },
+      "targeted_repair_generation": {
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "count": 1
+      },
+      "vector_database_connect": {
+        "p50_ms": 0.028,
+        "p95_ms": 0.028,
+        "count": 1
+      },
+      "vector_index_query": {
+        "p50_ms": 22.895,
+        "p95_ms": 22.895,
+        "count": 1
+      }
+    },
+    "elapsed_seconds": 12.665,
+    "throughput_requests_per_second": 0.079,
+    "answer_statuses": {
+      "answered": 1
+    }
+  },
+  "repeated_warm": {
+    "client_e2e": {
+      "p50_ms": 8312.467,
+      "p95_ms": 16424.386,
+      "count": 10
+    },
+    "server_stages": {
+      "bm25_database_connect": {
+        "p50_ms": 0.043,
+        "p95_ms": 17.977,
+        "count": 10
+      },
+      "bm25_index_query": {
+        "p50_ms": 24.989,
+        "p95_ms": 53.761,
+        "count": 10
+      },
+      "citation_verification": {
+        "p50_ms": 0.915,
+        "p95_ms": 2.58,
+        "count": 10
+      },
+      "cross_encoder_rerank": {
+        "p50_ms": 1229.47,
+        "p95_ms": 4040.186,
+        "count": 10
+      },
+      "generation": {
+        "p50_ms": 5300.323,
+        "p95_ms": 7662.727,
+        "count": 10
+      },
+      "query_embedding": {
+        "p50_ms": 314.467,
+        "p95_ms": 3683.839,
+        "count": 10
+      },
+      "rrf_fusion": {
+        "p50_ms": 0.055,
+        "p95_ms": 0.069,
+        "count": 10
+      },
+      "targeted_repair_generation": {
+        "p50_ms": 0.0,
+        "p95_ms": 2611.243,
+        "count": 10
+      },
+      "vector_database_connect": {
+        "p50_ms": 0.035,
+        "p95_ms": 0.069,
+        "count": 10
+      },
+      "vector_index_query": {
+        "p50_ms": 26.227,
+        "p95_ms": 69.978,
+        "count": 10
+      }
+    },
+    "elapsed_seconds": 21.224,
+    "throughput_requests_per_second": 0.471,
+    "answer_statuses": {
+      "answered": 10
+    }
+  }
+}

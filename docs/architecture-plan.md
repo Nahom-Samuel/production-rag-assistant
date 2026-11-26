@@ -86,3 +86,26 @@ Keep public-source URL/type and source revision in the manifest; strip personal 
 Embedding and generation token counts and estimated costs are reported
 separately. API traces include per-stage latency, token usage, costs, and
 citation-verification fallback details.
+
+## Phase 4 lifecycle, MCP, and operations
+
+- `RAGService` in `src/production_rag/service.py` is the shared service used by
+  the FastAPI routes and MCP tools. Both tools pass the caller's role into the
+  same pre-filtered retrieval path; `answer` also uses the retrieval gate,
+  structured generation, and deterministic citation verifier.
+- `hard_delete_document` deletes a logical document transactionally. Foreign
+  keys cascade through every document version to its chunks, so PostgreSQL
+  removes the associated BM25 and HNSW entries with the rows. Existing
+  ingestion updates retain version metadata and mark only the active version's
+  chunks current.
+- `OpenAIClient` owns a persistent `httpx.Client`, reused by the process-wide
+  service for embedding, generation, and repair requests. The async load test
+  also reuses one `httpx.AsyncClient`; it reports the first request separately
+  from repeated identical requests after connection, database, and model
+  warm-up. There is no response cache, so repeated requests still exercise
+  retrieval and generation.
+- The MCP stdio entry point is `python -m production_rag.mcp_server.server`.
+  The opt-in `python -m eval.run_eval --compare --answers --split held_out`
+  command evaluates the frozen split with the same deterministic rubric as dev;
+  adding `--llm-judge` adds a separately costed offline judge. Calibration
+  remains dev-only.

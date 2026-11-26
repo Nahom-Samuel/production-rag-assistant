@@ -539,6 +539,9 @@ def _evaluate(
         "evaluated": bool(llm_judge_total),
         "method": "optional OpenAI structured LLM judge",
     }
+    if llm_judge_total:
+        for metric_name in ("overall_response_accuracy", "answerable_correctness"):
+            llm_judge_metrics[metric_name]["evaluated"] = True
     if not llm_judge_total:
         llm_judge_metrics = {
             "overall_response_accuracy": {
@@ -642,13 +645,14 @@ def _evaluate(
 def _markdown_report(
     results: list[dict[str, Any]],
     corpus_snapshot: dict[str, Any],
+    split: str = "dev",
 ) -> str:
     corpus_counts = ", ".join(
         f"{corpus}={counts['documents']}"
         for corpus, counts in corpus_snapshot["by_corpus"].items()
     )
     lines = [
-        "# Dev Retrieval Comparison",
+        f"# {split.replace('_', ' ').title()} Retrieval Comparison",
         "",
         (
             f"Active corpus: {corpus_snapshot['active_document_count']} documents "
@@ -852,6 +856,7 @@ def run(
     reingest: bool = False,
     evaluate_answers: bool = False,
     llm_judge: bool = False,
+    split: str = "dev",
 ) -> dict[str, Any]:
     valid_modes = {"bm25", "vector", "hybrid"}
     if not retrieval_modes or any(mode not in valid_modes for mode in retrieval_modes):
@@ -862,8 +867,10 @@ def run(
         raise ValueError("chunking_strategies must contain structure and/or fixed")
     if llm_judge and not evaluate_answers:
         raise ValueError("llm_judge requires evaluate_answers")
+    if split not in {"dev", "held_out"}:
+        raise ValueError("split must be 'dev' or 'held_out'")
 
-    records = load_jsonl(EVAL_DATA_DIR / "dev.jsonl", "dev")
+    records = load_jsonl(EVAL_DATA_DIR / f"{split}.jsonl", split)
     hybrid = HybridRetriever() if "hybrid" in retrieval_modes else None
     if hybrid is not None:
         hybrid.warmup()
@@ -897,7 +904,7 @@ def run(
     report_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     report = {
         "report_id": report_id,
-        "split": "dev",
+        "split": split,
         "evaluated_at": datetime.now(timezone.utc).isoformat(),
         "retrieval_modes": list(retrieval_modes),
         "chunking_strategies": list(chunking_strategies),
@@ -911,9 +918,9 @@ def run(
         "results": results,
     }
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    json_path = REPORT_DIR / f"dev-comparison-{report_id}.json"
-    markdown_path = REPORT_DIR / f"dev-comparison-{report_id}.md"
-    markdown_report = _markdown_report(results, corpus_snapshot)
+    json_path = REPORT_DIR / f"{split}-comparison-{report_id}.json"
+    markdown_path = REPORT_DIR / f"{split}-comparison-{report_id}.md"
+    markdown_report = _markdown_report(results, corpus_snapshot, split)
     json_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -959,6 +966,12 @@ def main() -> int:
         action="store_true",
         help="Also judge generated answers with an LLM; requires --answers.",
     )
+    parser.add_argument(
+        "--split",
+        choices=("dev", "held_out"),
+        default="dev",
+        help="Evaluation split. Threshold calibration remains dev-only.",
+    )
     arguments = parser.parse_args()
     if arguments.llm_judge and not arguments.answers:
         parser.error("--llm-judge requires --answers")
@@ -982,6 +995,7 @@ def main() -> int:
         reingest=arguments.reingest,
         evaluate_answers=arguments.answers,
         llm_judge=arguments.llm_judge,
+        split=arguments.split,
     )
     return 0
 

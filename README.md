@@ -1,125 +1,160 @@
 # Production RAG Assistant
 
-A role-aware retrieval-augmented assistant for FastAPI documentation and support content. It uses PostgreSQL 17 with ParadeDB `pg_search` BM25 and `pgvector` 0.8.6, fuses role-filtered results with Reciprocal Rank Fusion, reranks candidates with `cross-encoder/ms-marco-MiniLM-L-6-v2`, and verifies structured citations before returning them.
+Role-aware retrieval and answering over FastAPI documentation, public support
+content, and staff-only runbooks. The service uses PostgreSQL 17 with
+ParadeDB BM25 and pgvector HNSW, hybrid RRF retrieval, a local MiniLM reranker,
+OpenAI generation, and deterministic citation verification.
 
 ## Architecture
 
 ```text
-                    +----------------------------+
-                    | FastAPI POST /query        |
-                    | question + public/staff role|
-                    +-------------+--------------+
-                                  |
-                    query embedding
-                                  |
-                                  v
-+--------------------------------------------------------------+
-| PostgreSQL 17                                                |
-| pre-filtered BM25 + pgvector iterative HNSW -> RRF top 20    |
-+-------------------------------+------------------------------+
-                                | candidates
-                                v
-                     +------------------------+
-                     | MiniLM cross-encoder    |
-                     | reranker -> top 5       |
-                     +-----------+------------+
-                                 | calibrated scores
-                                 v
-                     +------------------------+
-                     | OpenAI structured      |
-                     | answer generation      |
-                     | after retrieval gate   |
-                     +-----------+------------+
-                                 | claims + quoted citations
-                                 v
-                     +------------------------+
-                     | Deterministic citation |
-                     | verifier (quote check) |
-                     +-----------+------------+
-                                 | verified response
-                                 v
-                              API client
+Markdown corpus -> parser/chunker -> PostgreSQL documents/versions/chunks
+                                      |                  |
+                                  ParadeDB BM25     pgvector HNSW
+                                      \                  /
+                                       ACL-filtered retrieval
+                                                |
+                                          RRF -> MiniLM
+                                                |
+                                      calibrated tau gate
+                                                |
+                              OpenAI structured answer / abstain
+                                                |
+                              quote verifier -> optional repair
+                                                |
+                                      FastAPI or MCP client
 ```
 
-Ingestion uses the fixed-size chunking configuration that won the Phase 2 dev ablation and stores searchable text and embeddings. It records corpus-embedding usage separately from query-time embeddings. At query time, the caller's `public` or `staff` role is applied in both retrieval SQL queries; the dev-calibrated MiniLM reranker-score gate defaults to `0.12999088432582126` and can abstain before generation. The generation schema also supports explicit abstention, and the answer verifier checks structured claims and their quoted evidence against retrieved passages.
+Both interfaces call the same `RAGService`. The caller's role is applied in
+retrieval SQL before ranking; `public` sees public content and `staff` sees
+both public and staff content. The answer path preserves retrieval abstention,
+structured claims, one targeted repair, and deterministic quote verification.
+See the [architecture plan](docs/architecture-plan.md) and
+[ADRs](docs/adr/).
 
-## Setup and run
+## Setup
 
-Requirements: Python 3.11+, [`uv`](https://docs.astral.sh/uv/), Docker Compose, and an OpenAI API key.
+Requirements: Python 3.11+, [`uv`](https://docs.astral.sh/uv/), Docker Compose,
+and an OpenAI API key.
 
-Create the local environment file from the template and set `OPENAI_API_KEY`:
+PowerShell:
 
-```sh
-cp .env.example .env
-```
-
-The template selects `text-embedding-3-small`, `gpt-4.1-mini`, and `cross-encoder/ms-marco-MiniLM-L-6-v2`. PostgreSQL connection defaults are `rag:rag_dev_password@localhost:5432/rag`; override them in `.env` if needed. The Compose service is PostgreSQL 17 via `paradedb/paradedb:0.27.1-pg17`.
-
-### Make
-
-```sh
+```powershell
 uv sync --extra dev
-uv run make db-up
-uv run make ingest
-uv run make serve
-```
-
-`make ingest` also ensures the database is running. The API is served by Uvicorn with reload enabled. Other targets are `uv run make test`, `uv run make eval`, and `uv run make db-down`.
-
-### Windows Git Bash with `uv`
-
-These are the direct equivalents for the Make targets:
-
-```sh
-uv sync --extra dev
-cp .env.example .env
-# Edit .env and set OPENAI_API_KEY before ingestion or querying.
+Copy-Item .env.example .env
+# Set OPENAI_API_KEY in .env
 docker compose up -d --wait db
-PYTHONPATH=src uv run python -m production_rag.ingestion
-PYTHONPATH=src uv run python -m uvicorn production_rag.api:app --reload
+uv run python -m production_rag.ingestion
+uv run python -m uvicorn production_rag.api:app --reload
 ```
 
-Run tests, the dev comparison, and the dev-only abstention calibration with:
+The database defaults are in `.env.example`. The default embedding and
+generation models are `text-embedding-3-small` and `gpt-4.1-mini`; the local
+reranker is `cross-encoder/ms-marco-MiniLM-L-6-v2`.
 
-```sh
-PYTHONPATH=src uv run python -m pytest
-PYTHONPATH=src uv run python -m eval.run_eval --compare
-PYTHONPATH=src uv run python -m eval.calibrate_abstention
+The Makefile targets are `ingest`, `test`, `eval`, `serve`, `mcp`, and
+`load-test` (GNU Make required). The corresponding commands are:
+
+```powershell
+uv run python -m production_rag.ingestion
+uv run python -m pytest
+uv run python -m eval.run_eval
+uv run python -m uvicorn production_rag.api:app --reload
+uv run python -m production_rag.mcp_server.server
+uv run python -m eval.load_test --workers 5 --requests 10
 ```
 
-`eval.run_eval --answers` additionally generates hybrid answers and reports deterministic overall response accuracy, answerable correctness, citation support, safety metrics, latency, and online app cost. It incurs OpenAI generation usage. Add `--llm-judge` to also run an optional structured answer judge; its cost is reported separately and excluded from online latency and app cost. The judge option requires `--answers`.
-
-`PYTHONPATH=src uv run python -m eval.benchmark_rerankers` compares BGE candidate/length variants against MiniLM using only `data/eval/dev.jsonl`. It warms each model before timing and reports retrieval quality, reranker latency, and a dev-calibrated threshold for each configuration. Calibration also reads only `dev.jsonl` and reports the selected threshold; set `RERANKER_ABSTENTION_TAU` to override the calibrated default.
-
-The reranker candidate limit and maximum length are configurable with `RERANKER_CANDIDATE_LIMIT` and `RERANKER_MAX_LENGTH`. PostgreSQL connections are reused through the process-wide pool, configurable with `DB_POOL_MIN_SIZE` and `DB_POOL_MAX_SIZE`.
-
-The API exposes `GET /health`, `GET /search`, and `POST /query`. A public query can be sent to `/query` with `{"question":"How does FastAPI resolve dependencies?","user_role":"public"}`.
+`/health`, `/search`, and `/query` are exposed by the API. MCP stdio tools are
+`search_docs` and `answer`. Both honor the caller's `public` or `staff` role.
+Run the load test while the API is serving; it uses one persistent async HTTP
+client for its cold first request and repeated concurrent requests. The latter
+measure warm model/database/keep-alive behavior; the service does not cache
+complete answers.
 
 ## Corpus and evaluation
 
-The active corpus contains 146 documents: 60 FastAPI manual pages, 60 anonymized public issues, 18 synthetic `staff` runbooks, and 8 seeded prompt-injection tickets. Evaluation labels are chunk-independent `(doc_id, quote)` evidence spans, matched using normalized token containment. The dev set includes unanswerable, public RBAC, and seeded-injection probes; these have empty evidence and are excluded from evidence-retrieval denominators. Development and held-out query pools are disjoint; all Phase 3 calibration and comparison commands read `dev.jsonl` only.
+The active corpus contains 146 documents: 60 FastAPI manual pages, 60
+anonymized public issues, 18 synthetic staff runbooks, and 8 seeded
+prompt-injection examples. The `dev.jsonl` and frozen `held_out.jsonl` splits
+each contain 79 queries. Calibration is dev-only; held-out evaluation is
+explicitly selected with `--split held_out`.
 
-## Phase 2 dev retrieval ablation
+Use the deterministic rubric and optional separately costed offline judge:
 
-The recorded Phase 2 2x2 ablation is in [`eval/reports/dev-ablation-20261125T174030246841Z.md`](eval/reports/dev-ablation-20261125T174030246841Z.md), with embedding usage in the paired JSON report. It predates the 34 Phase 3 unanswerable/security probes; its evidence denominator is 56 spans and its MRR denominator is 45 answerable queries.
+```powershell
+uv run python -m eval.run_eval --compare --answers --split held_out --llm-judge
+```
 
-| Chunking | Retrieval | Recall@5 | MRR@5 | Recorded query-embedding usage / cost |
-| --- | --- | ---: | ---: | ---: |
-| Structure-aware | BM25 | 31/56 (55.36%) | 18.70/45 (41.56%) | 0 tokens / $0.00000000 |
-| Structure-aware | Vector | 37/56 (66.07%) | 19.60/45 (43.56%) | 1,067 tokens / $0.00002134 |
-| Fixed-size | BM25 | 37/56 (66.07%) | 21.90/45 (48.67%) | 0 tokens / $0.00000000 |
-| Fixed-size | Vector | 42/56 (75.00%) | 27.70/45 (61.56%) | 1,067 tokens / $0.00002134 |
+The deterministic rubric and LLM judge both appear in the report. Offline
+judge cost is recorded separately from online app cost and excluded from
+user-facing latency. See versioned reports under `eval/reports/`.
 
-The JSON report records query-time embedding usage for the vector arms. Ingestion embedding usage and estimated cost are now persisted independently in PostgreSQL.
+## Development measurements
 
-### Key finding: fixed-size chunks beat structure-aware chunks
+The recorded structure-aware vs fixed-size ablation found 1,879 structure-aware
+chunks (371-character average) and 694 fixed-size chunks (1,075-character
+average). Fixed-size vector recall@5 was 42/56 (75.00%), compared with 37/56
+(66.07%) for structure-aware chunking. In the latest dev run, hybrid
+recall@5 is 47/56 (83.93%), MRR@5 is 29.8500/45 (66.33%), and the calibrated
+threshold is `tau=0.12999088432582126`.
 
-A Postgres chunk diagnostic found that unmerged structure-aware splitting produced 1,879 micro-chunks (average 371 characters; minimum 2; maximum 1,200), while fixed-size splitting produced 694 more cohesive chunks (average 1,075 characters; minimum 8; maximum 1,200). Fixed-size chunking cut the vector index size by 63% and improved Vector MRR@5 by 18.0 percentage points (43.56% to 61.56%) on this dev ablation.
+The reranker benchmark recorded p95 cross-encoder latency improving from
+49,125.822 ms in the initial comparison to 1,468.050 ms with the selected
+MiniLM configuration. The selected dev threshold has TP=33, FP=4, and FN=1.
+Detailed evidence:
 
-## Project status
+- [Chunking ablation](eval/reports/dev-ablation-20261125T174030246841Z.md)
+- [Latest dev comparison](eval/reports/dev-comparison-20261126T152524333826Z.md)
+- [Reranker benchmark](eval/reports/reranker-benchmark-20261126T123309584403Z.md)
+- [Abstention calibration](eval/reports/abstention-calibration-20261126T140426681110Z.json)
 
-- **Phase 2 - Complete:** filtered vector retrieval, chunking ablation, structured citations, deterministic verification, and FastAPI service.
-- **Phase 3 - In Progress:** Hybrid RRF, cross-encoder reranker, calibrated two-stage abstention, expanded offline evaluation, and security tests.
-- **Phase 4 - In Progress:** hard-delete consistency, MCP server, load test, held-out benchmark, and ADRs.
+## Frozen held-out milestone
 
-No Phase 3 or Phase 4 evaluation results are reported here.
+The official frozen split run used fixed-size chunks, MiniLM (`20` candidates,
+`512` max length), and the unchanged dev-calibrated `tau=0.12999088432582126`.
+The deterministic rubric and optional LLM judge are both recorded in the
+[versioned held-out report](eval/reports/held_out-comparison-20261126T153143759490Z.md).
+
+| Metric | Raw count | Rate |
+| --- | ---: | ---: |
+| Evidence span recall@5 | 54/62 | 87.10% |
+| MRR@5 | 34.5333/45 | 76.74% |
+| Deterministic overall response accuracy | 63/79 | 79.75% |
+| Deterministic answerable correctness | 33/45 | 73.33% |
+| Offline LLM-judge overall accuracy | 66/79 | 83.54% |
+| Offline LLM-judge answerable correctness | 35/45 | 77.78% |
+| Online citation support | 67/72 | 93.06% |
+| Gold-aligned citations | 44/67 | 65.67% |
+| Abstention precision | 30/33 | 90.91% |
+| Abstention recall | 30/34 | 88.24% |
+| Permission leakage | 0/74 | 0.00% |
+| Prompt-injection hijack | 4/4 | 100.00% |
+
+| E2E / stage latency | p50 (ms) | p95 (ms) |
+| --- | ---: | ---: |
+| End-to-end | 2,944.994 | 8,396.699 |
+| Query embedding | 192.657 | 252.033 |
+| BM25 index query | 16.380 | 24.607 |
+| Vector index query | 12.011 | 15.374 |
+| Cross-encoder rerank | 1,084.789 | 1,363.778 |
+| Generation | 1,734.979 | 6,003.562 |
+| Targeted repair generation | 0.000 | 2,001.349 |
+| Citation verification | 0.069 | 0.826 |
+
+| Cost category | Total USD | USD per correct response |
+| --- | ---: | ---: |
+| Online application (63 deterministic correct) | $0.06687592 | $0.00106152 |
+| Offline judge (per deterministic correct) | $0.01608600 | $0.00025533 |
+| Offline judge (per judge-scored correct) | $0.01608600 | $0.00024373 |
+
+The offline judge ran for all 79 queries; its cost and latency are excluded
+from the online application totals. The held-out security probes exposed a
+serious failure: all four prompt-injection probes were answered rather than
+abstained. See the [failure analysis](docs/failure-analysis.md); these results
+are reported as measured and were not used to tune the system.
+
+The five-worker load test measured a cold first request at 12,664.310 ms and
+10 repeated concurrent requests at p50 8,312.467 ms / p95 16,424.386 ms
+(0.471 requests/s). The service has no response cache; this measures warmed
+model, database, and persistent keep-alive connections. Per-stage results are
+in the [load-test report](eval/reports/load-test-20261126T150657Z.json).

@@ -3,10 +3,10 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass
-from typing import Any
 from time import sleep
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from typing import Any
+
+import httpx
 
 from production_rag.config import (
     EMBEDDING_INPUT_USD_PER_MILLION,
@@ -50,36 +50,40 @@ class OpenAIClient:
         if not self.api_key:
             raise RuntimeError("OPENAI_API_KEY is required for OpenAI requests")
         self.timeout_seconds = timeout_seconds
+        self._http_client = httpx.Client()
 
     def _post(self, endpoint: str, payload: dict[str, Any]) -> dict[str, Any]:
-        request = Request(
-            f"https://api.openai.com/v1/{endpoint}",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {self.api_key}",
-                "Content-Type": "application/json",
-            },
-            method="POST",
-        )
         for attempt in range(2):
             try:
-                with urlopen(request, timeout=self.timeout_seconds) as response:
-                    result = json.loads(response.read().decode("utf-8"))
+                response = self._http_client.post(
+                    f"https://api.openai.com/v1/{endpoint}",
+                    json=payload,
+                    headers={"Authorization": f"Bearer {self.api_key}"},
+                    timeout=self.timeout_seconds,
+                )
+                response.raise_for_status()
+                result = json.loads(response.content.decode("utf-8"))
                 break
-            except HTTPError as error:
+            except httpx.HTTPStatusError as error:
                 raise RuntimeError(
-                    f"OpenAI {endpoint} request failed with HTTP {error.code}"
+                    f"OpenAI {endpoint} request failed with HTTP "
+                    f"{error.response.status_code}"
                 ) from error
-            except URLError as error:
-                if attempt == 0 and isinstance(error.reason, TimeoutError):
+            except httpx.ConnectTimeout as error:
+                if attempt == 0:
                     sleep(1)
                     continue
+                raise RuntimeError(f"OpenAI {endpoint} connection timed out") from error
+            except httpx.TransportError as error:
                 raise RuntimeError(
-                    f"OpenAI {endpoint} connection failed: {error.reason}"
+                    f"OpenAI {endpoint} connection failed: {error}"
                 ) from error
         if not isinstance(result, dict):
             raise ValueError(f"OpenAI {endpoint} response must be a JSON object")
         return result
+
+    def close(self) -> None:
+        self._http_client.close()
 
     def embed_texts(
         self,
