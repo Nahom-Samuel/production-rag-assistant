@@ -195,7 +195,8 @@ class RAGService:
         return {
             "answer": verification.answer.model_dump(),
             "citations": [
-                claim.model_dump() for claim in verification.answer.claims
+                {"chunk_id": claim.chunk_id, "quote": claim.quote}
+                for claim in verification.answer.claims
             ],
             "retrieved_passages": retrieval.as_dict()["passages"],
             "trace": trace,

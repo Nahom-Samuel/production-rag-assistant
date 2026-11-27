@@ -28,15 +28,15 @@ def test_correctness_rubric_requires_every_gold_evidence_span() -> None:
     assert not _answer_is_correct(
         record,
         answer,
-        [Claim(chunk_id="chunk-a", quote="alpha beta")],
+        [Claim(chunk_id="chunk-a", quote="alpha beta", statement="alpha beta")],
         passages,
     )
     assert _answer_is_correct(
         record,
         answer,
         [
-            Claim(chunk_id="chunk-a", quote="alpha beta"),
-            Claim(chunk_id="chunk-b", quote="gamma delta"),
+            Claim(chunk_id="chunk-a", quote="alpha beta", statement="alpha beta"),
+            Claim(chunk_id="chunk-b", quote="gamma delta", statement="gamma delta"),
         ],
         passages,
     )

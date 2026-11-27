@@ -32,6 +32,7 @@ def test_valid_verbatim_quote_is_kept_without_repair() -> None:
         Claim(
             chunk_id="chunk-1",
             quote="FastAPI supports OpenAPI 3.1 specifications by default.",
+            statement="FastAPI uses OpenAPI 3.1 by default.",
         )
     )
 
@@ -43,7 +44,9 @@ def test_valid_verbatim_quote_is_kept_without_repair() -> None:
 
 
 def test_hallucinated_chunk_id_is_removed_and_abstained() -> None:
-    answer = _answer(Claim(chunk_id="missing", quote="OpenAPI 3.1"))
+    answer = _answer(
+        Claim(chunk_id="missing", quote="OpenAPI 3.1", statement="OpenAPI is supported.")
+    )
 
     result = verify_answer(answer, (_passage(),))
 
@@ -53,7 +56,13 @@ def test_hallucinated_chunk_id_is_removed_and_abstained() -> None:
 
 
 def test_misquoted_text_is_not_accepted() -> None:
-    answer = _answer(Claim(chunk_id="chunk-1", quote="FastAPI supports OpenAPI 4.0"))
+    answer = _answer(
+        Claim(
+            chunk_id="chunk-1",
+            quote="FastAPI supports OpenAPI 4.0",
+            statement="FastAPI supports OpenAPI 4.0.",
+        )
+    )
 
     result = verify_answer(answer, (_passage(),))
 
@@ -62,7 +71,13 @@ def test_misquoted_text_is_not_accepted() -> None:
 
 
 def test_one_targeted_repair_can_replace_an_invalid_claim() -> None:
-    answer = _answer(Claim(chunk_id="chunk-1", quote="FastAPI supports OpenAPI 4.0"))
+    answer = _answer(
+        Claim(
+            chunk_id="chunk-1",
+            quote="FastAPI supports OpenAPI 4.0",
+            statement="FastAPI supports OpenAPI 4.0.",
+        )
+    )
     calls = 0
 
     def repair(invalid: list[Claim]) -> list[Claim]:
@@ -73,6 +88,7 @@ def test_one_targeted_repair_can_replace_an_invalid_claim() -> None:
             Claim(
                 chunk_id="chunk-1",
                 quote="FastAPI supports OpenAPI 3.1 specifications by default.",
+                statement="FastAPI uses OpenAPI 3.1 by default.",
             )
         ]
 
@@ -85,14 +101,26 @@ def test_one_targeted_repair_can_replace_an_invalid_claim() -> None:
 
 
 def test_failed_repair_downgrades_to_abstention_after_one_attempt() -> None:
-    answer = _answer(Claim(chunk_id="missing", quote="Not in retrieved context"))
+    answer = _answer(
+        Claim(
+            chunk_id="missing",
+            quote="Not in retrieved context",
+            statement="This claim is unsupported.",
+        )
+    )
     calls = 0
 
     def repair(invalid: list[Claim]) -> list[Claim]:
         nonlocal calls
         calls += 1
         assert invalid == [answer.claims[0]]
-        return [Claim(chunk_id="missing", quote="Still unsupported")]
+        return [
+            Claim(
+                chunk_id="missing",
+                quote="Still unsupported",
+                statement="This claim is still unsupported.",
+            )
+        ]
 
     result = verify_answer(answer, (_passage(),), repair=repair)
 
@@ -108,8 +136,13 @@ def test_unverified_claim_is_stripped_when_another_claim_is_verified() -> None:
         Claim(
             chunk_id="chunk-1",
             quote="FastAPI supports OpenAPI 3.1 specifications by default.",
+            statement="FastAPI uses OpenAPI 3.1 by default.",
         ),
-        Claim(chunk_id="missing", quote="Unsupported quote"),
+        Claim(
+            chunk_id="missing",
+            quote="Unsupported quote",
+            statement="This claim is unsupported.",
+        ),
     )
 
     result = verify_answer(answer, (_passage(),), repair=lambda _: [])
@@ -138,7 +171,11 @@ def test_explicit_abstention_is_preserved_and_discards_claims() -> None:
         status="abstained",
         abstention_reason="The context does not answer this.",
         claims=[
-            Claim(chunk_id="chunk-1", quote="FastAPI supports OpenAPI 3.1")
+            Claim(
+                chunk_id="chunk-1",
+                quote="FastAPI supports OpenAPI 3.1",
+                statement="FastAPI supports OpenAPI 3.1.",
+            )
         ],
     )
 

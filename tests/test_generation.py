@@ -35,3 +35,13 @@ def test_answer_schema_has_only_required_structured_fields() -> None:
         "claims",
     }
     assert schema["required"] == ["status", "abstention_reason", "claims"]
+
+
+def test_claim_schema_separates_plain_english_statement_from_verbatim_quote() -> None:
+    claim_schema = StructuredAnswer.model_json_schema()["$defs"]["Claim"]
+    prompt = build_messages("What does the source explain?", ())[0]["content"]
+
+    assert set(claim_schema["properties"]) == {"chunk_id", "quote", "statement"}
+    assert claim_schema["required"] == ["chunk_id", "quote", "statement"]
+    assert "concise, natural plain-English statement" in prompt
+    assert "strictly verbatim" in prompt

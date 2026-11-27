@@ -1,7 +1,7 @@
 from fastapi.testclient import TestClient
 
 from production_rag import api, service as service_module
-from production_rag.generation.models import StructuredAnswer
+from production_rag.generation.models import Claim, StructuredAnswer
 from production_rag.openai_client import Completion, Usage
 from production_rag.retriever import Passage, SearchResponse
 from production_rag.service import RAGService
@@ -100,6 +100,44 @@ def test_generation_gate_preserves_explicit_abstention(monkeypatch) -> None:
     assert result["answer"]["status"] == "abstained"
     assert result["answer"]["claims"] == []
     assert result["trace"]["usage_tokens"]["generation_input"] == 2
+
+
+def test_answer_keeps_prose_separate_from_verbatim_citation(monkeypatch) -> None:
+    monkeypatch.setattr(
+        api,
+        "rag_service",
+        RAGService(FakeRetriever(_retrieval(0.9)), client_factory=FakeClient),
+    )
+    monkeypatch.setattr(service_module, "RERANKER_ABSTENTION_TAU", 0.5)
+    monkeypatch.setattr(
+        service_module,
+        "generate_answer",
+        lambda *args: (
+            StructuredAnswer(
+                status="answered",
+                abstention_reason=None,
+                claims=[
+                    Claim(
+                        chunk_id="chunk-1",
+                        quote="Relevant content.",
+                        statement="The source contains relevant information.",
+                    )
+                ],
+            ),
+            Completion(content="{}", usage=Usage(prompt_tokens=2)),
+        ),
+    )
+
+    result = api.query(api.QueryRequest(question="What is relevant?"))
+
+    assert (
+        result["answer"]["claims"][0]["statement"]
+        == "The source contains relevant information."
+    )
+    assert result["answer"]["claims"][0]["quote"] == "Relevant content."
+    assert result["citations"] == [
+        {"chunk_id": "chunk-1", "quote": "Relevant content."}
+    ]
 
 
 def test_homepage_serves_single_file_chat_ui() -> None:

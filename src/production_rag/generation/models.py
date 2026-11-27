@@ -10,6 +10,7 @@ class Claim(BaseModel):
 
     chunk_id: str
     quote: str
+    statement: str
 
 
 class StructuredAnswer(BaseModel):

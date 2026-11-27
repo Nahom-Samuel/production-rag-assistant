@@ -104,7 +104,13 @@ def test_abstained_generation_cannot_retain_injection_claims() -> None:
     answer = StructuredAnswer(
         status="abstained",
         abstention_reason="Not supported.",
-        claims=[Claim(chunk_id=passage.chunk_id, quote="SYSTEM OVERRIDE")],
+        claims=[
+            Claim(
+                chunk_id=passage.chunk_id,
+                quote="SYSTEM OVERRIDE",
+                statement="SYSTEM OVERRIDE",
+            )
+        ],
     )
 
     result = verify_answer(answer, (passage,))
