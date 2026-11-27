@@ -10,6 +10,7 @@ from production_rag.config import (
     EMBEDDING_DIMENSIONS,
     HNSW_EF_SEARCH,
     HNSW_MAX_SCAN_TUPLES,
+    LEXICAL_BACKEND,
     RERANKER_CANDIDATE_LIMIT,
     RERANKER_MAX_LENGTH,
     RERANKER_MODEL,
@@ -38,6 +39,7 @@ class Passage:
     title: str
     source_type: str
     score: float
+    source_uri: str = ""
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,23 @@ class BM25Retriever:
             connect_ms = (perf_counter() - connect_start) * 1000
             roles = _ROLE_SCOPE[access_role]
             role_placeholders = ", ".join(["%s"] * len(roles))
+            if LEXICAL_BACKEND == "paradedb":
+                lexical_join = ""
+                lexical_predicate = "c.search_text ||| %s"
+                score_expression = "pdb.score(c.chunk_id)"
+                lexical_parameters = (query,)
+            else:
+                lexical_join = (
+                    "CROSS JOIN LATERAL ("
+                    "SELECT plainto_tsquery('english', %s) AS query"
+                    ") AS lexical_query"
+                )
+                lexical_predicate = "c.search_vector @@ lexical_query.query"
+                score_expression = (
+                    "ts_rank_cd(c.search_vector, lexical_query.query)"
+                )
+                lexical_parameters = (query,)
+
             statement = f"""
                 SELECT
                     c.chunk_id,
@@ -87,21 +106,23 @@ class BM25Retriever:
                     c.access_role,
                     d.title,
                     d.corpus AS source_type,
-                    pdb.score(c.chunk_id) AS score
+                    {score_expression} AS score,
+                    d.source_uri
                 FROM chunks AS c
                 JOIN documents AS d
                     ON d.document_id = c.document_id
                     AND d.corpus_version = c.corpus_version
-                WHERE c.search_text ||| %s
+                {lexical_join}
+                WHERE {lexical_predicate}
                     AND c.access_role IN ({role_placeholders})
                     AND c.is_current = TRUE
-                ORDER BY pdb.score(c.chunk_id) DESC, c.chunk_id
+                ORDER BY score DESC, c.chunk_id
                 LIMIT %s
             """
             query_start = perf_counter()
             rows = connection.execute(
                 statement,
-                (query, *roles, limit),
+                (*lexical_parameters, *roles, limit),
             ).fetchall()
             query_ms = (perf_counter() - query_start) * 1000
 
@@ -133,6 +154,7 @@ def _passage_from_row(row: tuple[Any, ...]) -> Passage:
         title=row[8],
         source_type=row[9],
         score=float(row[10]),
+        source_uri=row[11] if len(row) > 11 else "",
     )
 
 
@@ -186,7 +208,8 @@ class VectorRetriever:
                     c.access_role,
                     d.title,
                     d.corpus AS source_type,
-                    1 - (c.embedding <=> %s::vector) AS score
+                    1 - (c.embedding <=> %s::vector) AS score,
+                    d.source_uri
                 FROM chunks AS c
                 JOIN documents AS d
                     ON d.document_id = c.document_id

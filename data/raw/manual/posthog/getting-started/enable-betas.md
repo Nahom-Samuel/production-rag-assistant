@@ -1,0 +1,24 @@
+---
+doc_id: posthog-docs-getting-started-enable-betas
+source_uri: "https://posthog.com/docs/getting-started/enable-betas"
+source_group_id: docs-getting-started-enable-betas
+title: "Enabling beta features"
+---
+# Enabling beta features
+
+At PostHog, there are always new betas for you to try. Many are available to everyone by default, such as [SQL access](/docs/sql). Others require you to opt-in to try them out.
+
+You can follow along with [the latest betas and updates on our changelog](/changelog). If you're interested in joining an opt-in beta, [head to the feature previews menu in-app](https://app.posthog.com/settings/user-feature-previews).
+
+## Requirements
+
+Opt-in betas are available to all PostHog Cloud users, as PostHog Cloud is automatically updated to run the latest version of PostHog. Betas are not available for Hobby deployments, or [sunset K8s deployments](/blog/sunsetting-helm-support-posthog). 
+
+## How to join an opt-in beta
+
+To join an opt-in beta you just need to head to the [feature previews menu in-app](https://app.posthog.com/settings/user-feature-previews). Feature previews are on a *per-user* basis and do not apply to your entire project or organization.
+
+A redesigned Home and navigation is available as a feature preview. It groups every product by the question you're asking, so you find what you need faster. [Turn it on](https://app.posthog.com/settings/user-feature-previews#today-rail-nav).
+
+## Further reading
+You can always check the [docs](/docs) to get the latest information on PostHog features, or post a [question in the community](/questions) to get advice. If you spot a bug or have feedback, [please let us know in-app](http://app.posthog.com/home#supportModal).

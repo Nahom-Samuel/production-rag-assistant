@@ -11,6 +11,7 @@ class FakeConnection:
     def __init__(self) -> None:
         self.statement = ""
         self.parameters: tuple[object, ...] = ()
+        self.rows: list[tuple[object, ...]] = []
 
     def __enter__(self) -> "FakeConnection":
         return self
@@ -21,14 +22,14 @@ class FakeConnection:
     def execute(
         self,
         statement: str,
-        parameters: tuple[object, ...],
+        parameters: tuple[object, ...] = (),
     ) -> "FakeConnection":
         self.statement = statement
         self.parameters = parameters
         return self
 
     def fetchall(self) -> list[tuple[object, ...]]:
-        return []
+        return self.rows
 
 
 def test_access_role_is_a_predicate_in_the_bm25_index_query(
@@ -40,6 +41,7 @@ def test_access_role_is_a_predicate_in_the_bm25_index_query(
     result = BM25Retriever().search("release procedure", access_role="public")
 
     assert "c.search_text ||| %s" in fake_connection.statement
+    assert "d.source_uri" in fake_connection.statement
     assert "c.access_role IN (%s)" in fake_connection.statement
     assert "c.is_current = TRUE" in fake_connection.statement
     assert fake_connection.parameters == ("release procedure", "public", 5)
@@ -59,6 +61,49 @@ def test_staff_scope_includes_public_and_staff_records(monkeypatch) -> None:
         "staff",
         5,
     )
+
+
+def test_fts_query_keeps_access_role_prefilter(monkeypatch) -> None:
+    fake_connection = FakeConnection()
+    monkeypatch.setattr(retriever_module, "connect", lambda: fake_connection)
+    monkeypatch.setattr(retriever_module, "LEXICAL_BACKEND", "fts")
+
+    BM25Retriever().search("feature flag rollout", access_role="public", limit=3)
+
+    assert (
+        "ts_rank_cd(c.search_vector, lexical_query.query)"
+        in fake_connection.statement
+    )
+    assert "c.search_vector @@ lexical_query.query" in fake_connection.statement
+    assert "c.access_role IN (%s)" in fake_connection.statement
+    assert "c.is_current = TRUE" in fake_connection.statement
+    assert fake_connection.parameters == ("feature flag rollout", "public", 3)
+
+
+def test_vector_results_include_source_uri_for_citations(monkeypatch) -> None:
+    fake_connection = FakeConnection()
+    fake_connection.rows = [
+        (
+            "chunk-1",
+            "doc-1",
+            "v1",
+            "Relevant source content.",
+            [],
+            0,
+            24,
+            "public",
+            "A source",
+            "manual",
+            0.9,
+            "https://posthog.com/docs/example",
+        )
+    ]
+    monkeypatch.setattr(retriever_module, "connect", lambda: fake_connection)
+
+    response = retriever_module.VectorRetriever().search([0.1] * 1536)
+
+    assert response.passages[0].source_uri == "https://posthog.com/docs/example"
+    assert "d.source_uri" in fake_connection.statement
 
 
 def test_hybrid_fuses_top_twenty_then_returns_reranker_top_five() -> None:

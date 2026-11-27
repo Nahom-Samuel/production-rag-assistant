@@ -1,0 +1,43 @@
+---
+doc_id: posthog-docs-product-analytics-color-themes
+source_uri: "https://posthog.com/docs/product-analytics/color-themes"
+source_group_id: docs-product-analytics-color-themes
+title: "Customizable chart colors"
+---
+# Customizable chart colors
+
+## Color themes
+
+> **Important:** This feature requires [a Teams or an Enterprise plan](/pricing). 
+
+PostHog allows you to customize color themes for your insights, making it easier to align visualizations with your brand identity. This section covers how to create custom themes, how to set a default theme, and how to override themes for individual insights.
+
+You can find the setting related to color themes under [Project settings > Product analytics > Data colors](https://us.posthog.com/settings/project-product-analytics#data-theme).
+
+The color themes are also used when displaying shared insights or dashboards.
+
+### Creating color themes
+
+To create a custom color theme in PostHog, open the **Data colors** settings. Click **Add theme**, give it a name, and customize the colors to match your preferred palette. Click **Save** to create the theme.
+
+Insight results use the theme's colors in order. Once all colors are used, the cycle restarts from the first. You can add or remove colors as needed.
+
+### Setting the project-wide default
+
+To set the default color theme for a project, simply select your preferred theme from the dropdown in the **Data colors** settings.
+
+### Setting a custom theme override (advanced) for a single insight
+
+To override the color theme for a single insight, click **...** in the top bar and toggle **View source**. In the source, find the insight query node (e.g., `TrendsQuery`) — this is typically where `dateRange` or `properties` are defined. Add `"dataColorTheme": _id_`, replacing `_id_` with the id of your desired theme. 
+
+---
+
+## Associating results with a color
+
+> This feature is available for everyone, and doesn't require a Teams or an Enterprise plan. Only trend and funnel insights support this feature.
+
+For consistency of charts across multiple insights, it is often useful to assign the same color for the same (or similar) results. By default, colors are assigned to results in their order. The order can be different between insights, e.g., when a breakdown is used and the breakdown results appear in a different order due to their values. It would now be desirable to have the same colors for the same breakdown result.
+
+To change a result's color, click the color icon next to it in the **Detailed results** table, then select a new color.
+
+Unassigned results follow the default color order.

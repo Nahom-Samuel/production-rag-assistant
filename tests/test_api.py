@@ -1,3 +1,5 @@
+from fastapi.testclient import TestClient
+
 from production_rag import api, service as service_module
 from production_rag.generation.models import StructuredAnswer
 from production_rag.openai_client import Completion, Usage
@@ -98,3 +100,83 @@ def test_generation_gate_preserves_explicit_abstention(monkeypatch) -> None:
     assert result["answer"]["status"] == "abstained"
     assert result["answer"]["claims"] == []
     assert result["trace"]["usage_tokens"]["generation_input"] == 2
+
+
+def test_homepage_serves_single_file_chat_ui() -> None:
+    response = TestClient(api.app).get("/")
+
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "Unofficial open-source RAG demo" in response.text
+    assert "Public User" in response.text
+    assert "Staff (Demo Mode)" in response.text
+    assert response.text.count('data-question="') == 4
+    assert "Evidence quotes and chunk IDs" in response.text
+    assert "passage.source_uri" in response.text
+    assert "citation_verification" in response.text
+    assert "total_cost_usd" in response.text
+    assert 'fetch("/query"' in response.text
+
+
+def test_query_rate_limit_returns_friendly_429(monkeypatch) -> None:
+    class FakeService:
+        def answer(self, question, user_role):
+            return {"answer": {"status": "abstained", "claims": []}}
+
+    monkeypatch.setattr(api, "rag_service", FakeService())
+    monkeypatch.setattr(api, "_is_pytest_running", lambda: False)
+    client = TestClient(api.app)
+    response = None
+
+    for _ in range(16):
+        response = client.post(
+            "/query",
+            headers={"X-Forwarded-For": "198.51.100.27"},
+            json={"question": "Can you help?", "user_role": "public"},
+        )
+        if response.status_code == 429:
+            break
+
+    assert response is not None
+    assert response.status_code == 429
+    assert "request limit" in response.json()["detail"]
+
+
+def test_query_rate_limit_uses_forwarded_client_ip(monkeypatch) -> None:
+    class FakeService:
+        def answer(self, question, user_role):
+            return {"answer": {"status": "abstained", "claims": []}}
+
+    monkeypatch.setattr(api, "rag_service", FakeService())
+    monkeypatch.setattr(api, "_is_pytest_running", lambda: False)
+    client = TestClient(api.app)
+    responses = [
+        client.post(
+            "/query",
+            headers={"X-Forwarded-For": f"192.0.2.{index}"},
+            json={"question": "Can you help?", "user_role": "public"},
+        )
+        for index in range(1, 17)
+    ]
+
+    assert all(response.status_code == 200 for response in responses)
+
+
+def test_query_rate_limit_is_exempt_during_pytest(monkeypatch) -> None:
+    class FakeService:
+        def answer(self, question, user_role):
+            return {"answer": {"status": "abstained", "claims": []}}
+
+    monkeypatch.setattr(api, "rag_service", FakeService())
+    monkeypatch.setenv("PYTEST_CURRENT_TEST", "tests/test_api.py::rate_limit")
+    client = TestClient(api.app)
+    responses = [
+        client.post(
+            "/query",
+            headers={"X-Forwarded-For": "203.0.113.75"},
+            json={"question": "Can you help?", "user_role": "public"},
+        )
+        for _ in range(16)
+    ]
+
+    assert all(response.status_code == 200 for response in responses)

@@ -1,0 +1,80 @@
+---
+doc_id: posthog-docs-getting-started-snippets-send-event-backend
+source_uri: "https://posthog.com/docs/getting-started/_snippets/send-event-backend"
+source_group_id: docs-getting-started-snippets-send-event-backend
+title: "Send Event Backend"
+---
+# Send Event Backend
+
+```node
+client.capture({
+    distinctId: 'distinct_id',
+    event: 'order_created',
+    properties: {
+        order_id: '#0054',
+        subtotal: 3599,
+        customer_name: 'Max Hedgehog',
+    },
+})
+```
+
+```python
+posthog.capture(
+    'order_created',
+    distinct_id='distinct_id',
+    properties={
+        'order_id': '#0054',
+        'subtotal': 3599,
+        'customer_name': 'Max Hedgehog',
+    }
+)
+```
+
+```php
+PostHog::capture([
+  'distinctId' => 'distinct_id',
+  'event' => 'order_created',
+  'properties' => [
+    'order_id' => '#0054'
+    'subtotal' => 3599,
+    'customer_name' => 'Max Hedgehog'
+  ]
+]);
+```
+
+```ruby
+posthog.capture({
+    distinct_id: 'distinct_id',
+    event: 'order_created',
+    properties: {
+        order_id: '#0054',
+        subtotal: 3599,
+        customer_name: 'Max Hedgehog'
+    }
+})
+```
+
+```go
+client.Enqueue(posthog.Capture{
+  DistinctId: "distinct_id",
+  Event:      "order_created",
+  Properties: posthog.NewProperties().
+    Set("order_id", "#0054").
+    Set("subtotal", 3599).
+    Set("customer_name", "Max Hedgehog"),
+})
+```
+
+```java
+posthog.capture(
+  "distinct id",
+  "movie_played",
+  new HashMap<String, Object>() {
+    {
+      put("order_id", "#0054");
+      put("subtotal", 3599);
+      put("customer_name", "Max Hedgehog");
+    }
+  }
+);
+```

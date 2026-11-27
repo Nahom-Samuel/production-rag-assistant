@@ -1,16 +1,27 @@
+---
+title: PostHog Production RAG Assistant
+emoji: 🦔
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Production RAG Assistant
 
-Role-aware retrieval and answering over FastAPI documentation, public support
-content, and staff-only runbooks. The service uses PostgreSQL 17 with
-ParadeDB BM25 and pgvector HNSW, hybrid RRF retrieval, a local MiniLM reranker,
-OpenAI generation, and deterministic citation verification.
+Role-aware retrieval and answering over PostHog's public documentation, public
+issues, and a staff-only company handbook. The staff role is simulated for the
+demo. The service supports ParadeDB BM25 or PostgreSQL full-text search alongside
+pgvector HNSW, hybrid RRF retrieval, a local MiniLM reranker, OpenAI generation,
+and deterministic citation verification.
 
 ## Architecture
 
 ```text
 Markdown corpus -> parser/chunker -> PostgreSQL documents/versions/chunks
                                       |                  |
-                                  ParadeDB BM25     pgvector HNSW
+                              ParadeDB BM25 / FTS  pgvector HNSW
                                       \                  /
                                        ACL-filtered retrieval
                                                 |
@@ -52,6 +63,14 @@ The database defaults are in `.env.example`. The default embedding and
 generation models are `text-embedding-3-small` and `gpt-4.1-mini`; the local
 reranker is `cross-encoder/ms-marco-MiniLM-L-6-v2`.
 
+Set `LEXICAL_BACKEND=fts` to use PostgreSQL `tsvector`/GIN on Neon or another
+standard PostgreSQL deployment; the default `paradedb` backend retains the
+local ParadeDB BM25 index. The web chat is served at `/`; its public/staff
+switch only demonstrates SQL pre-retrieval RBAC and is not authentication.
+`QUERY_RATE_LIMIT` defaults to `15/hour` per client IP. The root `Dockerfile`
+builds the CPU-only Hugging Face Space image, which listens on `PORT` (default
+`7860`) and preloads the local reranker.
+
 The Makefile targets are `ingest`, `test`, `eval`, `serve`, `mcp`, and
 `load-test` (GNU Make required). The corresponding commands are:
 
@@ -73,11 +92,13 @@ complete answers.
 
 ## Corpus and evaluation
 
-The active corpus contains 146 documents: 60 FastAPI manual pages, 60
-anonymized public issues, 18 synthetic staff runbooks, and 8 seeded
-prompt-injection examples. The `dev.jsonl` and frozen `held_out.jsonl` splits
-each contain 79 queries. Calibration is dev-only; held-out evaluation is
-explicitly selected with `--split held_out`.
+The runtime corpus is maintained under `data/raw/manual/posthog`,
+`data/raw/tickets/public/issues`, and `data/raw/staff_runbooks/posthog`, with
+access roles assigned by ingestion from those corpus roots. The checked-in
+`dev.jsonl` and frozen `held_out.jsonl` evaluation splits and reports are
+historical FastAPI-corpus benchmarks; they are not quality measurements for
+the current PostHog corpus. Calibration remains dev-only; held-out evaluation
+is explicitly selected with `--split held_out`.
 
 Use the deterministic rubric and optional separately costed offline judge:
 

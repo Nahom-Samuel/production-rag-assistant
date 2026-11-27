@@ -1,0 +1,87 @@
+---
+doc_id: posthog-docs-session-replay-snippets-android-privacy
+source_uri: "https://posthog.com/docs/session-replay/_snippets/android-privacy"
+source_group_id: docs-session-replay-snippets-android-privacy
+title: "Android Privacy"
+---
+# Android Privacy
+
+### Masking views
+
+To mask any type of `View` in the recording, set the [tag](https://developer.android.com/reference/android/view/View#tags) or [contentDescription](https://developer.android.com/reference/android/view/View#attr_android:contentDescription) to `ph-no-capture`.
+
+```xml
+<ImageView
+    android:id="@+id/imvProfilePhoto"
+    android:layout_width="200dp"
+    android:layout_height="200dp"
+    android:tag="ph-no-capture"
+/>
+```
+
+### Unmasking views
+
+To explicitly prevent a `View` from being masked, even when global masking options are enabled, set the [tag](https://developer.android.com/reference/android/view/View#tags) or [contentDescription](https://developer.android.com/reference/android/view/View#attr_android:contentDescription) to `ph-no-mask`.
+
+```xml
+<TextView
+    android:id="@+id/tvPublicLabel"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:tag="ph-no-mask"
+/>
+```
+
+### Masking in Jetpack Compose
+
+You can manually mark a composable for masking using the `postHogMask()` modifier:
+
+```android_kotlin
+Text(
+    text = AnnotatedString(text),
+    modifier = modifier
+        .wrapContentSize()
+        .postHogMask()
+        .clickable { text = "Sensitive!" },
+)
+```
+
+### Unmasking in Jetpack Compose
+
+To explicitly prevent a composable from being masked, even when global masking options are enabled, use the `postHogUnmask()` modifier:
+
+```android_kotlin
+Text(
+    text = "Always visible",
+    modifier = modifier
+        .wrapContentSize()
+        .postHogUnmask(),
+)
+```
+
+### Automatic masking in Jetpack Compose
+
+From version 4.0:
+
+- Nodes that use `Modifier.clearAndSetSemantics` are masked while text or image masking is on. Use `postHogUnmask()` to show them.
+- Masked text that draws past its layout box is masked in full, not only the part inside the box.
+
+### Web views and custom-drawn views
+
+A `WebView` is masked whole while `maskAllTextInputs` or `maskAllImages` is on, and recorded in full when both are off. Views that PostHog doesn't recognize as text or images, such as custom-drawn views, aren't masked automatically. Mask them with `ph-no-capture` or `postHogMask()`.
+
+### Precedence and propagation
+
+Both mask and unmask controls apply to all children of the view or composable they are set on. The unmask option (`ph-no-mask` / `postHogUnmask()`) always takes precedence over the mask option (`ph-no-capture` / `postHogMask()`). This applies to the whole subtree: a child marked `ph-no-capture` inside an unmasked view is **not** masked, and neither are views that PostHog would otherwise mask automatically. Only unmask a subtree you know contains no sensitive data.
+
+From version 4.0, `postHogMask()` and `postHogUnmask()` apply only to the composable they're set on and its children, not to siblings merged into the same clickable row.
+
+Both `postHogMask()` and `postHogUnmask()` accept an `isEnabled` parameter. When set to `false`, the modifier has no effect (as if it was never applied), allowing dynamic control via global settings or remote config:
+
+```android_kotlin
+Text(
+    text = "Conditionally masked",
+    modifier = modifier
+        .postHogMask(isEnabled = shouldApplyMask),
+)
+```

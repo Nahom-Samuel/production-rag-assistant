@@ -1,0 +1,687 @@
+---
+doc_id: posthog-docs-product-analytics-dashboards
+source_uri: "https://posthog.com/docs/product-analytics/dashboards"
+source_group_id: docs-product-analytics-dashboards
+title: "Dashboards"
+---
+# Dashboards
+
+"https://res.cloudinary.com/dmukukwp6/image/upload/dashboard_light_61b3bab3b6.png";
+
+  "https://res.cloudinary.com/dmukukwp6/image/upload/dashboard_dark_5f2002f750.png";
+
+  "https://res.cloudinary.com/dmukukwp6/video/upload/dashboard_filters_light_b410a86c0b.mp4";
+
+  "https://res.cloudinary.com/dmukukwp6/video/upload/dashboard_filters_dark_b45d273bae.mp4";
+
+Dashboards are the easiest way to track all your most important product and performance metrics.
+
+Unlike [notebooks](/docs/notebooks), which are ideal for ad hoc analysis of specific issues, dashboards are designed for tracking common metrics over time.
+
+You can create a new dashboard from scratch, but we also offer numerous [dashboard templates](/templates) for tracking things like [website metrics](/templates/website-dashboard), [product health metrics](/templates/health-dashboard), and [metrics for large language models](/docs/ai-observability).
+
+With the new UI, Home shows four key numbers at a glance. Add any insight with **Add to home** in its menu, no dashboard needed. [Try the new UI](https://app.posthog.com/settings/user-feature-previews#today-rail-nav).
+
+## Creating a new dashboard
+
+1. Click on **Dashboards** in the left hand navigation and then **New Dashboard**.
+1. You can create a dashboard from a list of [available templates](/templates), or select **Blank Dashboard** to start from scratch.
+1. Name your dashboard, add some optional details if desired.
+1. Your dashboard will be empty – click **Add a chart** to browse your chart library, or click **Build it myself** to open a menu with options for charts, text cards, images, buttons, and widgets. Dashboards support all the core [product analytics insights](/docs/product-analytics/insights).
+1. Click **Save & add to dashboard** when you've created your insight.
+
+If you already have some insights set up, an alternative approach is to click **Add to dashboard** in any insight.
+
+> **Important:** Insights can appear on multiple dashboards at the same time, so you don't have to create multiple copies of the same insight.
+
+### AI-powered starter prompts
+
+When you create a blank dashboard, the empty state includes a set of AI-powered starter prompts. These cover common use cases like landing page performance, core web metrics, weekly marketing health, full-funnel tracking, and user research ops.
+
+Click any prompt to open [PostHog AI](/docs/posthog-ai) in the side panel with a pre-filled request. PostHog AI then builds the insights and adds them to your dashboard automatically.
+
+## Creating custom dashboard templates
+
+You can save any dashboard as a reusable template for your project or organization. Templates appear alongside PostHog's built-in templates when creating new dashboards.
+
+### Saving a dashboard as a template
+
+1. Open the dashboard you want to save as a template.
+2. Click **Edit** in the menu bar.
+3. Select **Save as dashboard template**.
+4. Enter a name, and optionally add a description and tags.
+5. Click **Save template**.
+
+The template is now available when creating new dashboards.
+
+### Template visibility
+
+Templates have two visibility scopes:
+
+- **Team** (default) – Only visible within the current project.
+- **Organization** – Visible to all projects in your organization.
+
+To change a template's visibility, go to **Dashboards**, click the down arrow beside **New dashboard** to open the templates list, click the **⋯** menu on the template, and select **Make visible to whole organization** or **Make visible to this team only**.
+
+> **Note:** When promoting a template to organization scope, PostHog warns you if it contains project-specific references (like actions, cohorts, or data warehouse tables) that may not resolve in other projects.
+
+### Managing templates
+
+To view and manage your templates:
+
+1. Go to [**Dashboards**](https://app.posthog.com/dashboard).
+2. Click the down arrow beside **New dashboard** to open the templates list.
+
+From here you can:
+
+- **Filter templates** by type: Official (PostHog built-in), Team (project-specific), or Organization (shared across projects).
+- **Search** for templates by name.
+- **Edit** a template's name, description, or tags from the **⋯** menu.
+- **Change visibility** to share a team template with your whole organization, or restrict an organization template back to your project.
+- **Copy to another project** to duplicate a team template to a different project in your organization.
+- **Delete** templates you no longer need.
+
+> **Note:** You can only edit or delete templates owned by your project. Official PostHog templates cannot be modified.
+
+## Organizing dashboards into folders
+
+You can organize dashboards into folders for easier navigation. There are two ways to move a dashboard into a folder:
+
+- **From the dashboards list page** – Click the **...** menu next to a dashboard and select **Move to another folder**.
+- **From an individual dashboard** – Use the sidebar to move it to a folder.
+
+> **Note:** Moving a dashboard to a folder requires editor access.
+
+The dashboards list page includes a **Folder** column that shows which folder each dashboard belongs to. Dashboards that haven't been filed into a folder display a dash (`—`).
+
+Click a folder name in the **Folder** column to filter the list to dashboards in that folder. The active filter appears as a clearable chip in the filters bar. The folder filter is saved to the URL as a `?folder=` query parameter, so filtered views persist across page reloads and can be shared with teammates.
+
+## Organizing tiles into groups
+
+You can organize tiles on a dashboard into named groups. Groups let you cluster related insights, text cards, and widgets together so large dashboards stay navigable.
+
+### Display modes
+
+Grouped tiles can be displayed in two ways:
+
+- **Sections** (default) – Each group appears as a full-width collapsible band. Tiles that aren't assigned to any group appear between the group bands, separated by a divider.
+- **Tabs** – Each group appears as a tab. Only one group's tiles are visible at a time. Tiles not assigned to any group appear in an **Overview** tab.
+
+To switch between modes:
+
+- Click the **⋯** menu on any group header (in sections mode) or in the tab bar (in tabs mode) and select **Show all groups as tabs** or **Show groups as sections**.
+- Alternatively, open the **Customize** menu on the dashboard and change the **Show groups as** setting.
+
+### Moving tiles to a group
+
+To move a tile into a group, click the **⋯** menu on any insight card, text card, or widget and select **Move to**. The submenu lists available groups under **Tile groups**. Click a group name to move the tile into that group.
+
+To remove a tile from its group, open the same **Move to** submenu and select **Take out of group**. The tile returns to the ungrouped area of the dashboard.
+
+You can also drag and drop tiles between groups. Drag a tile from one group's section and drop it onto another group's section to move it.
+
+### Collapsing groups
+
+In sections mode, click the chevron next to a group name to collapse or expand it. Collapsed groups show the group title and a tile count. Your collapse preferences are remembered for future visits.
+
+Groups can also be set to start collapsed by default.
+
+### Copying a group to another dashboard
+
+To copy all tiles in a group to another dashboard, click the **⋯** menu on the group header (or tab) and select **Copy group to dashboard** (or **Copy tab to dashboard** in tabs mode). Then choose the destination dashboard.
+
+## Bulk deleting dashboards
+
+You can select multiple dashboards from the list and delete them all at once.
+
+1. Go to [**Dashboards**](https://app.posthog.com/dashboard) and select the dashboards you want to delete using the checkboxes.
+2. Click **Delete selected** in the bulk action bar.
+3. In the confirmation dialog, optionally check **Delete the selected dashboards' insights** to also remove insights that don't appear on any remaining dashboard.
+4. Click **Delete dashboards** to confirm.
+
+Dashboards you don't have edit access to are skipped automatically. You can select up to 100 dashboards per request.
+
+## Copying dashboards and templates between projects
+
+You can copy dashboards and project-scoped dashboard templates from one project to another within the same organization. To copy a single insight, see [copying insights to another project](/docs/product-analytics/insights#copying-insights-to-another-project). This is useful when you want to reuse work you've built without recreating it from scratch.
+
+To copy a dashboard:
+
+1. Go to [**Dashboards**](https://app.posthog.com/dashboard) and open the dashboard you want to copy.
+1. Open the actions sidebar.
+1. Click **Copy to another project**.
+1. Select the destination project.
+1. For each dependency, such as an insight, choose to create a new copy or to use an existing resource in the destination project.
+1. Click **Copy**.
+
+The original dashboard does not change. If you copied a resource to the destination project before, PostHog suggests the existing copy instead of a new one.
+
+To copy a template:
+
+1. Go to [**Dashboards**](https://app.posthog.com/dashboard) and click the down arrow beside **New dashboard** to open the templates list.
+1. Click the **...** menu on the template you want to copy and select **Copy to another project**.
+1. Choose the destination project from the dropdown and click **Copy**.
+
+A few things to keep in mind:
+
+- Only project-scoped templates can be copied – global templates can't be copied this way.
+- The source and destination must be different projects in the same organization.
+- The copy is independent – changes to the original don't sync to the copy, and vice versa.
+- If a dashboard or template with the same name already exists in the destination project, the copy is automatically renamed with a suffix like "(copy)", "(copy 2)", etc.
+
+## Cross-project dashboards
+
+A cross-project dashboard shows insights from several projects in your organization on one page. Use one to compare the same metric across products, regions, or environments without switching projects. Each tile shows data from its own project, and the tile header shows the project name.
+
+### Creating a cross-project dashboard
+
+1. Go to [**Dashboards**](https://app.posthog.com/dashboard?tab=cross-project) and select the **Cross-project dashboards** tab.
+1. Click **New cross-project dashboard**, enter a name, and click **Create**.
+1. Click **Add insight**.
+1. Select a **Project**, then an **Insight** from that project.
+1. Click **Add to dashboard**.
+
+Repeat steps 3 to 5 for each insight. You can add insights from any project you have access to. Each insight can appear once per dashboard, and a dashboard holds up to 100 tiles.
+
+To rearrange tiles, click **Customize**, drag or resize the tiles, and click **Save layout**. To remove a tile, click **...** on the tile and select **Remove from dashboard**. Click **Undo** in the message that appears to put it back.
+
+### Filtering a cross-project dashboard
+
+The date range and interval at the top of the dashboard apply to every tile. You can also add property filters, and each project applies them to its own data. These filter types are available:
+
+- Event properties
+- Person properties
+- Event metadata
+
+Cohort, group, and feature flag filters aren't available. They point to IDs that mean something different in each project.
+
+To give one tile its own date range or interval, click **...** on the tile and select **Set override**. Click **Clear all overrides** to make the tile follow the dashboard again.
+
+Tiles can show two tags next to the project name:
+
+- **Time zone** - The tile shows its project's time zone when the projects on a dashboard use different time zones. Days start at different times in each project, so daily numbers don't line up exactly.
+- **Filter not in this project** - The project has never recorded a property that a dashboard filter uses, so the filter matches nothing in that project.
+
+### Who can see and change a cross-project dashboard
+
+Everyone in your organization can open a cross-project dashboard. Each person sees only the tiles from projects they have access to, so two people can see different tiles on the same dashboard.
+
+You can't edit or delete a dashboard that has a tile from a project you can't access. This stops you from changing tiles you can't see.
+
+Deleting a cross-project dashboard removes it for everyone in your organization. The insights on it stay in their projects.
+
+### Managing cross-project dashboards with the API
+
+Use the [cross-project dashboards API](/docs/api/cross-project-dashboards) to create and update dashboards and tiles. [Authenticate](/docs/api#authentication) with a personal API key that has access to your whole organization and the `cross_project_dashboard` scope. Keys limited to specific projects can't use these endpoints.
+
+The [PostHog MCP server](/docs/model-context-protocol) can list cross-project dashboards and read their tiles.
+
+## Dates and filters
+
+### Date range overrides
+
+New dashboards are set to _No date range override_ by default. This means all insights use the date range applied in their configuration.
+
+Changing the date range on a dashboard forces all the insights to use the same date range, unless a tile [overrides or ignores dashboard filters](#overriding-filters-at-the-tile-level). This doesn't impact the date range that's shown when viewing an individual insight.
+
+The date range can be accessed in SQL insights through the [`filters` variable](/docs/data-warehouse/sql/variables) like `filters.dateRange.from` and `filters.dateRange.to`.
+
+### Dashboard filters
+
+Dashboards also support most of the same [filters](/docs/product-analytics/trends/filters) as individual insights, including:
+
+- **Event properties:** Properties stored on event, such as the `Current URL` when the event was triggered.
+- **Person properties:** Properties of individual users, such as `company_name`.
+- **Feature flags:** Filtering for users with a specific feature flag enabled.
+- **Group properties:** Account-level properties, like `organization_id`, which are only available if you have the [group analytics](/docs/product-analytics/group-analytics) add-on.
+- **Cohorts:** Filtering by [cohorts](/docs/data/cohorts) of users you've already created.
+
+Using filters on dashboards is a useful way to compare usage between different types of users without recreating insights over and over.
+
+You could, for example, duplicate a dashboard – click on the '...' menu and click 'Duplicate' – and apply different filters to each version of the dashboard.
+
+Filters can be accessed in SQL insights through the [`filters` variable](/docs/data-warehouse/sql/variables) like `filters.properties` and `filters.breakdown_filter`.
+
+> **Note:** Dashboard property filter overrides are not applied to insights containing [data warehouse series](/docs/data-warehouse/insights). A warning is displayed on the insight card when this happens. Date range overrides still work for all insight types.
+
+### Overriding filters at the tile level
+
+You can override dashboard-level filters for individual tiles. This lets one insight use different settings while the rest of the dashboard uses the dashboard-level filters.
+
+To configure tile-level overrides:
+
+1. Click the **⋯** menu on any insight card.
+2. Select **Override tile filters**.
+3. Configure any of the available overrides:
+   - **Date range** – Use a different time period for this tile.
+   - **Interval** – Change the grouping interval (hour, day, week, or month). Select "inherit" to use the dashboard's interval.
+   - **Properties** – Add property filters specific to this tile. These combine with dashboard filters using AND logic.
+   - **Breakdown** – Split the data by a different property than the dashboard setting.
+
+Some controls may be disabled depending on the insight type. For example, interval is only available for time-series insights, and breakdown isn't supported by all chart types.
+
+### Filter precedence: dashboard vs. tile level
+
+Individual tiles (insights) can have their own filters and date ranges configured separately from dashboard-level overrides. When both are set, **tile-level filters take precedence**:
+
+- **Scalar settings** like breakdown, interval, and filter test accounts: the tile's value completely replaces the dashboard override.
+- **Date ranges:** If a tile has its own `date_from` or `date_to` set, its entire date range is used and the dashboard date override is ignored.
+- **Property filters:** Filters from both levels are combined using AND logic. However, if a tile filter directly contradicts a dashboard filter on the same property key, the tile filter wins and the conflicting dashboard filter is dropped.
+
+The insight card displays a warning when tile filters are merging with or overriding dashboard filters.
+
+### Ignoring dashboard filters entirely
+
+To completely detach a tile from all dashboard filters, toggle **Ignore dashboard filters** on in the tile's filter override modal (**⋯** → **Override tile filters**).
+
+When enabled, the tile ignores the dashboard's date range, properties, breakdown, interval, and test account filter. Tile-level overrides still apply, and [dashboard variables](/docs/data-warehouse/sql/variables) continue to work.
+
+Tiles ignoring dashboard filters display an **Ignores dashboard filters** indicator in the card heading.
+
+## Dashboard options
+
+### Editing the layout
+
+If you have edit access to a dashboard, you can drag and resize tiles directly – no edit mode required. Layout changes save automatically as you make them.
+
+To **resize** a tile, hover near any edge or corner to reveal resize handles, then drag to resize. Corner handles support diagonal resizing. You can also click once on a resize handle to start resizing, then click again to set the size. Press **Escape** while resizing to restore the original size. If you drag a resize handle and release the mouse button, the resize continues until you click to set the size.
+
+To **move** a tile, grab its header or body area and drag it to a new position. You can also click once on a tile's header (where the grab cursor appears) to pick it up, then click again to place it. Press **Escape** while carrying a tile to return it to its original position. If you hold and drag a tile, releasing the mouse button continues the move until you click to place it – this is useful for scrolling across large dashboards mid-drag.
+
+The grid background and drop space only appear while you are actively dragging a tile.
+
+#### Undoing and redoing layout changes
+
+An **Undo** button appears in the dashboard header after you make a layout change. You can undo up to 20 layout changes. The undo history is local to your current page session and is not persisted – reloading the page clears it.
+
+You can also undo and redo layout changes from the **Edit** menu, which shows **Undo layout change** and **Redo layout change** options.
+
+Keyboard shortcuts:
+
+- `Cmd` + `Z` (Mac) or `Ctrl` + `Z` (Windows/Linux) – Undo the last layout change
+- `Shift` + `Cmd` + `Z` (Mac) or `Shift` + `Ctrl` + `Z` (Windows/Linux) – Redo an undone layout change
+
+These shortcuts are disabled while an input field has focus.
+
+Tapping `F` enables full-screen mode.
+
+> **Note:** On smaller screens, dashboard tiles are automatically stacked in a single column based on the desktop layout order. Layout editing (drag and resize) is only available on wider viewports.
+>
+> [Cross-project dashboards](#cross-project-dashboards) use their own edit mode for layout changes.
+
+### Insight card options
+
+Each insight card on a dashboard has a **⋯** menu with a **Display options** submenu. This provides access to the same display settings available in the insight editor's Options menu, so you can adjust how an insight displays without opening the full editor.
+
+Available settings vary by insight type and chart type, but can include:
+
+- Smoothing
+- Y-axis scale (linear or logarithmic)
+- Percentage stack view
+- Show or hide legend
+- Show values on series
+- Show annotations
+- Confidence intervals and moving averages
+- Axis labels and formatting
+- Multiple Y-axes
+- Decimal places
+
+The **Display options** submenu requires editor access to the insight. Changes are saved to the insight and apply everywhere it appears.
+
+### Moving and copying widgets
+
+You can move or copy insight cards and text cards to other dashboards from the **⋯** menu on each card:
+
+- **Move to** – Moves the widget from the current dashboard to another dashboard. It's removed from the current dashboard.
+- **Copy to** – Copies the widget to another dashboard while keeping it on the current dashboard.
+
+Both options require editor access to the target dashboard.
+
+When you copy an insight, it's the same underlying insight appearing on multiple dashboards (as [noted above](#creating-a-new-dashboard)). Any changes to the insight are reflected everywhere it appears. This is different from duplicating an insight, which creates an independent copy.
+
+### Removing and deleting insights
+
+Removing an insight from a dashboard only removes it from the current dashboard – the insight itself still exists in PostHog and on any other dashboards where it appears.
+
+When you remove an insight, a toast notification appears with two options:
+
+- **Undo** – Restores the insight to the dashboard.
+- **Delete insight everywhere** – Permanently deletes the insight from PostHog and removes it from every dashboard it appears on. This opens a confirmation dialog that lists any other dashboards using the insight before you confirm.
+
+Deletion can be undone after confirming. The **Delete insight everywhere** option only appears if you have editor access to the insight. If you only have view access, you can remove the insight from the dashboard but won't see the delete option.
+
+### Adding text cards
+
+Click the dropdown on the **Add...** button and select **Text card** to add a text card to your dashboard.
+
+Text cards include a rich text editor with a formatting toolbar. You can apply bold, italic, underline, headings, bullet and numbered lists, blockquotes, inline code, code blocks, and links directly from the toolbar. You can also drag and drop images and resize them within the editor.
+
+You can use text cards to annotate your dashboard – useful for adding context for other users of the dashboard. For more in-depth analysis, however, we recommend [creating a notebook](/docs/notebooks).
+
+### Adding button tiles
+
+Click the dropdown on the **Add...** button and select **Button** to add a clickable button tile to your dashboard.
+
+Button tiles let you link to other pages within PostHog or external URLs. This is useful for creating navigation shortcuts to related dashboards or external resources.
+
+When creating a button tile, you can configure:
+
+- **URL** – The destination link. Use a path like `/dashboards` for internal PostHog pages, or a full URL like `https://example.com` for external sites.
+- **Button text** – The label displayed on the button.
+- **Placement** – Align the button to the left or right side of the tile.
+- **Style** – Choose between primary (filled) or secondary (outlined) button styles.
+- **Transparent background** – Toggle to remove the tile's background for a cleaner look.
+
+### Adding widgets
+
+Dashboard widgets are an early access feature. Subscribe on the early access features page to enable widgets for your organization.
+
+Widgets let you add live content from other PostHog products directly to your dashboards. Unlike insights, widgets display real-time lists of events, issues, or recordings instead of charts and metrics.
+
+This means your dashboards can be now be the one stop for everything you care about for your project.
+
+To add a widget, click the **Add...** dropdown button and select a widget from the available groups.
+
+#### Activity widget
+
+The Activity widget displays a list of recent events mirroring the [Activity > Explore](https://app.posthog.com/activity/explore) page. Each row shows the event name, person, timestamp, library, and URL.
+
+To add it, click the **Add...** dropdown and select **Recent events** under the **Activity** group.
+
+**Configuration options:**
+
+- **Date range** - The time period to show events from. Default: last 24 hours.
+- **Event** - Scope the widget to a single event. Pick an event from the dropdown, or leave as **All events** to show everything. Default: All events.
+- **Event property filters** - Filter events by event properties such as `Current URL`, `Browser`, or custom event properties.
+- **Person property filters** - Filter events by person properties such as `Email`, `Company name`, or custom person properties.
+- **Limit** - Maximum number of events to display. Default: 25, maximum: 50.
+- **Filter test accounts** - Toggle to exclude internal and test users.
+
+Clicking a row opens the event detail page in a new tab. Clicking the tile title navigates to **Activity > Explore**.
+
+#### Error Tracking widget
+
+The Error Tracking widget displays a list of top issues from [Error Tracking](/docs/error-tracking). Each row shows the issue title, occurrences, affected users, and when it was last seen.
+
+To add it, click the **Add...** dropdown and select **Top issues** under the **Error tracking** group.
+
+**Configuration options:**
+
+- **Date range** - The time period to show issues from. Default: last 7 days.
+- **Limit** - Maximum number of issues to display. Default: 10, maximum: 25.
+- **Order by** - Sort issues by occurrences, last seen, first seen, users, or sessions.
+- **Order direction** - Sort ascending or descending.
+- **Status** - Filter by issue status: active, resolved, archived, pending release, suppressed, or all.
+- **Assignee** - Filter to show only issues assigned to specific team members.
+- **Filter test accounts** - Toggle to exclude internal and test users.
+
+Clicking a row opens the issue detail page. Clicking the tile title navigates to **Error Tracking**.
+
+#### Session Replay widget
+
+The Session Replay widget displays a list of recent recordings from [Session Replay](/docs/session-replay). Each row shows the user, recording duration, activity score, and timestamp.
+
+To add it, click the **Add...** dropdown and select **Recent recordings** under the **Session replay** group.
+
+**Configuration options:**
+
+- **Date range** - The time period to show recordings from. Default: last 7 days.
+- **Limit** - Maximum number of recordings to display. Default: 10, maximum: 25.
+- **Order by** - Sort recordings by start time, activity score, duration, clicks, or console errors.
+- **Order direction** - Sort ascending or descending.
+- **Collection** - Scope the widget to a curated set of pinned recordings from a [collection](/docs/session-replay).
+- **Saved filter** - Apply a saved Session Replay filter to refine which recordings are shown.
+- **Filter test accounts** - Toggle to exclude internal and test users.
+
+Collection and Saved filter are composable. Collection acts as the scope – a fixed set of pinned session IDs – while Saved filter acts as refinement, applying its date range and property filters on top. When both are set, the widget first scopes to the collection's recordings, then narrows the results using the saved filter criteria. A collection on its own is not date-bounded, so older pinned recordings still appear.
+
+Clicking a row opens the session replay player. Clicking the tile title navigates to **Session Replay**.
+
+#### Logs widget
+
+The Logs widget displays a list of recent log entries from [Logs](/docs/logs). Each row shows a severity bar, timestamp, and the log body, matching the style of the Logs page.
+
+To add it, click the **Add...** dropdown and select **Recent logs** under the **Logs** group.
+
+**Tile filters:**
+
+- **Severity** - Filter by log severity levels (trace, debug, info, warn, error, fatal). Default: all levels.
+- **Service** - Filter logs by specific services. Default: all services.
+- **Sort** - Sort by newest first or oldest first. Default: newest first.
+- **Saved view** - Point the tile at a saved logs view. When set, the saved view owns the date range, severity, service, and property filters; only sort and limit still apply from the tile.
+
+**Display settings (edit modal):**
+
+- **Date range** - The time period to show logs from. Default: last hour.
+- **Limit** - Maximum number of log entries to display. Default: 50, maximum: 100.
+- **Timestamps** - Display log times in UTC or your local timezone. Default: UTC.
+- **Wrap long log lines** - Toggle line wrapping vs. truncation. Default: off.
+
+Clicking a row opens the log on the Logs page in a new tab. Clicking the tile title navigates to **Logs**.
+
+#### Experiments list widget
+
+The Experiments list widget displays a filterable list of [experiments](/docs/experiments). Each row shows the experiment name, status, conclusion, creator, and when it was created.
+
+To add it, click the **Add...** dropdown and select **Experiments list** under the **Experiments** group.
+
+**Configuration options:**
+
+- **Sort by** - Sort experiments by created date, name, or start date.
+- **Direction** - Sort ascending or descending.
+- **Number of experiments** - Maximum number of experiments to display. Default: 10, maximum: 25.
+
+The tile also includes a filter bar where you can filter by experiment status (draft, running, paused, complete, or any status) and by creator.
+
+Clicking a row opens the experiment detail page. Clicking the tile title navigates to **Experiments**.
+
+#### Experiment Results widget
+
+The Experiment Results widget displays the current results for a selected experiment's primary and secondary metrics. It shows the experiment name, status, total exposures, and a breakdown of variant results for each metric.
+
+To add it, click the **Add...** dropdown and select **Experiment results** under the **Experiments** group.
+
+**Configuration options:**
+
+- **Experiment** - Select which experiment to display results for. You can pick an experiment when adding the widget or later from the widget settings.
+
+The widget displays:
+
+- Experiment name and current status
+- Total exposures count
+- Primary metrics with variant-level results
+- Secondary metrics, if configured on the experiment
+
+If the selected experiment is still in draft status, the widget shows a message indicating that results appear once the experiment is running.
+
+Clicking the experiment name opens the experiment detail page in a new tab.
+
+#### Survey Results widget
+
+The Survey Results widget displays performance metrics and recent responses for a selected [survey](/docs/surveys). It shows the survey name, status, a performance summary, a stacked bar showing the submission breakdown, and a list of recent responses.
+
+To add it, click the **Add...** dropdown and select **Survey results** under the **Surveys** group.
+
+**Configuration options:**
+
+- **Survey** - Select which survey to display results for. Pick a survey from the dropdown in the tile's quick-filter bar.
+- **Date range** - The time period to show stats and responses from. Default: all time (the survey's full lifetime).
+- **Limit** - Maximum number of recent responses to display. Default: 10, maximum: 25.
+
+The widget displays:
+
+- Survey name and current status (active, draft, ended, or archived)
+- Performance summary showing times shown, responses received, and conversion rate
+- Stacked bar visualizing submitted, dismissed, and unanswered counts
+- List of recent responses, each showing the respondent's name, submission time, and answers
+
+Clicking a response row opens the respondent's person page. Clicking **See more** opens the survey detail page in a new tab.
+
+#### Support widget
+
+The Support widget displays a list of recently updated support tickets from [Support](/docs/support). Each row shows the requester name and email, ticket number, channel source, last message preview, unread count, priority, status, assignee, and when the ticket was last updated.
+
+To add it, click the **Add...** dropdown and select **Recent tickets** under the **Support** group.
+
+**Tile filters:**
+
+- **Saved view** - Apply a saved Support view to refine which tickets are shown. When set, the saved view owns the ticket filters; the widget still sorts by most recently updated and applies its limit.
+- **Status** - Filter by ticket status (new, open, pending, on hold, resolved, or all). Default: all.
+- **Priority** - Filter by priority levels (low, medium, high, critical). Default: all.
+- **Assignee** - Filter to show only tickets assigned to specific team members or roles.
+
+When a saved view is active, the status, priority, and assignee filters are hidden since the saved view controls those settings.
+
+**Display settings (edit modal):**
+
+- **Number of tickets** - Maximum number of tickets to display. Default: 10, maximum: 25.
+
+You can update ticket assignees directly from the widget without leaving the dashboard.
+
+Clicking a row opens the ticket detail page in a new tab. Clicking the tile title navigates to **Support**.
+
+### Sharing a dashboard
+
+By clicking 'Share' in the top right corner you can:
+
+- Restrict edit access to certain members within a project. Dashboards can be shared either by members with administrator privileges or by the dashboard creator ([platform package](/platform-packages) required).
+
+- Create a link to share your dashboard publicly, or embed your dashboard on a website. Read more about this in our [sharing and embedding docs](/docs/product-analytics/sharing).
+
+### Refreshing individual tiles
+
+You can refresh a single insight tile without refreshing the entire dashboard. Hover over the tile header to reveal a refresh icon. Click it to recompute just that tile.
+
+The tooltip on the refresh icon shows when the tile's data was last computed. If the tile is rate-limited, the icon is disabled and the tooltip explains when the next refresh is available.
+
+The refresh icon is hidden while the tile is actively refreshing and isn't available on shared or public dashboards. You can also refresh a tile from the **⋯** menu by selecting **Refresh data**, which is useful for touch and keyboard users.
+
+- Choose a theme (light, dark, or system) for shared and embedded dashboards.
+
+### Auto refresh
+
+You can manually refresh a dashboard at any time, but you can also set it to automatically refresh.
+
+To do so, click the dropdown arrow next to refresh button, turn on auto refresh and choose your refresh interval.
+
+This is useful if you have a PostHog dashboard on a TV screen for others to see.
+
+**Important:** Auto refresh only works when the browser tab is active.
+
+Shared and embedded dashboards (via public links) auto-refresh every 30 minutes by default. This requires no configuration – it's enabled automatically when the page is open. See the [sharing and embedding docs](/docs/product-analytics/sharing) for more on shared dashboards.
+
+### AI-powered refresh analysis
+
+When you refresh a dashboard, you can also have AI analyze what changed. Click the sparkle icon on the refresh button to refresh and analyze with AI. PostHog snapshots the current dashboard data, refreshes all insights, and then compares the before and after results. You get a summary of significant changes – drops, spikes, and trend reversals – across all insights on the dashboard.
+
+After the analysis completes, you can rate it with a thumbs up or thumbs down.
+
+> **Note:** AI-powered refresh analysis isn't available when dashboard filter overrides, URL filters, or URL variables are applied.
+
+## Managing dashboards with Terraform
+
+For teams practicing infrastructure-as-code, you can manage PostHog dashboards and insights using the [PostHog Terraform provider](/docs/terraform).
+
+This enables:
+
+- **Version-controlled analytics** – Dashboard and insight definitions stored in git
+- **Consistent environments** – Deploy the same dashboards across projects
+- **CI/CD integration** – Automate analytics infrastructure alongside your application
+
+### Exporting existing dashboards
+
+To get started quickly, you can export your existing dashboards as Terraform code using the **Manage with Terraform** button.
+
+You'll see a **Manage with Terraform** button on:
+
+- **Dashboard pages** – Exports the entire dashboard including all insights, dashboard layouts, alerts, and hog functions
+- **Insight detail pages** – Exports the individual insight with its associated alerts and hog functions
+
+Click the button to generate HCL code that you can copy directly into your Terraform configuration. This lets you bring existing dashboards under version control without manually recreating them.
+
+### Installation
+
+Add the provider to your Terraform configuration. See the [Terraform provider docs](/docs/terraform#authenticate) for how to authenticate and import existing resources.
+
+```hcl
+terraform {
+  required_providers {
+    posthog = {
+      source = "PostHog/posthog"
+    }
+  }
+}
+
+provider "posthog" {
+  host       = "https://us.posthog.com"  # or https://eu.posthog.com
+  api_key    = var.posthog_api_key       # Your personal API key
+  project_id = var.posthog_project_id
+}
+```
+
+For production use, we recommend pinning to a specific version. See the [Terraform Registry](https://registry.terraform.io/providers/PostHog/posthog/latest) for the latest version.
+
+### Example: Creating a dashboard
+
+```hcl
+resource "posthog_dashboard" "team_metrics" {
+  name        = "[Team: Platform] Key Metrics"
+  description = "Key metrics for the platform team"
+  pinned      = true
+  tags        = ["managed-by:terraform"]
+}
+```
+
+### Example: Creating an insight
+
+```hcl
+resource "posthog_insight" "pageview_count" {
+  derived_name = "Pageview count"
+  query_json = jsonencode({
+    "kind": "InsightVizNode",
+    "source": {
+      "kind": "TrendsQuery",
+      "series": [
+        {
+          "kind": "EventsNode",
+          "name": "$pageview",
+          "event": "$pageview",
+          "math": "total"
+        }
+      ],
+      "trendsFilter": {},
+      "version": 2
+    }
+  })
+  tags = ["managed-by:terraform"]
+}
+```
+
+### Example: Defining a dashboard layout
+
+The `posthog_dashboard_layout` resource controls how tiles (insights, text cards, button tiles) are positioned on a dashboard. Each tile can specify layout coordinates, colors, and text content. When you export a dashboard using **Manage with Terraform**, this resource is generated automatically.
+
+```hcl
+resource "posthog_dashboard_layout" "team_metrics" {
+  dashboard_id = posthog_dashboard.team_metrics.id
+  tiles = [
+    {
+      insight_id = posthog_insight.pageview_count.id
+      layouts_json = jsonencode({
+        "sm": {
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 5
+        }
+      })
+    },
+    {
+      text_body = "Weekly metrics overview"
+      color     = "blue"
+    },
+  ]
+}
+```
+
+For the full list of supported resources and configuration options, see the [Terraform Registry documentation](https://registry.terraform.io/providers/PostHog/posthog/latest/docs).

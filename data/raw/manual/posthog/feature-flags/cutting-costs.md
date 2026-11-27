@@ -1,0 +1,252 @@
+---
+doc_id: posthog-docs-feature-flags-cutting-costs
+source_uri: "https://posthog.com/docs/feature-flags/cutting-costs"
+source_group_id: docs-feature-flags-cutting-costs
+title: "Cutting feature flag costs"
+---
+# Cutting feature flag costs
+
+PostHog Feature Flags comes with a generous free tier and transparent, usage-based pricing. Our large free tier means more than 90% of companies *use PostHog for free*.
+
+No credit card is required to get started. You can also set billing limits to avoid any surprise charges.
+
+Feature Flags is billed by the number of API requests you make to evaluate flags. The price per request changes based on your usage. You can estimate your costs using our pricing calculator below or by visiting our [pricing page](/pricing) for a more detailed breakdown.
+
+We aim to be significantly cheaper than our competitors. Below are tips to reduce your feature flag costs.
+
+## Understanding your bill
+
+Feature flags are charged based on requests made to our `/flags` endpoint, which is used to evaluate feature flags for a given user. This endpoint is called in several scenarios:
+
+- When explicitly requesting feature flags via server-side SDK methods like `evaluateFlags()`, `evaluate_flags()`, `getFeatureFlag()`, `getAllFlags()`, or `isFeatureEnabled()`
+- When using client-side SDK methods like `onFeatureFlags()` or when flags are automatically fetched
+- Automatically on SDK initialization (unless disabled, see below)
+- When evaluating survey targeting, which checks **all active feature flags** in your project
+
+For **client-side SDKs** (JavaScript, React Native), methods like `getFeatureFlag()` don't necessarily create billable events due to caching. Requests are made when the SDK initializes, when users are identified, or when `reloadFeatureFlags()` is called.
+
+For **server-side SDKs** (Node, Python, PHP, etc.), each call that evaluates flags, such as `evaluateFlags()`, `evaluate_flags()`, `getFeatureFlag()`, `getAllFlags()`, or `isFeatureEnabled()`, makes a request to the `/flags` endpoint and incurs a billable event unless local evaluation resolves it.
+
+Feature flags are **not** billed based on `$feature_flag_called` events, which are optional events sent for metrics tracking, not for actual feature flag evaluation.
+
+The number of `/flags` requests and the number of `$feature_flag_called` events are **not** directly related.
+
+The number of active flags in your project does not affect the cost of each `/flags` request. However, if a `/flags` request evaluates at least one active, billable flag, it still counts as a billable request, even if you aren't explicitly checking that flag in your code. What reduces your bill is reducing billable `/flags` requests, or making sure requests that still happen don't evaluate any active billable flags (see options below).
+
+### Creating a billable usage dashboard
+
+<details>
+  <summary>Estimating your bill manually (with math!)</summary>
+
+  
+
+</details>
+
+## Reducing client-side feature flag requests
+
+In our [JavaScript Web](/docs/libraries/js) and [React Native](/docs/libraries/react-native) SDKs, you can reduce the cost of feature flags by reducing the number of requests your client makes to fetch feature flag values for your users.
+
+You can do the following using the [advanced configuration](/docs/libraries/js/config#advanced-configuration):
+
+1. Set `advanced_disable_feature_flags_on_first_load` to `true`. This prevents the SDK from automatically requesting feature flags during its initial initialization. Note that other SDK methods (like `posthog.identify()`) will still trigger flag requests when called. This is useful when you're immediately calling `identify()` anyway, since that requests flags on its own.
+
+2. Set `advanced_disable_feature_flags` to `true`. This stops PostHog automatically requesting feature flags. Instead, use [bootstrapping](/docs/feature-flags/bootstrapping) to load flags exactly once.
+
+3. Set `advanced_only_evaluate_survey_feature_flags` to `true`. When enabled, only survey-related feature flags are evaluated, which significantly reduces costs if you primarily use PostHog for surveys. This disables evaluation of regular feature flags while still allowing surveys to function properly.
+
+> **Note:** When using `advanced_disable_feature_flags_on_first_load` or `advanced_only_evaluate_survey_feature_flags`, the SDK still makes a request to the `/flags` endpoint, but flags won't be evaluated and you won't be charged for that request.
+
+Surveys rely on feature flags internally. Using `advanced_disable_feature_flags` will disable surveys. If you use surveys, set `advanced_only_evaluate_survey_feature_flags` instead to only evaluate survey-related flags while skipping others.
+
+## Reducing local evaluation costs
+
+If you're using [local evaluation](/docs/feature-flags/local-evaluation), your bill depends on how often each server instance polls for feature flag definitions, and on whether those definitions changed since the last poll. By default, PostHog fetches definitions every 30 seconds.
+
+A poll is charged in one of two ways:
+
+- **The definitions changed**, or the instance just started: PostHog returns the full definitions. This is charged as 10 requests.
+- **Nothing changed**: the SDK sends the ETag of the definitions it already holds, and PostHog replies `304 Not Modified` with no body. This is charged as 1 request.
+
+One instance at the default interval makes 2 polls per minute, which is `2 * 60 * 24 * 30 = 86,400` polls per month.
+
+Definitions that hold only Surveys and product tour flags are not charged.
+
+To keep this cost down:
+
+1. **Use an SDK version that sends ETags.** Support arrived in Node.js 5.17.2, Python 7.13.0, Go 1.12.2, Ruby 3.4.0, PHP 3.7.3, .NET 2.4.2, and Java (posthog-server) 2.2.0. These versions send the ETag automatically, so an unchanged poll costs 1 request instead of 10.
+2. **Increase the [polling interval](/docs/feature-flags/local-evaluation#step-2-initialize-posthog-with-your-secret-api-key)** when initializing PostHog, for example every 5 minutes instead of every 30 seconds. The drawback is that a flag change takes up to 5 minutes (instead of 30 seconds) to reach your server.
+3. **Share definitions across instances.** Every instance polls on its own, so 20 instances cost 20 times as much as one. With an [external cache provider](/docs/feature-flags/local-evaluation/distributed-environments), one instance polls and the others read from the shared cache.
+
+  Do not use local evaluation in an edge or Lambda environment, as this initializes a PostHog instance on every call, which can raise your bill drastically. It's best to use regular flag evaluation instead.
+
+## Quota limiting
+
+Like all PostHog products, you can set a [billing limit](https://us.posthog.com/organization/billing) for feature flags. This limit is set at the **organization level** and shared across all projects in your organization. When your organization exceeds this limit, the `/flags` endpoint will return a `quota_limited` response like this:
+
+```json
+{
+  "quota_limited": true,
+  "featureFlags": {}
+}
+```
+
+In this case, SDKs will:
+
+1. Return the default value for the feature flag, like `false` for `isFeatureEnabled()` and `null` for `getFeatureFlag()`
+2. Include a `quota_limited` property in the response
+3. Log a warning message if debug mode is enabled
+
+This ensures that your application continues to function even when feature flag quotas are exceeded, falling back to default behavior rather than failing.
+
+## Configuring test and CI environments
+
+Test environments, staging servers, and CI pipelines can silently accumulate feature flag requests. Since these environments often don't need real-time flag evaluation, you can configure the SDK to minimize or eliminate `/flags` requests entirely.
+
+The key settings are:
+- **JavaScript**: `advanced_disable_feature_flags: true` stops the SDK from hitting `/flags` on init
+- **Mobile SDKs**: `preloadFeatureFlags = false` prevents automatic flag fetching
+- **SDKs with local overrides or bootstrapping**: Provide values locally without network requests
+
+```js-web
+// Detect test/CI environment
+const isTestEnv = process.env.NODE_ENV === 'test' || process.env.CI === 'true'
+
+posthog.init('<ph_project_token>', {
+    api_host: '<ph_client_api_host>',
+
+    // Disable all flag requests in test environments
+    ...(isTestEnv && {
+        advanced_disable_feature_flags: true,
+
+        // Bootstrap flags locally if your tests need them
+        bootstrap: {
+            featureFlags: {
+                'your-flag': true,
+                'another-flag': 'variant-a'
+            }
+        },
+
+        // Reduce other traffic
+        autocapture: false,
+        disable_session_recording: true
+    })
+})
+```
+
+```android
+import com.posthog.android.PostHogAndroid
+import com.posthog.android.PostHogAndroidConfig
+
+// Detect test/CI environment
+val isTestEnv = BuildConfig.DEBUG || System.getProperty("CI") != null
+
+val config = PostHogAndroidConfig(projectToken = "<ph_project_token>").apply {
+    if (isTestEnv) {
+        // Disable automatic flag requests
+        preloadFeatureFlags = false
+        sendFeatureFlagEvent = false
+
+        // Reduce event traffic
+        flushAt = 100
+        flushIntervalSeconds = 120
+    }
+}
+
+PostHogAndroid.setup(context, config)
+
+// The Android SDK doesn't support local feature flag overrides.
+// If tests need deterministic values, wrap your own flag reads in test code
+// or use a separate PostHog project/environment with fixed flag rules.
+```
+
+```ios
+// Detect test/CI environment
+let isTestEnv = ProcessInfo.processInfo.environment["CI"] != nil
+
+let config = PostHogConfig(projectToken: "<ph_project_token>")
+
+if isTestEnv {
+    config.preloadFeatureFlags = false
+    config.sendFeatureFlagEvent = false
+    config.flushAt = 100
+    config.flushIntervalSeconds = 120
+}
+
+PostHogSDK.shared.setup(config)
+
+// The iOS SDK doesn't support local feature flag overrides.
+// If tests need deterministic values, wrap your own flag reads in test code
+// or use a separate PostHog project/environment with fixed flag rules.
+```
+
+```dart
+import 'dart:io';
+
+// Detect test/CI environment
+final isTestEnv = Platform.environment['CI'] != null;
+
+final config = PostHogConfig('<ph_project_token>');
+
+if (isTestEnv) {
+    config.preloadFeatureFlags = false;
+    config.sendFeatureFlagEvent = false;
+    config.flushAt = 100;
+    config.flushInterval = const Duration(seconds: 120);
+}
+
+await Posthog().setup(config);
+
+// The Flutter SDK doesn't support local feature flag overrides.
+// If tests need deterministic values, wrap your own flag reads in test code
+// or use a separate PostHog project/environment with fixed flag rules.
+```
+
+```react-native
+import PostHog from 'posthog-react-native'
+
+// Detect test/CI environment
+const isTestEnv = process.env.NODE_ENV === 'test' || process.env.CI === 'true'
+
+const posthog = new PostHog('<ph_project_token>', {
+    host: '<ph_client_api_host>',
+    ...(isTestEnv && {
+        preloadFeatureFlags: false,
+        sendFeatureFlagEvent: false,
+        flushAt: 100,
+        flushInterval: 120000
+    })
+})
+
+// Override flags locally if needed
+if (isTestEnv) {
+    posthog.updateFlags({ 'your-flag': true })
+}
+```
+
+For staging environments where you want flags to work but don't need real-time evaluation, consider using [flag overrides and bootstrapping](/docs/feature-flags/testing#method-2-use-posthogfeatureflagsoverridefeatureflags) instead of fetching from the server in SDKs that support local overrides.
+
+## Audit environments to catch unexpected `/flags` calls
+
+  Forgotten environments, like old demos, test apps, or staging servers, and other PostHog SDKs, can silently rack up costs. Even if they don't send events, they may still be polling and making `/flags` calls for feature flags, session replay, and surveys.
+
+  These environments often get overlooked, especially if they're not part of your main deployment flow.
+
+To identify where PostHog is still running:
+
+1. Create a [trends insight](https://us.posthog.com/insights/new#insight=TRENDS)
+2. Choose a high-signal event that occurs across SDKs: like `$feature_flag_called`, `$identify`, or a common custom event
+3. Set the chart type to **Table**
+4. Breakdown by `$lib`, `$lib_version`, and experiment with breakdowns on `$host`, `$device_name`, and `$app_version` as these can clue you into what environments are running PostHog
+5. Set the time range to **Last 30 days**
+
+This shows you every SDK, domain, and version currently making requests, so you can spot any forgotten environments.
+
+If you find environments that don't need feature flags, replays, or surveys, disable them entirely using `advanced_disable_feature_flags`:
+
+```js
+posthog.init('<ph_project_token>', {
+  advanced_disable_feature_flags: true // Disables feature flags, surveys, and session recording
+})
+```
+
+See [advanced configuration options](/docs/libraries/js/config#advanced-configuration) for details.

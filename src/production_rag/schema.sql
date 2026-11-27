@@ -1,4 +1,3 @@
-CREATE EXTENSION IF NOT EXISTS pg_search;
 CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE IF NOT EXISTS documents (
@@ -46,6 +45,9 @@ CREATE TABLE IF NOT EXISTS chunks (
     ordinal INTEGER NOT NULL CHECK (ordinal >= 0),
     content TEXT NOT NULL,
     search_text TEXT NOT NULL,
+    search_vector tsvector GENERATED ALWAYS AS (
+        to_tsvector('english', search_text)
+    ) STORED,
     embedding vector(1536),
     section_path TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
     char_start INTEGER NOT NULL CHECK (char_start >= 0),
@@ -76,6 +78,10 @@ ALTER TABLE chunks
     ADD COLUMN IF NOT EXISTS embedding vector(1536);
 
 ALTER TABLE chunks
+    ADD COLUMN IF NOT EXISTS search_vector tsvector
+    GENERATED ALWAYS AS (to_tsvector('english', search_text)) STORED;
+
+ALTER TABLE chunks
     DROP CONSTRAINT IF EXISTS chunks_document_id_corpus_version_fkey;
 
 DO $$
@@ -94,31 +100,6 @@ BEGIN
     END IF;
 END
 $$;
-
-DO $$
-DECLARE
-    existing_index_definition TEXT;
-BEGIN
-    SELECT indexdef
-    INTO existing_index_definition
-    FROM pg_indexes
-    WHERE schemaname = current_schema()
-      AND indexname = 'chunks_bm25_idx';
-
-    IF existing_index_definition IS NOT NULL
-       AND existing_index_definition NOT ILIKE '%is_current%' THEN
-        DROP INDEX chunks_bm25_idx;
-    END IF;
-END
-$$;
-
-CREATE INDEX IF NOT EXISTS chunks_bm25_idx
-    ON chunks USING bm25 (
-        chunk_id,
-        search_text,
-        (access_role::pdb.literal),
-        is_current
-    );
 
 CREATE INDEX IF NOT EXISTS chunks_document_idx
     ON chunks (document_id, corpus_version);

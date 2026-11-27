@@ -1,0 +1,140 @@
+---
+doc_id: posthog-docs-getting-started-snippets-user-properties-how-to-set
+source_uri: "https://posthog.com/docs/getting-started/_snippets/user-properties-how-to-set"
+source_group_id: docs-getting-started-snippets-user-properties-how-to-set
+title: "User Properties How To Set"
+---
+# User Properties How To Set
+
+The recommended way to set person properties is to send a `$set` event with a `$set` property. For SDKs that provide helper methods (such as `posthog.setPersonProperties`), we recommend using them, as they handle important side effects like switching to identified mode.
+
+These properties only tell PostHog how to update person data during ingestion — they aren't kept on the stored event, so you can't filter, break down, or query events by them.
+
+To query the values you set, use [person properties](/docs/product-analytics/person-properties) (`person.properties.your_property` in [SQL](/docs/sql)) instead.
+
+```js-web
+posthog.setPersonProperties(
+    { name: 'Max Hedgehog' }, // $set properties
+    { initial_url: '/blog' }  // $set_once properties
+)
+```
+
+```node
+client.setPersonProperties({
+    distinctId: 'distinct_id',
+    properties: { name: 'Max Hedgehog' },
+    propertiesOnce: { initial_url: '/blog' },
+})
+```
+
+```python
+posthog.capture(
+    'distinct_id',
+    event='$set',
+    properties={
+        '$set': {'name': 'Max Hedgehog'},
+        '$set_once': {'initial_url': '/blog'}
+    }
+)
+```
+
+```php
+PostHog::capture([
+    'distinctId' => 'distinct_id',
+    'event' => '$set',
+    'properties' => [
+        '$set' => [
+            'name' => 'Max Hedgehog'
+        ],
+        '$set_once' => [
+            'initial_url' => '/blog'
+        ]
+    ]
+]);
+```
+
+```ruby
+posthog.capture({
+    distinct_id: 'distinct_id',
+    event: '$set',
+    properties: {
+        '$set': { name: 'Max Hedgehog' },
+        '$set_once': { initial_url: '/blog' }
+    }
+})
+```
+
+```go
+client.Enqueue(posthog.Capture{
+    DistinctId: "distinct_id",
+    Event:      "$set",
+    Properties: map[string]interface{}{
+        "$set": map[string]interface{}{
+            "name": "Max Hedgehog",
+        },
+        "$set_once": map[string]interface{}{
+            "initial_url": "/blog",
+        },
+    },
+})
+```
+
+```java
+posthog.capture("distinct_id", "$set", new HashMap<String, Object>() {
+  {
+    put("$set",  new HashMap<String, Object>() {       
+      {
+        put("name", "Max Hedgehog");
+      }
+    });
+    put("$set_once",  new HashMap<String, Object>() {
+      {
+        put("initial_url", "/blog");
+      }
+    });
+  }
+});
+```
+
+```rust
+use std::collections::HashMap;
+use posthog::Event;
+
+let mut event = Event::new("$set", "distinct_id");
+
+let mut set = HashMap::new();
+set.insert("name", "Max Hedgehog");
+event.insert_prop("$set", set).unwrap();
+
+let mut set_once = HashMap::new();
+set_once.insert("initial_url", "/blog");
+event.insert_prop("$set_once", set_once).unwrap();
+
+client.capture(event);
+```
+
+```bash
+curl -v -L --header "Content-Type: application/json" -d '{
+    "api_key": "<ph_project_token>",
+    "properties": {
+      "$set": {"name": "Max Hedgehog" },
+      "$set_once": {"initial_url": "/blog"}
+    },
+    "timestamp": "2020-08-16 09:03:11.913767",
+    "distinct_id": "1234",
+    "event": "$set"
+}' <ph_client_api_host>/i/v0/e/
+
+```
+
+You can also set person properties when you call the [`identify`](/docs/product-analytics/identify) method:
+
+Person property values can be strings, booleans, numbers, objects, or arrays.  For objects and arrays, you can use [SQL expressions](/docs/sql/expressions) to access nested properties in PostHog.
+
+> **Note:** Person properties are set in **ingestion order** (the order PostHog receives and processes events), not by event timestamps. This matters whenever events arrive out of their original order, which can happen during:
+>
+> - [Historical data imports](/docs/migrate)
+> - Mobile apps batching events while the device is offline
+> - Server-side SDKs with delayed flushes or network retries
+>
+> In these cases, a late-arriving event can overwrite a `$set` value or claim a `$set_once` key before the "true first" event is ingested. If ordering matters for your use case, prefer `$set_once` for values that should not change (though note that `$set_once` is still subject to ingestion ordering – the first ingested event claims the key, not necessarily the earliest event by timestamp). Be aware that `$set` always reflects the last *ingested* value, not the last *timestamped* value.

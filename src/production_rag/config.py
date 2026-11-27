@@ -15,6 +15,11 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://rag:rag_dev_password@localhost:5432/rag",
 )
+LEXICAL_BACKEND = os.getenv("LEXICAL_BACKEND", "paradedb").lower()
+if LEXICAL_BACKEND not in {"paradedb", "fts"}:
+    raise ValueError("LEXICAL_BACKEND must be 'paradedb' or 'fts'")
+QUERY_RATE_LIMIT = os.getenv("QUERY_RATE_LIMIT", "15/hour")
+PORT = int(os.getenv("PORT", "7860"))
 CHUNK_SIZE_CHARS = int(os.getenv("CHUNK_SIZE_CHARS", "1200"))
 PARSER_VERSION = "markdown-it-py-default-v1"
 CHUNKING_STRATEGY = os.getenv("CHUNKING_STRATEGY", "fixed")
