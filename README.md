@@ -1,16 +1,27 @@
 # Production RAG Assistant
 
-Role-aware retrieval and answering over FastAPI documentation, public support
-content, and staff-only runbooks. The service uses PostgreSQL 17 with
-ParadeDB BM25 and pgvector HNSW, hybrid RRF retrieval, a local MiniLM reranker,
-OpenAI generation, and deterministic citation verification.
+[![PostHog Production RAG Assistant Live Demo](docs/demo-hero.png)](https://production-rag-assistant-pt6l.onrender.com)
+
+> **Live Interactive Demo:** [Try the live PostHog Knowledge Base demo](https://production-rag-assistant-pt6l.onrender.com/) *(deployed from [`live-demo-posthog`](https://github.com/Nahom-Samuel/production-rag-assistant/tree/live-demo-posthog) on Render Free Tier + Neon Postgres + Cohere Rerank — first visit may take ~30s to wake from sleep).*
+
+Role-aware retrieval and answering over PostHog's public documentation, public
+issues, and a staff-only company handbook. The staff role is simulated for the
+demo. The service supports ParadeDB BM25 or PostgreSQL full-text search alongside
+pgvector HNSW, hybrid RRF retrieval, local MiniLM or Cohere reranking, OpenAI
+generation, and deterministic citation verification.
+
+The default reranker is the local CrossEncoder. Set `RERANKER_BACKEND=cohere`
+and `COHERE_API_KEY` to use Cohere (`COHERE_RERANK_MODEL=rerank-v3.5` by
+default). The Docker image uses Cohere with PostgreSQL full-text search and
+does not install PyTorch; install the `local-reranker` extra for local model
+inference.
 
 ## Architecture
 
 ```text
 Markdown corpus -> parser/chunker -> PostgreSQL documents/versions/chunks
                                       |                  |
-                                  ParadeDB BM25     pgvector HNSW
+                              ParadeDB BM25 / FTS  pgvector HNSW
                                       \                  /
                                        ACL-filtered retrieval
                                                 |
@@ -40,7 +51,7 @@ and an OpenAI API key.
 PowerShell:
 
 ```powershell
-uv sync --extra dev
+uv sync --extra dev --extra local-reranker
 Copy-Item .env.example .env
 # Set OPENAI_API_KEY in .env
 docker compose up -d --wait db
@@ -51,6 +62,15 @@ uv run python -m uvicorn production_rag.api:app --reload
 The database defaults are in `.env.example`. The default embedding and
 generation models are `text-embedding-3-small` and `gpt-4.1-mini`; the local
 reranker is `cross-encoder/ms-marco-MiniLM-L-6-v2`.
+
+Set `LEXICAL_BACKEND=fts` to use PostgreSQL `tsvector`/GIN on Neon or another
+standard PostgreSQL deployment; the default `paradedb` backend retains the
+local ParadeDB BM25 index. The web chat is served at `/`; its public/staff
+switch only demonstrates SQL pre-retrieval RBAC and is not authentication.
+`QUERY_RATE_LIMIT` defaults to `15/hour` per client IP. The root `Dockerfile`
+builds the slim Render image with `LEXICAL_BACKEND=fts` and
+`RERANKER_BACKEND=cohere`. Configure `COHERE_API_KEY` and `OPENAI_API_KEY` in
+Render; it listens on `PORT` (default `10000`) and runs as a non-root user.
 
 The Makefile targets are `ingest`, `test`, `eval`, `serve`, `mcp`, and
 `load-test` (GNU Make required). The corresponding commands are:
@@ -73,11 +93,13 @@ complete answers.
 
 ## Corpus and evaluation
 
-The active corpus contains 146 documents: 60 FastAPI manual pages, 60
-anonymized public issues, 18 synthetic staff runbooks, and 8 seeded
-prompt-injection examples. The `dev.jsonl` and frozen `held_out.jsonl` splits
-each contain 79 queries. Calibration is dev-only; held-out evaluation is
-explicitly selected with `--split held_out`.
+The runtime corpus is maintained under `data/raw/manual/posthog`,
+`data/raw/tickets/public/issues`, and `data/raw/staff_runbooks/posthog`, with
+access roles assigned by ingestion from those corpus roots. The checked-in
+`dev.jsonl` and frozen `held_out.jsonl` evaluation splits and reports are
+historical FastAPI-corpus benchmarks; they are not quality measurements for
+the current PostHog corpus. Calibration remains dev-only; held-out evaluation
+is explicitly selected with `--split held_out`.
 
 Use the deterministic rubric and optional separately costed offline judge:
 
