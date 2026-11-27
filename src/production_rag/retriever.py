@@ -4,14 +4,19 @@ import math
 from dataclasses import asdict, dataclass, replace
 from threading import Lock
 from time import perf_counter
-from typing import Any
+from typing import Any, Protocol
+
+import httpx
 
 from production_rag.config import (
+    COHERE_API_KEY,
+    COHERE_RERANK_MODEL,
     EMBEDDING_DIMENSIONS,
     HNSW_EF_SEARCH,
     HNSW_MAX_SCAN_TUPLES,
     LEXICAL_BACKEND,
     RERANKER_CANDIDATE_LIMIT,
+    RERANKER_BACKEND,
     RERANKER_MAX_LENGTH,
     RERANKER_MODEL,
 )
@@ -55,6 +60,18 @@ class SearchResponse:
             ],
             "trace": self.trace,
         }
+
+
+class Reranker(Protocol):
+    model_name: str
+    max_length: int | None
+    score_type: str
+
+    def warmup(self) -> None: ...
+
+    def score(self, query: str, passages: tuple[Passage, ...]) -> list[float]: ...
+
+    def close(self) -> None: ...
 
 
 class BM25Retriever:
@@ -243,6 +260,8 @@ class VectorRetriever:
 
 
 class CrossEncoderReranker:
+    score_type = "sigmoid_probability"
+
     def __init__(
         self,
         model: Any | None = None,
@@ -323,13 +342,91 @@ class CrossEncoderReranker:
             probabilities.append(probability)
         return probabilities
 
+    def close(self) -> None:
+        return None
+
+
+class CohereReranker:
+    score_type = "relevance_score"
+    max_length = None
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        model_name: str | None = None,
+        client: httpx.Client | None = None,
+    ) -> None:
+        resolved_api_key = COHERE_API_KEY if api_key is None else api_key
+        if not resolved_api_key:
+            raise RuntimeError(
+                "COHERE_API_KEY is required when RERANKER_BACKEND=cohere"
+            )
+        self.model_name = (
+            COHERE_RERANK_MODEL if model_name is None else model_name
+        )
+        self._client = client or httpx.Client(
+            headers={"Authorization": f"Bearer {resolved_api_key}"},
+            timeout=30.0,
+        )
+
+    def warmup(self) -> None:
+        return None
+
+    def score(self, query: str, passages: tuple[Passage, ...]) -> list[float]:
+        if not passages:
+            return []
+        response = self._client.post(
+            "https://api.cohere.com/v2/rerank",
+            json={
+                "model": self.model_name,
+                "query": query,
+                "documents": [passage.content for passage in passages],
+                "top_n": len(passages),
+            },
+        )
+        response.raise_for_status()
+        payload = response.json()
+        results = payload.get("results") if isinstance(payload, dict) else None
+        if not isinstance(results, list):
+            raise ValueError("Invalid Cohere rerank response: missing results")
+
+        scores: list[float | None] = [None] * len(passages)
+        for result in results:
+            if not isinstance(result, dict):
+                raise ValueError("Invalid Cohere rerank result")
+            index = result.get("index")
+            relevance_score = result.get("relevance_score")
+            if (
+                not isinstance(index, int)
+                or isinstance(index, bool)
+                or not 0 <= index < len(passages)
+                or scores[index] is not None
+            ):
+                raise ValueError("Invalid Cohere rerank result index")
+            score = float(relevance_score)
+            if not 0.0 <= score <= 1.0:
+                raise ValueError("Cohere relevance_score must be between 0 and 1")
+            scores[index] = score
+        if any(score is None for score in scores):
+            raise ValueError("Cohere returned an incomplete set of rerank scores")
+        return [score for score in scores if score is not None]
+
+    def close(self) -> None:
+        self._client.close()
+
+
+def _create_reranker() -> Reranker:
+    if RERANKER_BACKEND == "cohere":
+        return CohereReranker()
+    return CrossEncoderReranker()
+
 
 class HybridRetriever:
     def __init__(
         self,
         bm25: BM25Retriever | None = None,
         vector: VectorRetriever | None = None,
-        reranker: CrossEncoderReranker | None = None,
+        reranker: Reranker | None = None,
         rrf_constant: int = 60,
         candidate_limit: int = RERANKER_CANDIDATE_LIMIT,
     ) -> None:
@@ -339,12 +436,17 @@ class HybridRetriever:
             raise ValueError("candidate_limit must be between 5 and 100")
         self.bm25 = bm25 or BM25Retriever()
         self.vector = vector or VectorRetriever()
-        self.reranker = reranker or CrossEncoderReranker()
+        self.reranker = reranker or _create_reranker()
         self.rrf_constant = rrf_constant
         self.candidate_limit = candidate_limit
 
     def warmup(self) -> None:
         self.reranker.warmup()
+
+    def close(self) -> None:
+        close = getattr(self.reranker, "close", None)
+        if close is not None:
+            close()
 
     def search(
         self,
@@ -426,7 +528,11 @@ class HybridRetriever:
                 },
                 "reranker": {
                     "model": self.reranker.model_name,
-                    "score_type": "sigmoid_probability",
+                    "score_type": getattr(
+                        self.reranker,
+                        "score_type",
+                        "sigmoid_probability",
+                    ),
                     "max_length": self.reranker.max_length,
                     "scored_count": len(candidate_tuple),
                 },

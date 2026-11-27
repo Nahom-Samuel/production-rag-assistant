@@ -1,20 +1,16 @@
----
-title: PostHog Production RAG Assistant
-emoji: 🦔
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Production RAG Assistant
 
 Role-aware retrieval and answering over PostHog's public documentation, public
 issues, and a staff-only company handbook. The staff role is simulated for the
 demo. The service supports ParadeDB BM25 or PostgreSQL full-text search alongside
-pgvector HNSW, hybrid RRF retrieval, a local MiniLM reranker, OpenAI generation,
-and deterministic citation verification.
+pgvector HNSW, hybrid RRF retrieval, local MiniLM or Cohere reranking, OpenAI
+generation, and deterministic citation verification.
+
+The default reranker is the local CrossEncoder. Set `RERANKER_BACKEND=cohere`
+and `COHERE_API_KEY` to use Cohere (`COHERE_RERANK_MODEL=rerank-v3.5` by
+default). The Docker image uses Cohere with PostgreSQL full-text search and
+does not install PyTorch; install the `local-reranker` extra for local model
+inference.
 
 ## Architecture
 
@@ -51,7 +47,7 @@ and an OpenAI API key.
 PowerShell:
 
 ```powershell
-uv sync --extra dev
+uv sync --extra dev --extra local-reranker
 Copy-Item .env.example .env
 # Set OPENAI_API_KEY in .env
 docker compose up -d --wait db
@@ -68,8 +64,9 @@ standard PostgreSQL deployment; the default `paradedb` backend retains the
 local ParadeDB BM25 index. The web chat is served at `/`; its public/staff
 switch only demonstrates SQL pre-retrieval RBAC and is not authentication.
 `QUERY_RATE_LIMIT` defaults to `15/hour` per client IP. The root `Dockerfile`
-builds the CPU-only Hugging Face Space image, which listens on `PORT` (default
-`7860`) and preloads the local reranker.
+builds the slim Render image with `LEXICAL_BACKEND=fts` and
+`RERANKER_BACKEND=cohere`. Configure `COHERE_API_KEY` and `OPENAI_API_KEY` in
+Render; it listens on `PORT` (default `10000`) and runs as a non-root user.
 
 The Makefile targets are `ingest`, `test`, `eval`, `serve`, `mcp`, and
 `load-test` (GNU Make required). The corresponding commands are:

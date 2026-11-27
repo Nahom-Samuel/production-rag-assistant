@@ -162,3 +162,91 @@ def test_hybrid_fuses_top_twenty_then_returns_reranker_top_five() -> None:
     assert response.passages[0].chunk_id == reranker.scored_ids[-1]
     assert response.passages[0].score == 0.2
     assert response.trace["rrf"]["candidate_limit"] == 20
+
+
+def test_cohere_reranker_posts_top_twenty_and_maps_relevance_scores(
+    monkeypatch,
+) -> None:
+    class FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict[str, object]:
+            return {
+                "results": [
+                    {"index": index, "relevance_score": index / 20}
+                    for index in reversed(range(20))
+                ]
+            }
+
+    class FakeClient:
+        def __init__(self, **kwargs) -> None:
+            self.init_kwargs = kwargs
+            self.request: tuple[str, dict[str, object]] | None = None
+            self.closed = False
+
+        def post(self, url: str, *, json: dict[str, object]) -> FakeResponse:
+            self.request = (url, json)
+            return FakeResponse()
+
+        def close(self) -> None:
+            self.closed = True
+
+    clients: list[FakeClient] = []
+
+    def create_client(**kwargs) -> FakeClient:
+        client = FakeClient(**kwargs)
+        clients.append(client)
+        return client
+
+    monkeypatch.setattr(
+        retriever_module.httpx,
+        "Client",
+        create_client,
+    )
+    monkeypatch.setattr(retriever_module, "RERANKER_BACKEND", "cohere")
+    monkeypatch.setattr(retriever_module, "COHERE_API_KEY", "test-token")
+    monkeypatch.setattr(
+        retriever_module,
+        "COHERE_RERANK_MODEL",
+        "rerank-v3.5-test",
+    )
+
+    reranker = retriever_module._create_reranker()
+    passages = tuple(
+        Passage(
+            chunk_id=f"chunk-{index}",
+            doc_id="doc",
+            corpus_version="v1",
+            content=f"content-{index}",
+            section_path=(),
+            char_start=0,
+            char_end=1,
+            access_role="public",
+            title="title",
+            source_type="manual",
+            score=0.0,
+        )
+        for index in range(20)
+    )
+    scores = reranker.score("query", passages)
+    fake_client = clients[0]
+
+    assert fake_client.init_kwargs == {
+        "headers": {"Authorization": "Bearer test-token"},
+        "timeout": 30.0,
+    }
+    assert fake_client.request == (
+        "https://api.cohere.com/v2/rerank",
+        {
+            "model": "rerank-v3.5-test",
+            "query": "query",
+            "documents": [f"content-{index}" for index in range(20)],
+            "top_n": 20,
+        },
+    )
+    assert scores == [index / 20 for index in range(20)]
+    assert reranker.score_type == "relevance_score"
+
+    reranker.close()
+    assert fake_client.closed

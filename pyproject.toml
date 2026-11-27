@@ -14,13 +14,13 @@ dependencies = [
     "mcp>=1.12,<2",
     "psycopg[binary]>=3.2,<4",
     "psycopg-pool>=3.2,<4",
-    "sentence-transformers>=3,<6",
     "slowapi>=0.1.9,<1",
     "uvicorn[standard]>=0.30,<1",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9"]
+local-reranker = ["sentence-transformers>=3,<6", "torch>=2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

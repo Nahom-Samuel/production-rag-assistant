@@ -39,6 +39,7 @@ class RAGService:
             self._client = None
         if client is not None:
             client.close()
+        self.retriever.close()
 
     def search_docs(
         self,

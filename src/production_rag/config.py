@@ -18,8 +18,13 @@ DATABASE_URL = os.getenv(
 LEXICAL_BACKEND = os.getenv("LEXICAL_BACKEND", "paradedb").lower()
 if LEXICAL_BACKEND not in {"paradedb", "fts"}:
     raise ValueError("LEXICAL_BACKEND must be 'paradedb' or 'fts'")
+RERANKER_BACKEND = os.getenv("RERANKER_BACKEND", "local").lower()
+if RERANKER_BACKEND not in {"local", "cohere"}:
+    raise ValueError("RERANKER_BACKEND must be 'local' or 'cohere'")
+COHERE_API_KEY = os.getenv("COHERE_API_KEY")
+COHERE_RERANK_MODEL = os.getenv("COHERE_RERANK_MODEL", "rerank-v3.5")
 QUERY_RATE_LIMIT = os.getenv("QUERY_RATE_LIMIT", "15/hour")
-PORT = int(os.getenv("PORT", "7860"))
+PORT = int(os.getenv("PORT", "10000"))
 CHUNK_SIZE_CHARS = int(os.getenv("CHUNK_SIZE_CHARS", "1200"))
 PARSER_VERSION = "markdown-it-py-default-v1"
 CHUNKING_STRATEGY = os.getenv("CHUNKING_STRATEGY", "fixed")
